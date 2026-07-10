@@ -1,29 +1,33 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# End-to-end pipeline. Everything is built from the REAL reference data under
-# data/ (see data/mapping_table.md and data/features_we_agree.md):
+# End-to-end druggability pipeline, entirely on REAL data.
 #
-#   label  y in {0,1,2,3}  = TCRD Target Development Level (Tdark..Tclin)
-#   features               = conservation (phastCons) + COSMIC CGC fields
-#                            + synthetic-lethal partner counts
-#
-# Outputs land in outputs/ (merged data, model report, metrics, ranked scores,
-# figures/, logs/) and models/. Nothing here needs the 7.9 GB TCRD SQL dump —
-# the flat Pharos TDL mapping supplies the label.
+#   0. merge_features  build data/merged_features.csv (+ merging_log.log) from the
+#                      real sources (gnomad, phastCons, dnds, enhancers, synthetic
+#                      lethality) and the TCRD TDL target. See data/features_we_agree 1.md.
+#   1. train           compare 7 models with 5-fold stratified cross-validation,
+#                      tune the winner, save the best regressor + all metrics.
+#   2. evaluate        in-sample metrics (honest metrics are the OOF ones from train).
+#   3. visualize       high-quality performance figures -> outputs/figures/.
+#   4. score           predict druggability (0-3) for every gene.
 
 cd "$(dirname "$0")"
 
-echo "==> 1/4  Train (build merged dataset, cross-validate, fit final model)"
+echo "==> 0/4  Build merged feature table from real data"
+python -m src.merge_features
+
+echo "==> 1/4  Train + cross-validate + select best model"
 python -m src.train
 
-echo "==> 2/4  Evaluate on the full labelled dataset"
+echo "==> 2/4  Evaluate"
 python -m src.evaluate
 
-echo "==> 3/4  Render performance & data figures -> outputs/figures/"
+echo "==> 3/4  Render figures -> outputs/figures/"
 python -m src.visualize
 
-echo "==> 4/4  Score example candidate genes -> outputs/ranked_gene_actionability_scores.csv"
-python -m src.score --genes data/examples/example_gene_candidates.csv
+echo "==> 4/4  Score every gene -> outputs/druggability_predictions.csv"
+python -m src.score
 
-echo "==> done. See outputs/model_report.json, outputs/figures/, outputs/logs/"
+echo "==> done. Headline CV metrics: outputs/cross_validation_metrics.{csv,json}"
+echo "         Full report: outputs/model_report.json  ·  figures: outputs/figures/"

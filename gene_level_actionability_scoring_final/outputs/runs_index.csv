@@ -1,0 +1,2 @@
+version,created,model_dir,output_dir,best_model,MAE,RMSE,R2,Spearman,quadratic_kappa,data_source
+1,2026-07-10 13:06:08,models/model_1,outputs/output_1,HistGBM,0.43466,0.62428,0.1746,0.41938,0.19939,data/merged_features.csv

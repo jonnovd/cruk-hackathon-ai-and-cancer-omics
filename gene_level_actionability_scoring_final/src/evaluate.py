@@ -1,7 +1,11 @@
-"""Evaluate a trained TDL actionability model on a labelled gene table.
+"""Evaluate the trained druggability regressor on the labelled genes.
 
-Given any CSV with ``gene`` + ``tdl_label`` (or a raw ``TDL`` string), rebuild the
-real features, score with the saved model and report full multiclass metrics.
+Reports continuous-error metrics (MAE/RMSE/R2/Spearman) and ordinal metrics
+after rounding to the nearest tier (accuracy, quadratic-weighted kappa,
+within-1-tier), plus the per-tier error breakdown and the rounded-tier
+confusion matrix. Note: metrics computed by re-scoring the training data are
+optimistic — the honest estimates are the out-of-fold numbers from src.train
+(outputs/oof_predictions.csv / model_report.json).
 """
 
 from __future__ import annotations
@@ -9,55 +13,55 @@ from __future__ import annotations
 import argparse
 
 import joblib
+import numpy as np
 import pandas as pd
+from sklearn.metrics import confusion_matrix
 
 from . import config
-from .features import build_feature_frame
-from .train import multiclass_metrics
-from .utils import log, ensure_parent, write_json, start_log, close_log, normalise_symbol
+from .data import load_dataset
+from .metrics import regression_metrics, per_tier_mae, to_tier
+from .utils import log, write_json, start_log, close_log
 
 
-def _coerce_labels(df: pd.DataFrame) -> pd.DataFrame:
-    if config.LABEL_COLUMN in df.columns:
-        df[config.LABEL_COLUMN] = df[config.LABEL_COLUMN].astype(int)
-    elif "TDL" in df.columns:
-        df[config.LABEL_COLUMN] = df["TDL"].astype(str).str.strip().map(config.TDL_TO_LABEL)
-    else:
-        raise ValueError(f"Labelled input needs '{config.LABEL_COLUMN}' or 'TDL' column.")
-    return df[df[config.LABEL_COLUMN].notna()]
+def evaluate(version=None) -> None:
+    version = config.resolve_version(version)
+    run = config.run_dirs(version)
+    log(f"Evaluating run version {version} (models/{run['model_dir'].name})")
+    ds = load_dataset()
+    model = joblib.load(run["model_file"])
+    output = run["eval"]
 
+    pred = model.predict(ds.X)
+    y = ds.y
+    m = regression_metrics(y, pred)
+    cm = confusion_matrix(y, to_tier(pred), labels=[0, 1, 2, 3]).tolist()
+    log(f"In-sample: MAE={m['MAE']:.4f} RMSE={m['RMSE']:.4f} R2={m['R2']:.3f} "
+        f"Spearman={m['Spearman']:.3f} kappa={m['quadratic_kappa']:.3f} "
+        f"tierAcc={m['tier_accuracy']:.3f}")
+    log("NOTE: these are in-sample; see outputs/oof_predictions.csv for honest OOF.")
 
-def evaluate(labelled_data: str, model_path: str, output: str) -> None:
-    raw = pd.read_csv(labelled_data)
-    raw["gene"] = raw["gene"].map(normalise_symbol)
-    raw = _coerce_labels(raw)
-
-    df = build_feature_frame(raw)
-    model = joblib.load(model_path)
-    prob = model.predict_proba(df[config.NUMERIC_FEATURES])
-    y = df[config.LABEL_COLUMN].to_numpy().astype(int)
-
-    metrics = multiclass_metrics(y, prob)
-    log(f"Evaluation: acc={metrics['accuracy']:.3f} balAcc={metrics['balanced_accuracy']:.3f} "
-        f"macroF1={metrics['macro_f1']:.3f} kappa={metrics['quadratic_kappa']:.3f}")
-
-    ensure_parent(output)
-    write_json(output, metrics)
-    # Also emit a flat one-row CSV for quick spreadsheet inspection.
-    flat = {k: v for k, v in metrics.items() if k != "per_class"}
-    pd.DataFrame([flat]).to_csv(str(output).replace(".json", ".csv"), index=False)
+    payload = {
+        "run_version": version,
+        "note": "in-sample fit metrics (optimistic); honest metrics are OOF in model_report.json",
+        "n_genes": int(len(y)),
+        "metrics": m,
+        "per_tier": per_tier_mae(y, pred),
+        "confusion_matrix_rounded": cm,
+        "confusion_labels": [config.TIER_NAMES[k] for k in range(4)],
+    }
+    write_json(output, payload)
+    pd.DataFrame([m]).to_csv(str(output).replace(".json", ".csv"), index=False)
     print(f"Saved evaluation metrics: {output}")
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(description="Evaluate the TDL actionability model")
-    p.add_argument("--labelled-data", default=str(config.OUTPUT_ROOT / "merged_training_data.csv"))
-    p.add_argument("--model", default=str(config.MODEL_ROOT / "tdl_actionability_model.joblib"))
-    p.add_argument("--output", default=str(config.OUTPUT_ROOT / "evaluation_metrics.json"))
+    p = argparse.ArgumentParser(description="Evaluate the druggability regressor")
+    p.add_argument("--version", type=int, default=None, help="Run version (default: latest)")
     args = p.parse_args()
-    start_log("evaluate")
+    run = config.run_dirs(config.resolve_version(args.version))
+    start_log("evaluate", log_dir=run["log_dir"])
     try:
-        evaluate(args.labelled_data, args.model, args.output)
+        evaluate(args.version)
     finally:
         close_log()
 

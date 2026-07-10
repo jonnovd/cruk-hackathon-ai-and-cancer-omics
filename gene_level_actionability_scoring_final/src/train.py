@@ -1,231 +1,288 @@
-"""Train the gene-level TDL actionability classifier.
+"""Train the best druggability regressor from data/merged_features.csv.
 
-Model: LightGBM multiclass gradient-boosted trees over the agreed real features,
-predicting the TCRD Target Development Level tier (0=Tdark ... 3=Tclin).
+Pipeline (fully traceable — every step is logged and every artifact saved):
 
-Honest performance is measured with **stratified K-fold out-of-fold (OOF)
-predictions** — every gene is scored by a model that never saw it — and the
-final production model is then refit on all data. Artifacts written:
+  1. Load the merged table; use the labelled genes (TDL_target present).
+  2. Compare 7 candidate models with 5-fold stratified out-of-fold (OOF) CV.
+  3. Pick the best by mean-absolute-error, then randomised-search its
+     hyper-parameters (same CV).
+  4. Recompute honest OOF predictions with the tuned model.
+  5. Refit on all labelled genes -> production model.
+  6. Permutation + native/SHAP feature importance.
 
-    models/tdl_actionability_model.joblib   fitted sklearn Pipeline
-    outputs/model_report.json               metrics + provenance + config
-    outputs/learned_feature_weights.csv     gain + SHAP feature importance
-    outputs/oof_predictions.csv             per-gene OOF probs/preds (for plots)
-    outputs/cv_fold_metrics.csv             per-fold metrics (stability plots)
+Artifacts:
+  models/druggability_regressor.joblib   final tuned pipeline
+  outputs/model_selection.csv            per-candidate CV metrics
+  outputs/oof_predictions.csv            per-gene OOF prediction (winner)
+  outputs/feature_importance.csv         permutation (+ native/SHAP) importance
+  outputs/model_report.json              full provenance + metrics + best params
 """
 
 from __future__ import annotations
 
 import argparse
+import time
 
 import joblib
 import numpy as np
 import pandas as pd
-from sklearn.impute import SimpleImputer
-from sklearn.metrics import (
-    accuracy_score, balanced_accuracy_score, f1_score, precision_recall_fscore_support,
-    cohen_kappa_score, roc_auc_score, log_loss, confusion_matrix,
-)
-from sklearn.model_selection import StratifiedKFold
-from sklearn.pipeline import Pipeline
+from sklearn.base import clone
+from sklearn.inspection import permutation_importance
+from sklearn.model_selection import RandomizedSearchCV, StratifiedKFold
 
-try:
-    from lightgbm import LGBMClassifier
-except Exception as exc:  # pragma: no cover
-    raise ImportError("Install LightGBM with: pip install lightgbm") from exc
-
-from . import config
-from .dataset import build_dataset
+from . import config, models
+from .data import load_dataset
+from .metrics import regression_metrics, per_tier_mae, to_tier
 from .utils import log, ensure_parent, write_json, start_log, close_log
 
 
 # --------------------------------------------------------------------------- #
-# Model                                                                        #
+# Out-of-fold prediction                                                       #
 # --------------------------------------------------------------------------- #
-def build_model() -> Pipeline:
-    """Median-impute (only conservation is ever missing) then LightGBM."""
-    pipe = Pipeline([
-        ("imputer", SimpleImputer(strategy="median", keep_empty_features=True)),
-        ("model", LGBMClassifier(**config.LGBM_PARAMS)),
-    ])
-    pipe.set_output(transform="pandas")  # keep feature names through the imputer
-    return pipe
-
-
-# --------------------------------------------------------------------------- #
-# Metrics                                                                       #
-# --------------------------------------------------------------------------- #
-def multiclass_metrics(y_true, y_prob) -> dict:
-    y_true = np.asarray(y_true).astype(int)
-    y_prob = np.asarray(y_prob)
-    y_pred = y_prob.argmax(axis=1)
-    labels = list(range(config.N_CLASSES))
-
-    prec, rec, f1, sup = precision_recall_fscore_support(
-        y_true, y_pred, labels=labels, zero_division=0
-    )
-    m = {
-        "accuracy": accuracy_score(y_true, y_pred),
-        "balanced_accuracy": balanced_accuracy_score(y_true, y_pred),
-        "macro_f1": f1_score(y_true, y_pred, average="macro", zero_division=0),
-        "weighted_f1": f1_score(y_true, y_pred, average="weighted", zero_division=0),
-        "quadratic_kappa": cohen_kappa_score(y_true, y_pred, weights="quadratic"),
-        "log_loss": log_loss(y_true, y_prob, labels=labels),
-    }
-    try:
-        m["roc_auc_ovr_macro"] = roc_auc_score(
-            y_true, y_prob, multi_class="ovr", average="macro", labels=labels
-        )
-    except ValueError:
-        m["roc_auc_ovr_macro"] = float("nan")
-    m["per_class"] = {
-        config.LABEL_TO_TDL[k]: {
-            "precision": float(prec[k]), "recall": float(rec[k]),
-            "f1": float(f1[k]), "support": int(sup[k]),
-        } for k in labels
-    }
-    return m
-
-
-# --------------------------------------------------------------------------- #
-# Cross-validation (out-of-fold predictions)                                   #
-# --------------------------------------------------------------------------- #
-def cross_validate(X: pd.DataFrame, y: np.ndarray) -> tuple[np.ndarray, list[dict]]:
-    skf = StratifiedKFold(n_splits=config.CV_FOLDS, shuffle=True, random_state=config.RANDOM_STATE)
-    oof = np.zeros((len(X), config.N_CLASSES), dtype=float)
+def oof_predict(pipeline, X: pd.DataFrame, y: np.ndarray, cv) -> tuple[np.ndarray, list[dict]]:
+    """Return pooled out-of-fold predictions and the per-fold metric dicts."""
+    oof = np.zeros(len(X), dtype=float)
     fold_metrics = []
-    for fold, (tr, te) in enumerate(skf.split(X, y), 1):
-        pipe = build_model()
-        pipe.fit(X.iloc[tr], y[tr])
-        prob = pipe.predict_proba(X.iloc[te])
-        oof[te] = prob
-        fm = multiclass_metrics(y[te], prob)
-        fm_flat = {k: v for k, v in fm.items() if k != "per_class"}
-        fm_flat["fold"] = fold
-        fold_metrics.append(fm_flat)
-        log(f"  fold {fold}: acc={fm['accuracy']:.3f} macroF1={fm['macro_f1']:.3f} "
-            f"kappa={fm['quadratic_kappa']:.3f} auc={fm['roc_auc_ovr_macro']:.3f}")
+    for tr, te in cv.split(X, y):
+        est = clone(pipeline)
+        est.fit(X.iloc[tr], y[tr])
+        pred = est.predict(X.iloc[te])
+        oof[te] = pred
+        fold_metrics.append(regression_metrics(y[te], pred))
     return oof, fold_metrics
 
 
-# --------------------------------------------------------------------------- #
-# Feature importance (gain + SHAP)                                             #
-# --------------------------------------------------------------------------- #
-def feature_importance(pipe: Pipeline, X: pd.DataFrame) -> pd.DataFrame:
-    model = pipe.named_steps["model"]
-    gain = pd.Series(model.booster_.feature_importance(importance_type="gain"),
-                     index=config.NUMERIC_FEATURES)
+def cv_summary(fold_metrics: list[dict]) -> dict:
+    """mean±std across folds for the headline metrics (+ kappa/tier accuracy)."""
+    keys = config.HEADLINE_METRICS + ["quadratic_kappa", "tier_accuracy", "within_1_tier"]
+    return {k: {"mean": float(np.mean([fm[k] for fm in fold_metrics])),
+                "std": float(np.std([fm[k] for fm in fold_metrics]))} for k in keys}
 
-    shap_imp = pd.Series(0.0, index=config.NUMERIC_FEATURES)
-    try:
-        import shap
-        Xi = pipe.named_steps["imputer"].transform(X)
-        sv = shap.TreeExplainer(model).shap_values(Xi)
-        arr = np.asarray(sv)
-        # multiclass -> (classes, n, feat) or (n, feat, classes); reduce to per-feature.
-        if isinstance(sv, list):
-            arr = np.mean([np.abs(s) for s in sv], axis=0)  # (n, feat)
-        elif arr.ndim == 3:
-            arr = np.abs(arr).mean(axis=2) if arr.shape[2] == config.N_CLASSES else np.abs(arr).mean(axis=0)
-        shap_imp = pd.Series(np.abs(arr).mean(axis=0), index=config.NUMERIC_FEATURES)
-    except Exception as exc:  # SHAP is best-effort
-        log(f"SHAP importance skipped: {exc}")
 
+# --------------------------------------------------------------------------- #
+# Model selection                                                              #
+# --------------------------------------------------------------------------- #
+def compare_models(X, y, cv) -> pd.DataFrame:
+    rows = []
+    for name, spec in models.candidates().items():
+        oof, fold_metrics = oof_predict(spec["pipeline"], X, y, cv)
+        m = regression_metrics(y, oof)
+        m["model"] = name
+        m["MAE_fold_std"] = float(np.std([fm["MAE"] for fm in fold_metrics]))
+        rows.append(m)
+        log(f"  {name:<16} MAE={m['MAE']:.4f}±{m['MAE_fold_std']:.4f}  "
+            f"RMSE={m['RMSE']:.4f}  R2={m['R2']:.3f}  "
+            f"kappa={m['quadratic_kappa']:.3f}  tierAcc={m['tier_accuracy']:.3f}")
+    cols = ["model", "MAE", "MAE_fold_std", "RMSE", "R2", "Spearman",
+            "quadratic_kappa", "tier_accuracy", "within_1_tier"]
+    return pd.DataFrame(rows)[cols].sort_values(config.PRIMARY_METRIC).reset_index(drop=True)
+
+
+def tune(name, X, y, cv):
+    spec = models.candidates()[name]
+    if spec["params"] is None:
+        return spec["pipeline"], {}
+    search = RandomizedSearchCV(
+        spec["pipeline"], spec["params"], n_iter=config.TUNE_ITER,
+        scoring=config.TUNE_SCORING, cv=cv, random_state=config.RANDOM_STATE,
+        n_jobs=-1, refit=True, error_score="raise",
+    )
+    search.fit(X, y)
+    best = {k.replace("model__", ""): (round(v, 5) if isinstance(v, float) else v)
+            for k, v in search.best_params_.items()}
+    log(f"  tuned {name}: CV {config.PRIMARY_METRIC} {-search.best_score_:.4f}  ·  best params: {best}")
+    return search.best_estimator_, best
+
+
+# --------------------------------------------------------------------------- #
+# Feature importance                                                           #
+# --------------------------------------------------------------------------- #
+def feature_importance(final_pipe, X, y) -> pd.DataFrame:
+    perm = permutation_importance(final_pipe, X, y, scoring=config.TUNE_SCORING,
+                                  n_repeats=20, random_state=config.RANDOM_STATE, n_jobs=-1)
     imp = pd.DataFrame({
-        "feature": config.NUMERIC_FEATURES,
-        "gain_importance": gain.values,
-        "mean_abs_shap": shap_imp.values,
+        "feature": config.FEATURES,
+        "perm_importance": perm.importances_mean,
+        "perm_std": perm.importances_std,
     })
-    imp["gain_weight"] = imp["gain_importance"] / imp["gain_importance"].sum() if imp["gain_importance"].sum() else 0.0
-    imp["shap_weight"] = imp["mean_abs_shap"] / imp["mean_abs_shap"].sum() if imp["mean_abs_shap"].sum() else 0.0
-    imp["source"] = imp["feature"].map(lambda f: config.FEATURE_PROVENANCE[f][0])
-    imp["agreed_feature"] = imp["feature"].map(lambda f: config.FEATURE_PROVENANCE[f][1])
-    return imp.sort_values("gain_weight", ascending=False).reset_index(drop=True)
+    # Native tree importance (aligned to transformed columns) collapsed to inputs.
+    try:
+        model = final_pipe.named_steps["model"]
+        tnames = list(final_pipe[:-1].get_feature_names_out())
+        if hasattr(model, "feature_importances_"):
+            native = pd.Series(model.feature_importances_, index=tnames)
+            imp["native_importance"] = [
+                float(native.get(f, 0.0) + native.get(f"missingindicator_{f}", 0.0))
+                for f in config.FEATURES]
+    except Exception as exc:
+        log(f"native importance skipped: {exc}")
+
+    tot = imp["perm_importance"].clip(lower=0).sum()
+    imp["perm_weight"] = imp["perm_importance"].clip(lower=0) / tot if tot > 0 else 0.0
+    return imp.sort_values("perm_importance", ascending=False).reset_index(drop=True)
 
 
 # --------------------------------------------------------------------------- #
 # Orchestration                                                                #
 # --------------------------------------------------------------------------- #
-def train(dataset_out: str, model_out: str, report_out: str, weights_out: str,
-          oof_out: str, cv_out: str) -> None:
-    df = build_dataset()
-    ensure_parent(dataset_out)
-    df.to_csv(dataset_out, index=False)
-    log(f"Saved merged training dataset: {dataset_out}")
+def train(version: int | None = None) -> int:
+    version = version if version is not None else config.next_version()
+    run = config.run_dirs(version)
+    for d in (run["output_dir"], run["model_dir"], run["figure_dir"], run["log_dir"]):
+        d.mkdir(parents=True, exist_ok=True)
+    start_log("train", log_dir=run["log_dir"])
+    log(f"=== TRAINING RUN version {version}  ->  models/{run['model_dir'].name}  +  "
+        f"outputs/{run['output_dir'].name} ===")
 
-    X = df[config.NUMERIC_FEATURES]
-    y = df[config.LABEL_COLUMN].to_numpy().astype(int)
+    ds = load_dataset()
+    X, y, genes = ds.X, ds.y, ds.genes
+    cv = StratifiedKFold(n_splits=config.CV_FOLDS, shuffle=True, random_state=config.RANDOM_STATE)
 
-    log(f"Cross-validating ({config.CV_FOLDS}-fold stratified)...")
-    oof, fold_metrics = cross_validate(X, y)
-    cv = multiclass_metrics(y, oof)
-    log(f"OOF: acc={cv['accuracy']:.3f} balAcc={cv['balanced_accuracy']:.3f} "
-        f"macroF1={cv['macro_f1']:.3f} kappa={cv['quadratic_kappa']:.3f} "
-        f"auc(OvR)={cv['roc_auc_ovr_macro']:.3f}")
+    log(f"Comparing {len(models.candidates())} models ({config.CV_FOLDS}-fold stratified OOF)...")
+    board = compare_models(X, y, cv)
+    board.to_csv(run["model_selection"], index=False)
+    best_name = board.iloc[0]["model"]
+    log(f"Best model by {config.PRIMARY_METRIC}: {best_name} "
+        f"(RMSE={board.iloc[0]['RMSE']:.4f})")
 
-    # Persist OOF predictions (for plots) with derived actionability score.
-    y_pred = oof.argmax(axis=1)
-    exp_tier = (oof * np.arange(config.N_CLASSES)).sum(axis=1)
-    oof_df = pd.DataFrame({
-        "gene": df["gene"], "tdl_label": y, "predicted_label": y_pred,
-        **{f"prob_{config.LABEL_TO_TDL[k]}": oof[:, k] for k in range(config.N_CLASSES)},
-        "expected_tier": exp_tier,
-        "actionability_score": (exp_tier / (config.N_CLASSES - 1) * 100).round(2),
-        "p_druggable": oof[:, 2:].sum(axis=1).round(4),  # P(Tchem or Tclin)
+    log(f"Tuning {best_name} ({config.TUNE_ITER} random configs)...")
+    tuned, best_params = tune(best_name, X, y, cv)
+
+    log("Honest OOF with the tuned model (5-fold stratified cross-validation)...")
+    oof, fold_metrics = oof_predict(tuned, X, y, cv)
+    m = regression_metrics(y, oof)
+    summary = cv_summary(fold_metrics)
+    log("Cross-validated headline metrics (pooled OOF | per-fold mean±std):")
+    for k in config.HEADLINE_METRICS:
+        log(f"    {k:<9} {m[k]:+.4f}   |   {summary[k]['mean']:+.4f} ± {summary[k]['std']:.4f}")
+    log(f"    (ordinal) quadratic_kappa={m['quadratic_kappa']:.3f}  "
+        f"tier_accuracy={m['tier_accuracy']:.3f}  within_1_tier={m['within_1_tier']:.3f}")
+
+    # Dedicated cross-validation metrics report (MAE/RMSE/R2/Spearman + ordinal).
+    fold_df = pd.DataFrame([{"fold": i + 1, **{k: fm[k] for k in
+                            config.HEADLINE_METRICS + ["quadratic_kappa", "tier_accuracy", "within_1_tier"]}}
+                            for i, fm in enumerate(fold_metrics)])
+    mean_row = {"fold": "mean", **{c: fold_df[c].mean() for c in fold_df.columns if c != "fold"}}
+    std_row = {"fold": "std", **{c: fold_df[c].std() for c in fold_df.columns if c != "fold"}}
+    pooled_row = {"fold": "pooled_OOF", **{k: m[k] for k in
+                  config.HEADLINE_METRICS + ["quadratic_kappa", "tier_accuracy", "within_1_tier"]}}
+    pd.concat([fold_df, pd.DataFrame([mean_row, std_row, pooled_row])], ignore_index=True)\
+        .to_csv(run["cv_csv"], index=False)
+    write_json(run["cv_json"], {
+        "run_version": version,
+        "validation": f"{config.CV_FOLDS}-fold stratified cross-validation (out-of-fold)",
+        "data_source": str(config.MERGED_FILE.relative_to(config.PROJECT_ROOT)),
+        "best_model": best_name,
+        "n_labelled_genes": int(len(X)),
+        "headline_metrics_pooled_oof": {k: m[k] for k in config.HEADLINE_METRICS},
+        "headline_metrics_per_fold_mean_std": {k: summary[k] for k in config.HEADLINE_METRICS},
+        "ordinal_metrics_pooled_oof": {k: m[k] for k in
+                                       ["quadratic_kappa", "tier_accuracy", "within_1_tier"]},
+        "per_fold": fold_df.to_dict(orient="records"),
     })
-    ensure_parent(oof_out)
-    oof_df.to_csv(oof_out, index=False)
-    pd.DataFrame(fold_metrics).to_csv(cv_out, index=False)
+    log(f"Saved cross-validation metrics: {run['cv_csv'].name}, {run['cv_json'].name}")
 
-    # Final production model on all data.
-    log("Fitting final model on all data...")
-    pipe = build_model()
-    pipe.fit(X, y)
-    ensure_parent(model_out)
-    joblib.dump(pipe, model_out)
+    # Save OOF predictions (with tier rounding + rank).
+    oof_df = pd.DataFrame({
+        "gene": genes.values, "true_tier": y, "true_TDL": [config.TIER_NAMES[k] for k in y],
+        "pred_druggability": np.round(oof, 4),
+        "pred_tier": to_tier(oof),
+        "pred_TDL": [config.TIER_NAMES[k] for k in to_tier(oof)],
+        "abs_error": np.round(np.abs(y - oof), 4),
+    }).sort_values("pred_druggability", ascending=False)
+    oof_df.to_csv(run["oof"], index=False)
 
-    imp = feature_importance(pipe, X)
-    imp.to_csv(weights_out, index=False)
-    log("Feature importance (gain):\n" + imp[["feature", "gain_weight", "shap_weight"]].to_string(index=False))
+    # Final production model on all labelled genes.
+    log("Refitting tuned model on all labelled genes...")
+    final = clone(tuned)
+    final.fit(X, y)
+    joblib.dump(final, run["model_file"])
+
+    log("Computing feature importance (permutation)...")
+    imp = feature_importance(final, X, y)
+    imp.to_csv(run["importance"], index=False)
+    log("Importance (permutation, rise in RMSE):\n" + imp.to_string(index=False))
 
     report = {
-        "task": "Gene-level actionability = TCRD Target Development Level (TDL) tier",
-        "model": "LightGBM multiclass gradient-boosted trees",
-        "classes": {str(k): config.LABEL_NAMES[k] for k in range(config.N_CLASSES)},
-        "label_source": "TCRD / Pharos (PharosTCRD_UniProt_Mapping) — independent of the features",
-        "feature_provenance": {f: config.FEATURE_PROVENANCE[f][0] for f in config.NUMERIC_FEATURES},
-        "n_genes": int(len(df)),
-        "label_distribution": {config.LABEL_TO_TDL[k]: int(v)
-                               for k, v in df[config.LABEL_COLUMN].value_counts().sort_index().items()},
+        "run_version": version,
+        "model_dir": f"models/{run['model_dir'].name}",
+        "output_dir": f"outputs/{run['output_dir'].name}",
+        "task": "Predict gene druggability (TCRD TDL 0-3) as REGRESSION",
+        "data_source": str(config.MERGED_FILE.relative_to(config.PROJECT_ROOT)),
+        "features": config.FEATURES,
+        "target": config.TARGET,
+        "tiers": config.TIER_LONG,
+        "n_labelled": int(len(X)),
+        "n_unlabelled": int(len(ds.unlabelled)),
+        "label_distribution": {config.TIER_NAMES[k]: int((y == k).sum()) for k in range(4)},
+        "feature_completeness": {c: float(X[c].notna().mean()) for c in config.FEATURES},
         "cv_folds": config.CV_FOLDS,
-        "oof_metrics": {k: v for k, v in cv.items() if k != "per_class"},
-        "oof_per_class": cv["per_class"],
-        "oof_confusion_matrix": confusion_matrix(y, y_pred, labels=list(range(config.N_CLASSES))).tolist(),
-        "features": config.NUMERIC_FEATURES,
-        "hyperparameters": {k: v for k, v in config.LGBM_PARAMS.items()},
+        "model_selection": board.to_dict(orient="records"),
+        "best_model": best_name,
+        "best_hyperparameters": best_params,
+        "validation": f"{config.CV_FOLDS}-fold stratified cross-validation (out-of-fold)",
+        "oof_metrics": m,
+        "oof_headline_per_fold_mean_std": {k: summary[k] for k in config.HEADLINE_METRICS},
+        "oof_per_tier": per_tier_mae(y, oof),
+        "permutation_importance": imp[["feature", "perm_importance", "perm_weight"]]
+        .to_dict(orient="records"),
     }
-    write_json(report_out, report)
+    write_json(run["report"], report)
 
-    print(f"Saved model:   {model_out}")
-    print(f"Saved report:  {report_out}")
-    print(f"Saved weights: {weights_out}")
-    print(f"Saved OOF preds: {oof_out}")
+    # Compact per-model provenance stored next to the model itself.
+    write_json(run["run_info"], {
+        "run_version": version,
+        "created": time.strftime("%Y-%m-%d %H:%M:%S"),
+        "model_file": str(run["model_file"].relative_to(config.PROJECT_ROOT)),
+        "output_dir": str(run["output_dir"].relative_to(config.PROJECT_ROOT)),
+        "best_model": best_name,
+        "best_hyperparameters": best_params,
+        "data_source": str(config.MERGED_FILE.relative_to(config.PROJECT_ROOT)),
+        "features": config.FEATURES,
+        "target": config.TARGET,
+        "n_labelled": int(len(X)),
+        "cv_headline_metrics": {k: round(m[k], 5) for k in config.HEADLINE_METRICS},
+    })
+    _append_registry(version, best_name, m)
+
+    log(f"Run {version} complete.")
+    print(f"Run version:  {version}")
+    print(f"Best model:   {best_name}")
+    print(f"Model dir:    models/{run['model_dir'].name}")
+    print(f"Output dir:   outputs/{run['output_dir'].name}")
+    print(f"Registry:     {config.RUNS_INDEX}")
+    return version
+
+
+def _append_registry(version: int, best_name: str, m: dict) -> None:
+    """Append this run to the append-only registry outputs/runs_index.csv."""
+    row = {
+        "version": version,
+        "created": time.strftime("%Y-%m-%d %H:%M:%S"),
+        "model_dir": f"models/model_{version}",
+        "output_dir": f"outputs/output_{version}",
+        "best_model": best_name,
+        **{k: round(m[k], 5) for k in config.HEADLINE_METRICS},
+        "quadratic_kappa": round(m["quadratic_kappa"], 5),
+        "data_source": str(config.MERGED_FILE.relative_to(config.PROJECT_ROOT)),
+    }
+    config.RUNS_INDEX.parent.mkdir(parents=True, exist_ok=True)
+    if config.RUNS_INDEX.exists():
+        reg = pd.read_csv(config.RUNS_INDEX)
+        reg = reg[reg["version"] != version]  # replace if re-run with same version
+        reg = pd.concat([reg, pd.DataFrame([row])], ignore_index=True)
+    else:
+        reg = pd.DataFrame([row])
+    reg.sort_values("version").to_csv(config.RUNS_INDEX, index=False)
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(description="Train gene-level TDL actionability model")
-    p.add_argument("--dataset-out", default=str(config.OUTPUT_ROOT / "merged_training_data.csv"))
-    p.add_argument("--model-out", default=str(config.MODEL_ROOT / "tdl_actionability_model.joblib"))
-    p.add_argument("--report-out", default=str(config.OUTPUT_ROOT / "model_report.json"))
-    p.add_argument("--weights-out", default=str(config.OUTPUT_ROOT / "learned_feature_weights.csv"))
-    p.add_argument("--oof-out", default=str(config.OUTPUT_ROOT / "oof_predictions.csv"))
-    p.add_argument("--cv-out", default=str(config.OUTPUT_ROOT / "cv_fold_metrics.csv"))
+    p = argparse.ArgumentParser(description="Train the best druggability regressor")
+    p.add_argument("--version", type=int, default=None,
+                   help="Run version (default: next unused). Reuse to overwrite a run.")
     args = p.parse_args()
-
-    start_log("train")
     try:
-        train(args.dataset_out, args.model_out, args.report_out,
-              args.weights_out, args.oof_out, args.cv_out)
+        train(args.version)
     finally:
         close_log()
 

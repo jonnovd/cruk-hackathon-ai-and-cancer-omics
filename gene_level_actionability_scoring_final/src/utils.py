@@ -18,12 +18,13 @@ from . import config
 _LOG_FH = None  # type: ignore
 
 
-def start_log(name: str = "pipeline") -> Path:
-    """Open a timestamped log file under outputs/logs and return its path."""
+def start_log(name: str = "pipeline", log_dir: Path | None = None) -> Path:
+    """Open a timestamped log file (under ``log_dir``, default outputs/) and return it."""
     global _LOG_FH
-    config.LOG_DIR.mkdir(parents=True, exist_ok=True)
+    log_dir = log_dir or (config.OUTPUT_ROOT / "logs")
+    log_dir.mkdir(parents=True, exist_ok=True)
     stamp = time.strftime("%Y%m%d_%H%M%S")
-    path = config.LOG_DIR / f"{name}_{stamp}.log"
+    path = log_dir / f"{name}_{stamp}.log"
     _LOG_FH = open(path, "a", encoding="utf-8")
     log(f"=== log started: {path} ===")
     return path

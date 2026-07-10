@@ -1,57 +1,52 @@
-"""Smoke tests for the real-data TDL actionability pipeline.
+"""Smoke tests for the druggability regression pipeline.
 
-These exercise the real joins against the small reference files (phastCons, CGC,
-synthetic-lethal, TCRD TDL mapping) without training a model, so they run fast.
+Exercise the real data loader, the metric helpers and a fast model fit on the
+real merged table. No network; runs in a few seconds.
 """
-
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-from src import config, sources
-from src.features import build_feature_frame
-
-CANDIDATES = Path("data/examples/example_gene_candidates.csv")
-
-
-def test_tdl_labels_are_ordinal_0_to_3():
-    labels = sources.load_tdl_labels()
-    assert set(labels[config.LABEL_COLUMN].unique()) == {0, 1, 2, 3}
-    assert labels["gene"].is_unique
+from src import config
+from src.data import load_dataset
+from src.metrics import regression_metrics, to_tier
+from src.models import candidates
 
 
-def test_build_feature_frame_emits_full_numeric_schema():
-    raw = pd.read_csv(CANDIDATES)
-    out = build_feature_frame(raw)
-    for col in [config.ID_COLUMN, *config.NUMERIC_FEATURES]:
-        assert col in out.columns, f"missing feature column {col}"
-    assert len(out) == len(raw)
-    # Pre-existing synthetic feature columns are replaced by derived values.
-    assert out["cosmic_cgc_flag"].isin([0.0, 1.0]).all()
+def test_merged_features_exists_and_has_schema():
+    assert config.MERGED_FILE.exists(), "run `python -m src.merge_features` first"
+    cols = pd.read_csv(config.MERGED_FILE, nrows=1).columns
+    for c in [config.ID_COLUMN, *config.FEATURES, config.TARGET]:
+        assert c in cols, f"missing column {c}"
 
 
-def test_cosmic_and_conservation_match_real_sources():
-    raw = pd.DataFrame({"gene": ["BRAF", "TP53", "TOTALLY_NOT_A_GENE"]})
-    out = build_feature_frame(raw).set_index("gene")
-    assert out.loc["BRAF", "cosmic_cgc_flag"] == 1.0
-    assert out.loc["TP53", "cosmic_cgc_flag"] == 1.0
-    assert out.loc["TOTALLY_NOT_A_GENE", "cosmic_cgc_flag"] == 0.0
-    assert 0.0 <= out.loc["BRAF", "conservation_score"] <= 1.0
-    assert np.isnan(out.loc["TOTALLY_NOT_A_GENE", "conservation_score"])
+def test_load_dataset_splits_labelled_and_parses_na():
+    ds = load_dataset()
+    assert len(ds.labelled) + len(ds.unlabelled) == len(ds.frame)
+    assert set(np.unique(ds.y)) <= {0, 1, 2, 3}
+    assert len(ds.X) == len(ds.y) > 0
+    # 'N/A' markers must have become real NaNs (float dtype), not strings.
+    assert ds.X["Conservation"].dtype.kind == "f"
+    assert ds.frame[config.TARGET].isna().sum() == len(ds.unlabelled)
 
 
-def test_all_numeric_features_are_bounded_0_1():
-    raw = pd.read_csv(CANDIDATES)
-    out = build_feature_frame(raw)
-    for col in config.NUMERIC_FEATURES:
-        vals = out[col].dropna()
-        assert (vals >= 0).all() and (vals <= 1).all(), f"{col} out of [0,1]"
+def test_to_tier_clips_to_valid_range():
+    assert list(to_tier([-1.0, 0.4, 1.6, 2.5, 9.0])) == [0, 0, 2, 2, 3]
 
 
-def test_binary_flag_features_are_binary():
-    raw = pd.read_csv(CANDIDATES)
-    out = build_feature_frame(raw)
-    for flag in ("cosmic_cgc_flag", "is_oncogene", "is_tsg", "is_fusion",
-                 "has_translocation_partner", "somatic_flag"):
-        assert set(out[flag].dropna().unique()) <= {0.0, 1.0}
+def test_regression_metrics_keys():
+    m = regression_metrics([0, 1, 2, 3], [0.1, 1.2, 1.8, 2.9])
+    for k in ["MAE", "RMSE", "R2", "Spearman", "quadratic_kappa", "within_1_tier"]:
+        assert k in m
+
+
+def test_lightgbm_beats_mean_baseline_in_cv():
+    """A gradient-boosted model must beat the predict-the-mean baseline on RMSE."""
+    from sklearn.model_selection import cross_val_predict, StratifiedKFold
+    ds = load_dataset()
+    cv = StratifiedKFold(3, shuffle=True, random_state=0)
+    base = np.full(len(ds.y), ds.y.mean())
+    pred = cross_val_predict(candidates()["LightGBM"]["pipeline"], ds.X, ds.y, cv=cv)
+    base_rmse = np.sqrt(np.mean((ds.y - base) ** 2))
+    model_rmse = np.sqrt(np.mean((ds.y - pred) ** 2))
+    assert model_rmse < base_rmse, f"model RMSE {model_rmse:.3f} !< baseline {base_rmse:.3f}"

@@ -1,0 +1,208 @@
+{
+  "run_version": 1,
+  "model_dir": "models/model_1",
+  "output_dir": "outputs/output_1",
+  "task": "Predict gene druggability (TCRD TDL 0-3) as REGRESSION",
+  "data_source": "data/merged_features.csv",
+  "features": [
+    "pLI",
+    "Conservation",
+    "dnds_ratios",
+    "ActivityLinking_EnhancerNumber",
+    "oe_lof_upper",
+    "partner_count"
+  ],
+  "target": "TDL_target",
+  "tiers": {
+    "0": "Tdark (understudied)",
+    "1": "Tbio (biology known)",
+    "2": "Tchem (small-molecule)",
+    "3": "Tclin (approved drug)"
+  },
+  "n_labelled": 18495,
+  "n_unlabelled": 16105,
+  "label_distribution": {
+    "Tdark": 4068,
+    "Tbio": 11796,
+    "Tchem": 1943,
+    "Tclin": 688
+  },
+  "feature_completeness": {
+    "pLI": 0.9165720464990538,
+    "Conservation": 0.9312246553122465,
+    "dnds_ratios": 0.8712084347120843,
+    "ActivityLinking_EnhancerNumber": 0.9309002433090025,
+    "oe_lof_upper": 0.9165720464990538,
+    "partner_count": 1.0
+  },
+  "cv_folds": 5,
+  "model_selection": [
+    {
+      "model": "HistGBM",
+      "MAE": 0.4371445098535716,
+      "MAE_fold_std": 0.004635415387460854,
+      "RMSE": 0.6250403674003651,
+      "R2": 0.17258469852806746,
+      "Spearman": 0.41611566697074337,
+      "quadratic_kappa": 0.21859027928163022,
+      "tier_accuracy": 0.6673695593403622,
+      "within_1_tier": 0.9643687483103541
+    },
+    {
+      "model": "LightGBM",
+      "MAE": 0.4403693522911096,
+      "MAE_fold_std": 0.004637849171223646,
+      "RMSE": 0.6264130080837177,
+      "R2": 0.16894656231090643,
+      "Spearman": 0.4120102226040964,
+      "quadratic_kappa": 0.2363929215422842,
+      "tier_accuracy": 0.6663422546634226,
+      "within_1_tier": 0.9641524736415248
+    },
+    {
+      "model": "RandomForest",
+      "MAE": 0.46106741370470483,
+      "MAE_fold_std": 0.004116009581012166,
+      "RMSE": 0.6455875464983615,
+      "R2": 0.11729069787689528,
+      "Spearman": 0.3710689545664888,
+      "quadratic_kappa": 0.245672015769009,
+      "tier_accuracy": 0.6469316031359827,
+      "within_1_tier": 0.9633955123006218
+    },
+    {
+      "model": "Ridge",
+      "MAE": 0.454412523205073,
+      "MAE_fold_std": 0.0035404074052398636,
+      "RMSE": 0.6461040528219781,
+      "R2": 0.11587769875160703,
+      "Spearman": 0.36040254459423565,
+      "quadratic_kappa": 0.07432232496299118,
+      "tier_accuracy": 0.6470397404703974,
+      "within_1_tier": 0.9628007569613409
+    },
+    {
+      "model": "ExtraTrees",
+      "MAE": 0.46625247750357235,
+      "MAE_fold_std": 0.0035774300766812325,
+      "RMSE": 0.6549784301613651,
+      "R2": 0.0914236859198112,
+      "Spearman": 0.35625054748695917,
+      "quadratic_kappa": 0.23432603132151342,
+      "tier_accuracy": 0.6384968910516355,
+      "within_1_tier": 0.9609624222762909
+    },
+    {
+      "model": "Baseline (mean)",
+      "MAE": 0.4220877594837414,
+      "MAE_fold_std": 0.000231203340743995,
+      "RMSE": 0.6871417089849945,
+      "R2": -8.358580183553954e-08,
+      "Spearman": -0.00030231530123747956,
+      "quadratic_kappa": 0.0,
+      "tier_accuracy": 0.6377939983779399,
+      "within_1_tier": 0.9628007569613409
+    },
+    {
+      "model": "ElasticNet",
+      "MAE": 0.4220877594837414,
+      "MAE_fold_std": 0.000231203340743995,
+      "RMSE": 0.6871417089849945,
+      "R2": -8.358580183553954e-08,
+      "Spearman": -0.00030231530123747956,
+      "quadratic_kappa": 0.0,
+      "tier_accuracy": 0.6377939983779399,
+      "within_1_tier": 0.9628007569613409
+    }
+  ],
+  "best_model": "HistGBM",
+  "best_hyperparameters": {
+    "l2_regularization": 0.70645,
+    "learning_rate": 0.01655,
+    "max_iter": 280,
+    "max_leaf_nodes": 16,
+    "min_samples_leaf": 11
+  },
+  "validation": "5-fold stratified cross-validation (out-of-fold)",
+  "oof_metrics": {
+    "MAE": 0.4346607376751533,
+    "RMSE": 0.6242777553773061,
+    "R2": 0.1746025263359544,
+    "Spearman": 0.4193750797646321,
+    "tier_accuracy": 0.6661259799945931,
+    "within_1_tier": 0.9641524736415248,
+    "quadratic_kappa": 0.19938521477399418
+  },
+  "oof_headline_per_fold_mean_std": {
+    "MAE": {
+      "mean": 0.43466073767515334,
+      "std": 0.004123044385815613
+    },
+    "RMSE": {
+      "mean": 0.624266536863846,
+      "std": 0.003742567427326547
+    },
+    "R2": {
+      "mean": 0.17460362601513307,
+      "std": 0.009766745240801837
+    },
+    "Spearman": {
+      "mean": 0.41978172790462887,
+      "std": 0.014543155939773237
+    }
+  },
+  "oof_per_tier": {
+    "Tdark": {
+      "n": 4068,
+      "MAE": 0.7345087992037419,
+      "mean_prediction": 0.7345087992037419
+    },
+    "Tbio": {
+      "n": 11796,
+      "MAE": 0.17163377783394063,
+      "mean_prediction": 1.0010817498804998
+    },
+    "Tchem": {
+      "n": 1943,
+      "MAE": 0.90267850833906,
+      "mean_prediction": 1.1000533277045017
+    },
+    "Tclin": {
+      "n": 688,
+      "MAE": 1.8496688417284621,
+      "mean_prediction": 1.1503311582715379
+    }
+  },
+  "permutation_importance": [
+    {
+      "feature": "partner_count",
+      "perm_importance": 0.03439727762526733,
+      "perm_weight": 0.2805929701674895
+    },
+    {
+      "feature": "oe_lof_upper",
+      "perm_importance": 0.02443280452014741,
+      "perm_weight": 0.19930859832912562
+    },
+    {
+      "feature": "ActivityLinking_EnhancerNumber",
+      "perm_importance": 0.022030442519575526,
+      "perm_weight": 0.17971152740677995
+    },
+    {
+      "feature": "dnds_ratios",
+      "perm_importance": 0.017864502088121813,
+      "perm_weight": 0.1457282101240261
+    },
+    {
+      "feature": "Conservation",
+      "perm_importance": 0.014621902646206808,
+      "perm_weight": 0.11927697120964109
+    },
+    {
+      "feature": "pLI",
+      "perm_importance": 0.009240880283636293,
+      "perm_weight": 0.07538172276293767
+    }
+  ]
+}

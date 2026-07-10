@@ -1,55 +1,63 @@
 # Methodology
 
-The unit of prediction is a **gene** (HGNC symbol).
+The unit of prediction is a **gene** (HGNC symbol). The task is **regression**:
+predict the TCRD Target Development Level as a continuous value 0–3
+(Tdark=0, Tbio=1, Tchem=2, Tclin=3).
 
-## Target
+## Data
 
-`tdl_label ∈ {0,1,2,3}` = TCRD Target Development Level (Tdark, Tbio, Tchem,
-Tclin). Sourced from the flat Pharos/TCRD `UniProt → TDL` mapping enriched with
-gene names. The curated `+` boosts collapse onto their base tier and `Tgray → 0`.
-Where a gene maps to several targets, the most developed tier wins.
+Single source of truth: `data/merged_features.csv` (built by `src.merge_features`;
+provenance in `data/merging_log.log`). Six real features
+(`pLI`, `Conservation`, `dnds_ratios`, `ActivityLinking_EnhancerNumber`,
+`oe_lof_upper`, `partner_count`) + the target `TDL_target`. COSMIC census fields
+were excluded for sparsity. Features and target come from independent sources, so
+the model is not circular. Training uses the 18,495 genes that carry a target;
+the 16,105 unlabelled genes are used only for prediction.
 
-## Features (agreed set + one real extra)
+## Preprocessing
 
-All features are placed on a common 0–1 scale (`data/features_we_agree.md`):
+Median imputation with a missing-indicator column (features are 87–100% complete
+among labelled genes; `partner_count` is dense). Linear models are additionally
+standardised. All preprocessing lives inside the sklearn `Pipeline` so nothing
+leaks across cross-validation folds.
 
-- `conservation_score` — mean phastCons100way over the gene (already 0–1), direct
-  gene-symbol join.
-- COSMIC Cancer Gene Census: `cosmic_cgc_flag`, `cgc_tier_score` (Tier1→1, Tier2→0.5),
-  `is_oncogene`, `is_tsg`, `is_fusion` (from ROLE_IN_CANCER), `has_translocation_partner`
-  (TRANSLOCATION_PARTNER non-empty), `somatic_flag` (SOMATIC=y), `n_tumour_types_score`
-  (log-normalised count of somatic tumour types).
-- `synthetic_lethal_score` — log-normalised count of synthetic-lethal partners.
+## Model selection (best model)
 
-Feature and label come from **different data sources**, so the task is not circular.
+`src.train` compares seven candidates — a predict-the-mean baseline, Ridge,
+ElasticNet, RandomForest, ExtraTrees, HistGradientBoosting and LightGBM — using
+**5-fold stratified out-of-fold (OOF) cross-validation**: every gene is scored by
+a model that never trained on it. The winner is randomised-search-tuned (40
+configs, same CV), then refit on all labelled genes for production.
 
-## Model & evaluation
+**Selection metric = RMSE, not MAE.** The target is ~64% Tbio, so MAE is minimised
+by predicting the constant mean; RMSE (and Spearman/quadratic-κ) reward a model
+that actually resolves the minority tiers. Tuning and permutation importance use
+the same RMSE-aligned scoring.
 
-1. Merge every TDL-labelled gene with its real features → one transparent CSV
-   (`outputs/merged_training_data.csv`).
-2. Median-impute the only ever-missing feature (conservation), then fit a
-   **LightGBM multiclass** classifier (`class_weight="balanced"`).
-3. Measure performance with **5-fold stratified out-of-fold predictions**: every
-   gene is scored by a model that never trained on it. Report accuracy, balanced
-   accuracy, macro/weighted F1, quadratic-weighted Cohen's κ (ordinal-aware),
-   one-vs-rest ROC-AUC, log loss, per-class precision/recall/F1, and the confusion
-   matrix.
-4. Refit the final production model on all data.
-5. Explain it with LightGBM split **gain** and mean |**SHAP**| feature importances
-   (learned, not hand-set).
+## Metrics (reported from cross-validation)
 
-## From probabilities to an actionability score
+Continuous: **MAE, RMSE, R², Spearman ρ**. Ordinal (after rounding the prediction
+to the nearest tier): accuracy, quadratic-weighted Cohen's κ, within-1-tier
+accuracy, and per-tier MAE. All are written per-fold and pooled to
+`outputs/cross_validation_metrics.{csv,json}` and `outputs/model_report.json`.
 
-The model emits P(tier=k) for k∈{0..3}. We derive:
+## Feature importance
 
-- `expected_tier = Σ k·P(tier=k)` ∈ [0,3]
-- `actionability_score = expected_tier / 3 × 100` ∈ [0,100]
-- `p_druggable = P(Tchem) + P(Tclin)`
+Model-agnostic **permutation importance** (rise in RMSE when a feature is shuffled,
+20 repeats) on the fitted pipeline, plus native tree importance where available.
 
-Genes are ranked by `actionability_score`.
+## Druggability score
 
-## Reproducibility
+The regressor emits a continuous 0–3 value = the predicted druggability. `src.score`
+also reports it as 0–100 and as the rounded TDL tier, and ranks all genes.
 
-Fixed `random_state=42` for the LightGBM model and the CV splitter. Every stage
-writes a timestamped log under `outputs/logs/`. The exact merged training table is
-versioned at `outputs/merged_training_data.csv`.
+## Reproducibility & versioned runs
+
+Fixed `random_state=42` for models, CV splitter and the hyper-parameter search.
+
+Every training run is **versioned**: run `N` writes its model to `models/model_N/`
+(with a self-contained `run_info.json`) and all artifacts to `outputs/output_N/`
+(report, CV metrics, OOF predictions, figures, timestamped logs). The two share
+the number `N`, and `outputs/runs_index.csv` is an append-only registry of every
+run (timestamp, best model, MAE/RMSE/R²/Spearman, paths) — so any model is fully
+traceable to the exact metrics, hyper-parameters and outputs it produced.
