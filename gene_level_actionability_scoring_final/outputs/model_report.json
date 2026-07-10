@@ -1,0 +1,121 @@
+{
+  "task": "Gene-level actionability = TCRD Target Development Level (TDL) tier",
+  "model": "LightGBM multiclass gradient-boosted trees",
+  "classes": {
+    "0": "Tdark (understudied)",
+    "1": "Tbio (biology known)",
+    "2": "Tchem (small-molecule)",
+    "3": "Tclin (approved drug)"
+  },
+  "label_source": "TCRD / Pharos (PharosTCRD_UniProt_Mapping) \u2014 independent of the features",
+  "feature_provenance": {
+    "conservation_score": "phastCons100way (gene-level)",
+    "cosmic_cgc_flag": "COSMIC CGC membership",
+    "cgc_tier_score": "COSMIC CGC TIER",
+    "is_oncogene": "COSMIC CGC ROLE_IN_CANCER",
+    "is_tsg": "COSMIC CGC ROLE_IN_CANCER",
+    "is_fusion": "COSMIC CGC ROLE_IN_CANCER",
+    "has_translocation_partner": "COSMIC CGC TRANSLOCATION_PARTNER",
+    "somatic_flag": "COSMIC CGC SOMATIC",
+    "n_tumour_types_score": "COSMIC CGC TUMOUR_TYPES_SOMATIC",
+    "synthetic_lethal_score": "numSyntheticLethalPartners/synlethality.csv"
+  },
+  "n_genes": 18590,
+  "label_distribution": {
+    "Tdark": 4107,
+    "Tbio": 11835,
+    "Tchem": 1952,
+    "Tclin": 696
+  },
+  "cv_folds": 5,
+  "oof_metrics": {
+    "accuracy": 0.3633136094674556,
+    "balanced_accuracy": 0.3490006578735278,
+    "macro_f1": 0.2894079537856099,
+    "weighted_f1": 0.40004916748358,
+    "quadratic_kappa": 0.1569559485156724,
+    "log_loss": 1.280500768027894,
+    "roc_auc_ovr_macro": 0.6139916419702328
+  },
+  "oof_per_class": {
+    "Tdark": {
+      "precision": 0.37928235103101154,
+      "recall": 0.5687850012174337,
+      "f1": 0.4550944866549776,
+      "support": 4107
+    },
+    "Tbio": {
+      "precision": 0.7062844123789633,
+      "recall": 0.31432192648922685,
+      "f1": 0.4350368377967489,
+      "support": 11835
+    },
+    "Tchem": {
+      "precision": 0.14088250930356194,
+      "recall": 0.27151639344262296,
+      "f1": 0.1855092754637732,
+      "support": 1952
+    },
+    "Tclin": {
+      "precision": 0.04938271604938271,
+      "recall": 0.2413793103448276,
+      "f1": 0.08199121522693997,
+      "support": 696
+    }
+  },
+  "oof_confusion_matrix": [
+    [
+      2336,
+      759,
+      401,
+      611
+    ],
+    [
+      3258,
+      3720,
+      2642,
+      2215
+    ],
+    [
+      409,
+      605,
+      530,
+      408
+    ],
+    [
+      156,
+      183,
+      189,
+      168
+    ]
+  ],
+  "features": [
+    "conservation_score",
+    "cosmic_cgc_flag",
+    "cgc_tier_score",
+    "is_oncogene",
+    "is_tsg",
+    "is_fusion",
+    "has_translocation_partner",
+    "somatic_flag",
+    "n_tumour_types_score",
+    "synthetic_lethal_score"
+  ],
+  "hyperparameters": {
+    "objective": "multiclass",
+    "num_class": 4,
+    "n_estimators": 600,
+    "learning_rate": 0.03,
+    "num_leaves": 31,
+    "max_depth": -1,
+    "min_child_samples": 30,
+    "subsample": 0.85,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.85,
+    "reg_lambda": 1.0,
+    "class_weight": "balanced",
+    "random_state": 42,
+    "n_jobs": -1,
+    "verbosity": -1
+  }
+}

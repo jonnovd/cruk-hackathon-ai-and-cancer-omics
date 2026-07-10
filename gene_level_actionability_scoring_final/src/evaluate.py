@@ -1,66 +1,65 @@
+"""Evaluate a trained TDL actionability model on a labelled gene table.
+
+Given any CSV with ``gene`` + ``tdl_label`` (or a raw ``TDL`` string), rebuild the
+real features, score with the saved model and report full multiclass metrics.
+"""
+
 from __future__ import annotations
 
 import argparse
+
 import joblib
-import numpy as np
 import pandas as pd
 
-from sklearn.metrics import (
-    roc_auc_score, average_precision_score, accuracy_score,
-    balanced_accuracy_score, precision_score, recall_score,
-    f1_score, confusion_matrix,
-)
-
-from .config import NUMERIC_FEATURES, CATEGORICAL_FEATURES, LABEL_COLUMN
-from .utils import validate_columns, ensure_parent
+from . import config
+from .features import build_feature_frame
+from .train import multiclass_metrics
+from .utils import log, ensure_parent, write_json, start_log, close_log, normalise_symbol
 
 
-def evaluate_classifier(y_true, y_prob, threshold: float = 0.5) -> pd.Series:
-    y_true = np.asarray(y_true).astype(int)
-    y_prob = np.asarray(y_prob)
-    y_pred = (y_prob >= threshold).astype(int)
-
-    tn, fp, fn, tp = confusion_matrix(y_true, y_pred).ravel()
-
-    return pd.Series({
-        "N_genes": len(y_true),
-        "N_actionable": int(y_true.sum()),
-        "N_non_actionable": int(len(y_true) - y_true.sum()),
-        "ROC_AUC": roc_auc_score(y_true, y_prob),
-        "PR_AUC": average_precision_score(y_true, y_prob),
-        "Accuracy": accuracy_score(y_true, y_pred),
-        "Balanced_Accuracy": balanced_accuracy_score(y_true, y_pred),
-        "Precision": precision_score(y_true, y_pred, zero_division=0),
-        "Recall": recall_score(y_true, y_pred, zero_division=0),
-        "F1": f1_score(y_true, y_pred, zero_division=0),
-        "TP": int(tp), "FP": int(fp), "TN": int(tn), "FN": int(fn),
-    })
+def _coerce_labels(df: pd.DataFrame) -> pd.DataFrame:
+    if config.LABEL_COLUMN in df.columns:
+        df[config.LABEL_COLUMN] = df[config.LABEL_COLUMN].astype(int)
+    elif "TDL" in df.columns:
+        df[config.LABEL_COLUMN] = df["TDL"].astype(str).str.strip().map(config.TDL_TO_LABEL)
+    else:
+        raise ValueError(f"Labelled input needs '{config.LABEL_COLUMN}' or 'TDL' column.")
+    return df[df[config.LABEL_COLUMN].notna()]
 
 
-def evaluate(labelled_data: str, model_path: str, output: str, threshold: float = 0.5) -> None:
-    df = pd.read_csv(labelled_data)
-    validate_columns(df, require_label=True)
+def evaluate(labelled_data: str, model_path: str, output: str) -> None:
+    raw = pd.read_csv(labelled_data)
+    raw["gene"] = raw["gene"].map(normalise_symbol)
+    raw = _coerce_labels(raw)
 
+    df = build_feature_frame(raw)
     model = joblib.load(model_path)
-    X = df[NUMERIC_FEATURES + CATEGORICAL_FEATURES]
-    y = df[LABEL_COLUMN].astype(int)
+    prob = model.predict_proba(df[config.NUMERIC_FEATURES])
+    y = df[config.LABEL_COLUMN].to_numpy().astype(int)
 
-    prob = model.predict_proba(X)[:, 1]
-    metrics = evaluate_classifier(y, prob, threshold=threshold)
+    metrics = multiclass_metrics(y, prob)
+    log(f"Evaluation: acc={metrics['accuracy']:.3f} balAcc={metrics['balanced_accuracy']:.3f} "
+        f"macroF1={metrics['macro_f1']:.3f} kappa={metrics['quadratic_kappa']:.3f}")
 
     ensure_parent(output)
-    metrics.to_frame().T.to_csv(output, index=False)
+    write_json(output, metrics)
+    # Also emit a flat one-row CSV for quick spreadsheet inspection.
+    flat = {k: v for k, v in metrics.items() if k != "per_class"}
+    pd.DataFrame([flat]).to_csv(str(output).replace(".json", ".csv"), index=False)
     print(f"Saved evaluation metrics: {output}")
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Evaluate gene-level classifier")
-    parser.add_argument("--labelled-data", required=True)
-    parser.add_argument("--model", required=True)
-    parser.add_argument("--output", default="outputs/evaluation_metrics.csv")
-    parser.add_argument("--threshold", type=float, default=0.5)
-    args = parser.parse_args()
-    evaluate(args.labelled_data, args.model, args.output, args.threshold)
+    p = argparse.ArgumentParser(description="Evaluate the TDL actionability model")
+    p.add_argument("--labelled-data", default=str(config.OUTPUT_ROOT / "merged_training_data.csv"))
+    p.add_argument("--model", default=str(config.MODEL_ROOT / "tdl_actionability_model.joblib"))
+    p.add_argument("--output", default=str(config.OUTPUT_ROOT / "evaluation_metrics.json"))
+    args = p.parse_args()
+    start_log("evaluate")
+    try:
+        evaluate(args.labelled_data, args.model, args.output)
+    finally:
+        close_log()
 
 
 if __name__ == "__main__":

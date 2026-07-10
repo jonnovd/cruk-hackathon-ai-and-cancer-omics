@@ -1,0 +1,10 @@
+[11:34:56] === log started: /home/jovyan/bare-gpu/ST01_TIGER/cruk-hackathon-ai-and-cancer-omics/gene_level_actionability_scoring_final/outputs/logs/dataset_20260710_113456.log ===
+[11:34:56] Loaded TCRD TDL labels: 18,590 genes (dist: {0: 4107, 1: 11835, 2: 1952, 3: 696})
+[11:34:56] Training universe: 18,590 TDL-labelled genes
+[11:34:56] Loaded conservation: 30,600 genes (phastCons100way)
+[11:34:56] Loaded COSMIC CGC: 753 census genes
+[11:34:56] Loaded synthetic-lethal partners: 10,038 genes
+[11:34:57] Feature coverage: conservation present=17223/18590, in CGC=731/18590, has SL partners=9869/18590
+[11:34:57] Label distribution: Tdark(0)=4107, Tbio(1)=11835, Tchem(2)=1952, Tclin(3)=696
+[11:34:57] Saved merged training dataset: outputs/merged_training_data.csv  (rows=18590, cols=13)
+[11:34:57] === log closed ===

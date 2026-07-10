@@ -1,0 +1,7 @@
+[11:42:25] === log started: /home/jovyan/bare-gpu/ST01_TIGER/cruk-hackathon-ai-and-cancer-omics/gene_level_actionability_scoring_final/outputs/logs/evaluate_20260710_114225.log ===
+[11:42:26] Loaded conservation: 30,600 genes (phastCons100way)
+[11:42:26] Loaded COSMIC CGC: 753 census genes
+[11:42:26] Loaded synthetic-lethal partners: 10,038 genes
+[11:42:26] Feature coverage: conservation present=17223/18590, in CGC=731/18590, has SL partners=9869/18590
+[11:42:27] Evaluation: acc=0.433 balAcc=0.529 macroF1=0.382 kappa=0.242
+[11:42:27] === log closed ===

@@ -1,111 +1,75 @@
+"""Score candidate genes for actionability with the trained TDL model.
+
+Input: a CSV with at least a ``gene`` column (HGNC symbol). Extra columns
+(``human_ortholog``, ``species``, ``cancer_type``, ...) are carried through. If no
+``gene`` column exists but ``human_ortholog`` does, it is used as the gene key.
+
+Output: the candidates ranked by a continuous actionability score derived from
+the predicted TDL-tier probability distribution:
+
+    predicted_tdl            arg-max tier (Tdark..Tclin)
+    expected_tier            Σ k·P(tier=k)          (0..3)
+    actionability_score      expected_tier scaled to 0..100
+    p_druggable              P(Tchem or Tclin)      (small-molecule-tractable)
+"""
+
 from __future__ import annotations
 
 import argparse
+
 import joblib
 import numpy as np
 import pandas as pd
 
-from .config import NUMERIC_FEATURES, CATEGORICAL_FEATURES, ID_COLUMNS
-from .utils import validate_columns, ensure_parent, fixed_0_1
+from . import config
+from .features import build_feature_frame
+from .utils import log, ensure_parent, start_log, close_log, normalise_symbol
 
 
-def normalise_feature_for_score(feature: str, values: pd.Series) -> pd.Series:
-    if feature == "oncokb_level_numeric":
-        return fixed_0_1(values, max_value=4.0)
-    if feature in NUMERIC_FEATURES:
-        return fixed_0_1(values, max_value=1.0)
-    return pd.Series(np.zeros(len(values)), index=values.index)
+def score(genes: str, model_path: str, output: str) -> None:
+    raw = pd.read_csv(genes)
+    if config.ID_COLUMN not in raw.columns and "human_ortholog" in raw.columns:
+        raw[config.ID_COLUMN] = raw["human_ortholog"]
+    raw[config.ID_COLUMN] = raw[config.ID_COLUMN].map(normalise_symbol)
 
-
-def learned_weight_score(df: pd.DataFrame, weights: pd.DataFrame) -> pd.Series:
-    score = pd.Series(np.zeros(len(df)), index=df.index, dtype=float)
-    usable = weights[weights["feature"].isin(NUMERIC_FEATURES)].copy()
-
-    # Categorical SHAP weights are useful for interpretation, but the transparent
-    # weighted score uses numeric evidence features only.
-    total = usable["learned_weight"].sum()
-    if total > 0:
-        usable["learned_weight"] = usable["learned_weight"] / total
-
-    for _, row in usable.iterrows():
-        feature = row["feature"]
-        score += row["learned_weight"] * normalise_feature_for_score(feature, df[feature])
-
-    return (score * 100).round(2)
-
-
-def top_numeric_contributors(df: pd.DataFrame, weights: pd.DataFrame, top_n: int = 3) -> list[str]:
-    usable = weights[weights["feature"].isin(NUMERIC_FEATURES)].copy()
-    total = usable["learned_weight"].sum()
-    if total > 0:
-        usable["learned_weight"] = usable["learned_weight"] / total
-
-    contributors = []
-    for _, row in df.iterrows():
-        parts = []
-        for _, wrow in usable.iterrows():
-            feature = wrow["feature"]
-            value = normalise_feature_for_score(feature, pd.Series([row[feature]])).iloc[0]
-            contribution = wrow["learned_weight"] * value * 100
-            parts.append((feature, contribution))
-        parts = sorted(parts, key=lambda x: x[1], reverse=True)[:top_n]
-        contributors.append("; ".join([f"{name}={value:.2f}" for name, value in parts]))
-    return contributors
-
-
-def score(genes: str, model_path: str, weights_path: str, output: str) -> None:
-    df = pd.read_csv(genes)
-    validate_columns(df, require_label=False)
-
+    df = build_feature_frame(raw)
     model = joblib.load(model_path)
-    weights = pd.read_csv(weights_path)
+    prob = model.predict_proba(df[config.NUMERIC_FEATURES])
 
-    X = df[NUMERIC_FEATURES + CATEGORICAL_FEATURES]
-    probability = model.predict_proba(X)[:, 1]
-
+    tiers = np.arange(config.N_CLASSES)
+    exp_tier = (prob * tiers).sum(axis=1)
     out = df.copy()
-    out["ml_actionability_probability"] = np.round(probability, 4)
-    out["ml_actionability_score"] = np.round(probability * 100, 2)
-    out["learned_weight_actionability_score"] = learned_weight_score(df, weights)
+    for k in range(config.N_CLASSES):
+        out[f"prob_{config.LABEL_TO_TDL[k]}"] = np.round(prob[:, k], 4)
+    out["predicted_tdl"] = [config.LABEL_TO_TDL[i] for i in prob.argmax(axis=1)]
+    out["expected_tier"] = np.round(exp_tier, 3)
+    out["actionability_score"] = np.round(exp_tier / (config.N_CLASSES - 1) * 100, 2)
+    out["p_druggable"] = np.round(prob[:, 2:].sum(axis=1), 4)
+    out["actionability_rank"] = out["actionability_score"].rank(ascending=False, method="dense").astype(int)
 
-    out["final_actionability_score"] = (
-        0.5 * out["ml_actionability_score"]
-        + 0.5 * out["learned_weight_actionability_score"]
-    ).round(2)
-
-    out["actionability_rank"] = out["final_actionability_score"].rank(
-        ascending=False, method="dense"
-    ).astype(int)
-
-    out["top_learned_weight_contributors"] = top_numeric_contributors(df, weights)
-
-    out = out.sort_values("final_actionability_score", ascending=False)
-
-    front = [c for c in ID_COLUMNS if c in out.columns]
-    score_cols = [
-        "final_actionability_score",
-        "actionability_rank",
-        "ml_actionability_score",
-        "ml_actionability_probability",
-        "learned_weight_actionability_score",
-        "top_learned_weight_contributors",
-    ]
-
-    ordered = front + score_cols + [c for c in out.columns if c not in front + score_cols]
-
+    out = out.sort_values("actionability_score", ascending=False)
+    front = [config.ID_COLUMN, "actionability_rank", "actionability_score",
+             "predicted_tdl", "expected_tier", "p_druggable"]
+    ordered = front + [c for c in out.columns if c not in front]
     ensure_parent(output)
     out[ordered].to_csv(output, index=False)
+    log(f"Scored {len(out)} genes; top: "
+        + ", ".join(f"{g}={s}" for g, s in zip(out[config.ID_COLUMN].head(5),
+                                               out['actionability_score'].head(5))))
     print(f"Saved ranked gene scores: {output}")
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Score gene-level actionability")
-    parser.add_argument("--genes", required=True)
-    parser.add_argument("--model", required=True)
-    parser.add_argument("--weights", required=True)
-    parser.add_argument("--output", default="outputs/ranked_gene_actionability_scores.csv")
-    args = parser.parse_args()
-    score(args.genes, args.model, args.weights, args.output)
+    p = argparse.ArgumentParser(description="Score candidate genes for actionability")
+    p.add_argument("--genes", required=True)
+    p.add_argument("--model", default=str(config.MODEL_ROOT / "tdl_actionability_model.joblib"))
+    p.add_argument("--output", default=str(config.OUTPUT_ROOT / "ranked_gene_actionability_scores.csv"))
+    args = p.parse_args()
+    start_log("score")
+    try:
+        score(args.genes, args.model, args.output)
+    finally:
+        close_log()
 
 
 if __name__ == "__main__":
