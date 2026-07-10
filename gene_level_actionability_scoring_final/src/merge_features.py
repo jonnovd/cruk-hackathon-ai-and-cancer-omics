@@ -20,8 +20,12 @@ Feature -> source (see data/features_we_agree 1.md):
    9 oe_lof_upper                    gnomad.v2.1.1.lof_metrics.by_gene.txt
   10 partner_count                   numSyntheticLethalPartners/synlethality.csv
 
+Target (data/target_output.md), appended as the last column:
+   TDL_target   TCRD Target Development Level as a REGRESSION value 0-3
+                (Tdark=0, Tbio=1, Tchem=2, Tclin=3); unlabelled genes -> 'N/A'.
+
 Outputs:
-   data/merged_features.csv
+   data/merged_features.csv   (features 1-10 + TDL_target)
    data/merging_log.log
 """
 
@@ -48,13 +52,23 @@ DNDS = EX / "human_mouse_dnds_ratios.csv"
 ENHANCER = EX / "1-s2.0-S0002929720300124-mmc2.xlsx"
 SYNLETHAL = DATA / "numSyntheticLethalPartners" / "synlethality.csv"
 
+# Target (data/target_output.md): TCRD Target Development Level. The referenced
+# PharosTCRD_UniProt_Mapping.tsv is UniProt-keyed with no gene column, so we key
+# through its gene-name-enriched copy (same UniProt->TDL data, plus HGNC symbols).
+TARGET_TDL = DATA / "examples" / "PharosTCRD_UniProt_Mapping_with_gene_names.csv"
+
 OUT_CSV = DATA / "merged_features.csv"
 OUT_LOG = DATA / "merging_log.log"
 
 FEATURES_1_9 = ["TIER", "ROLE_IN_CANCER", "TRANSLOCATION_PARTNER", "SOMATIC",
                 "pLI", "Conservation", "dnds_ratios",
                 "ActivityLinking_EnhancerNumber", "oe_lof_upper"]
-COLUMN_ORDER = ["gene", *FEATURES_1_9, "partner_count"]
+TARGET_COL = "TDL_target"  # regression value 0-3 (Tdark..Tclin)
+COLUMN_ORDER = ["gene", *FEATURES_1_9, "partner_count", TARGET_COL]
+
+# TDL enum -> ordinal regression value. '+' boosts collapse to base tier; Tgray->0.
+TDL_TO_VALUE = {"Tdark": 0, "Tgray": 0, "Tbio": 1,
+                "Tchem": 2, "Tchem+": 2, "Tclin": 3, "Tclin+": 3}
 
 # --------------------------------------------------------------------------- #
 # Logging to data/merging_log.log (+ stderr)                                   #
@@ -201,6 +215,31 @@ def read_synlethal() -> pd.DataFrame:
     return s
 
 
+def read_target() -> pd.DataFrame:
+    section("Target  ·  TCRD Target Development Level -> regression value 0-3")
+    log("source: data/target_output.md -> TCRD PharosTCRD_UniProt_Mapping")
+    log(f"        keyed via gene-name-enriched copy: {TARGET_TDL.name}")
+    log("encoding (regression, not classification): Tdark=0, Tbio=1, Tchem=2, Tclin=3")
+    t = pd.read_csv(TARGET_TDL)
+    log(f"rows: {len(t):,}")
+    t["gene"] = t["gene_names"].map(norm)
+    t["tdl_raw"] = t["TDL"].astype(str).str.strip().str.strip('"')
+    t[TARGET_COL] = t["tdl_raw"].map(TDL_TO_VALUE)
+    unmapped = sorted(set(t.loc[t[TARGET_COL].isna() & (t["gene"] != ""), "tdl_raw"]))
+    if unmapped:
+        log(f"note: TDL values with no mapping (ignored): {unmapped}")
+    t = t[(t["gene"] != "") & t[TARGET_COL].notna()].copy()
+    t[TARGET_COL] = t[TARGET_COL].astype(int)
+    # A gene may map to several UniProt targets -> take the most developed tier.
+    dups = int((t["gene"].value_counts() > 1).sum())
+    t = t.sort_values(TARGET_COL).drop_duplicates("gene", keep="last")
+    dist = t[TARGET_COL].value_counts().sort_index().to_dict()
+    log(f"key: gene_names  ·  labelled genes: {len(t):,}  "
+        f"({dups} genes had >1 target -> highest tier)")
+    log(f"target distribution (value: n_genes): {dist}")
+    return t[["gene", TARGET_COL]]
+
+
 # --------------------------------------------------------------------------- #
 # Merge                                                                        #
 # --------------------------------------------------------------------------- #
@@ -216,6 +255,7 @@ def main() -> None:
     dnds = read_dnds()
     enh = read_enhancer()
     syn = read_synlethal()
+    target = read_target()
 
     section("Outer join of features 1-9 (row universe = union of their genes)")
     frames = [cosmic, gnomad, phast, dnds, enh]
@@ -237,7 +277,19 @@ def main() -> None:
     merged["partner_count"] = merged["partner_count"].map(
         lambda x: int(x) if float(x).is_integer() else x)
 
-    # Missing in features 1-9 -> literal 'N/A'
+    section("Left join of the target (TDL_target, regression 0-3)")
+    merged = merged.merge(target, on="gene", how="left")
+    labelled = int(merged[TARGET_COL].notna().sum())
+    log(f"target matched for {labelled:,}/{len(merged):,} genes "
+        f"({labelled/len(merged)*100:.1f}% coverage); "
+        f"{len(merged) - labelled:,} unlabelled genes -> 'N/A'")
+    dist = merged[TARGET_COL].dropna().astype(int).value_counts().sort_index().to_dict()
+    log(f"target distribution over the merged table (value: n_genes): {dist}")
+    merged[TARGET_COL] = merged[TARGET_COL].map(
+        lambda x: "N/A" if pd.isna(x) else int(x))
+
+    # Missing in features 1-9 -> literal 'N/A' (partner_count already 0-filled;
+    # TDL_target already N/A-filled above).
     merged = merged[COLUMN_ORDER]
     merged[FEATURES_1_9] = merged[FEATURES_1_9].where(merged[FEATURES_1_9].notna(), "N/A")
 
@@ -249,6 +301,9 @@ def main() -> None:
         log(f"   {col:<32} {present:6,d} / {len(merged):,}  ({present/len(merged)*100:5.1f}%)")
     nz = int((merged["partner_count"] != 0).sum())
     log(f"   {'partner_count':<32} {nz:6,d} / {len(merged):,}  ({nz/len(merged)*100:5.1f}%) non-zero")
+    lab = int((merged[TARGET_COL] != "N/A").sum())
+    log(f"   {TARGET_COL + ' (0-3 regression)':<32} {lab:6,d} / {len(merged):,}  "
+        f"({lab/len(merged)*100:5.1f}%) labelled")
 
     OUT_CSV.parent.mkdir(parents=True, exist_ok=True)
     merged.to_csv(OUT_CSV, index=False)
