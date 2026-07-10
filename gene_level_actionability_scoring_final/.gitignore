@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Throwaway driver scripts used during development
+scratch_*.py
+
+# Derived per-gene scan cache (regenerated on demand)
+data/cache/
+
+# ---- Large raw reference data (NOT versioned; too big for git) ----
+# COSMIC full variant tables (~2.3 GB CNA, ~8.3 GB non-coding)
+data/cosmic/Cosmic_CompleteCNA_*.tsv
+data/cosmic/Cosmic_NonCodingVariants_*.tsv
+# TCRD full MySQL dump (~7.9 GB) and heavy binaries
+data/Target_Central_Resource_Database/latest.sql.gz
+data/Target_Central_Resource_Database/*.pdf
+data/Target_Central_Resource_Database/*.xlsx
+# Bulky auxiliary example datasets (not used by the agreed pipeline)
+data/examples/*.xlsx
+data/examples/gnomad.v2.1.1.lof_metrics.by_gene.txt
+data/examples/human_mouse_dnds_ratios.csv
+
+# Large trained model artifacts (>100 MB, exceed GitHub's file limit;
+# regenerable from src, run_info.json for each is kept for provenance)
+models/model_4/druggability_regressor.joblib
+models/model_5/druggability_regressor.joblib
+
+# macOS
+.DS_Store

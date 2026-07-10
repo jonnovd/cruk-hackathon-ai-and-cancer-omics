@@ -1,0 +1,67 @@
+HEADER
+HEADER This is a pdb format file writen by the programm fpocket.                 
+HEADER It represents the atoms contacted by the voronoi vertices of the pocket.  
+HEADER                                                                           
+HEADER Information about the pocket    26:
+HEADER 0  - Pocket Score                      : -0.1629
+HEADER 1  - Drug Score                        : 0.0186
+HEADER 2  - Number of alpha spheres           :    55
+HEADER 3  - Mean alpha-sphere radius          : 3.9684
+HEADER 4  - Mean alpha-sphere Solvent Acc.    : 0.5412
+HEADER 5  - Mean B-factor of pocket residues  : 0.2142
+HEADER 6  - Hydrophobicity Score              : 26.0909
+HEADER 7  - Polarity Score                    :     6
+HEADER 8  - Amino Acid based volume Score     : 4.1818
+HEADER 9  - Pocket volume (Monte Carlo)       : 757.2083
+HEADER 10 - Pocket volume (convex hull)       : 198.8349
+HEADER 11 - Charge Score                      :     0
+HEADER 12 - Local hydrophobic density Score   : 20.6250
+HEADER 13 - Number of apolar alpha sphere     :    32
+HEADER 14 - Proportion of apolar alpha sphere : 0.5818
+ATOM   1901  CD2 HIS A 241     -42.637 -15.007  13.372  0.00  0.00           C 0
+ATOM   1924   CB ASN A 244     -45.690 -15.424  19.088  0.00  0.00           C 0
+ATOM   1904  NE2 HIS A 241     -43.786 -14.600  12.687  0.00  0.00           N 0
+ATOM   1903  CE1 HIS A 241     -44.707 -15.556  12.900  0.00  0.00           C 0
+ATOM   1927  ND2 ASN A 244     -44.175 -13.666  19.811  0.00  0.00           N 0
+ATOM   2010    O GLY A 255     -42.168  -6.649  17.722  0.56  4.29           O 0
+ATOM   2039   CD ARG A 259     -40.856  -6.159  12.955  0.00  0.00           C 0
+ATOM   1934   CG LEU A 245     -48.431 -19.199  14.570  0.00  0.00           C 0
+ATOM   1955   CB VAL A 248     -50.426 -14.339  18.284  0.00  0.00           C 0
+ATOM   1957  CG1 VAL A 248     -50.936 -13.330  17.246  0.00  0.00           C 0
+ATOM   1933    O LEU A 245     -50.591 -19.562  17.661  0.39  7.50           O 0
+ATOM   1930   CA LEU A 245     -48.425 -18.738  17.077  0.00  0.00           C 0
+ATOM   1935  CD1 LEU A 245     -47.491 -18.128  14.006  0.00  0.00           C 0
+ATOM   1902  ND1 HIS A 241     -44.207 -16.527  13.683  0.62  1.09           N 0
+ATOM   2040   NE ARG A 259     -40.970  -6.104  11.482  0.00  0.00           N 0
+ATOM   1900   CG HIS A 241     -42.904 -16.203  13.980  0.00  0.00           C 0
+ATOM   1866   CD GLU A 237     -35.653 -12.320  14.686  0.00  0.00           C 0
+ATOM   1863   CB GLU A 237     -36.352 -14.740  15.248  0.00  0.00           C 0
+ATOM   1868  OE2 GLU A 237     -35.243 -12.519  13.519  0.59  7.50           O 0
+ATOM   2028   CB LEU A 258     -38.228  -9.683  19.039  0.00  0.00           C 0
+ATOM   2008   CA GLY A 255     -44.038  -7.301  19.087  0.00  0.00           C 0
+ATOM   1958  CG2 VAL A 248     -49.002 -13.858  18.603  0.00  0.00           C 0
+ATOM   1929    N LEU A 245     -47.290 -18.147  17.806  0.00  0.00           N 0
+ATOM   1923    C ASN A 244     -47.501 -17.204  18.733  0.00  0.00           C 0
+ATOM   2032  CD2 LEU A 258     -38.211 -12.095  19.718  0.00  0.00           C 0
+ATOM   1887   CB PHE A 240     -39.921 -15.717  19.854  0.00  0.00           C 0
+ATOM   1890  CD1 PHE A 240     -39.668 -15.865  22.366  0.00  0.00           C 0
+ATOM   1861   CA GLU A 237     -36.702 -15.677  16.421  0.00  0.00           C 0
+ATOM   1864    O GLU A 237     -38.866 -16.672  16.276  0.73  2.14           O 0
+ATOM   2004    O THR A 254     -43.496  -7.128  21.800  0.00  0.00           O 0
+ATOM   1867  OE1 GLU A 237     -36.013 -11.185  15.076  0.63  1.07           O 0
+ATOM   1895    N HIS A 241     -41.475 -17.170  17.279  0.00  0.00           N 0
+ATOM   1886    C PHE A 240     -41.707 -16.975  18.579  0.00  0.00           C 0
+ATOM   2031  CD1 LEU A 258     -37.774 -10.358  21.445  0.00  0.00           C 0
+ATOM   1898   CB HIS A 241     -41.973 -16.968  14.884  0.00  0.00           C 0
+ATOM   1865   CG GLU A 237     -35.658 -13.455  15.728  0.00  0.00           C 0
+ATOM   2036   CB ARG A 259     -39.349  -6.524  14.938  0.00  0.00           C 0
+ATOM   2038   CG ARG A 259     -39.432  -6.509  13.406  0.00  0.00           C 0
+ATOM   1896   CA HIS A 241     -42.554 -17.160  16.291  0.00  0.00           C 0
+ATOM   2033    N ARG A 259     -38.116  -7.390  16.851  0.00  0.00           N 0
+ATOM   2034   CA ARG A 259     -37.965  -6.956  15.454  0.00  0.00           C 0
+ATOM   1954    C VAL A 248     -52.732 -14.330  19.480  0.00  0.00           C 0
+ATOM   1964   CG GLU A 249     -56.526 -16.672  18.930  0.00  0.00           C 0
+ATOM   1959    N GLU A 249     -53.529 -15.245  20.031  0.72  3.28           N 0
+ATOM   1956    O VAL A 248     -53.202 -13.318  18.970  0.00  0.00           O 0
+TER
+END

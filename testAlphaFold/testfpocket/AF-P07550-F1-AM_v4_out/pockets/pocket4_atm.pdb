@@ -1,0 +1,41 @@
+HEADER
+HEADER This is a pdb format file writen by the programm fpocket.                 
+HEADER It represents the atoms contacted by the voronoi vertices of the pocket.  
+HEADER                                                                           
+HEADER Information about the pocket     4:
+HEADER 0  - Pocket Score                      : -0.0136
+HEADER 1  - Drug Score                        : 0.0021
+HEADER 2  - Number of alpha spheres           :    18
+HEADER 3  - Mean alpha-sphere radius          : 4.1150
+HEADER 4  - Mean alpha-sphere Solvent Acc.    : 0.6744
+HEADER 5  - Mean B-factor of pocket residues  : 0.2932
+HEADER 6  - Hydrophobicity Score              : 40.5000
+HEADER 7  - Polarity Score                    :     3
+HEADER 8  - Amino Acid based volume Score     : 4.3333
+HEADER 9  - Pocket volume (Monte Carlo)       : 290.3023
+HEADER 10 - Pocket volume (convex hull)       : 9.7447
+HEADER 11 - Charge Score                      :     1
+HEADER 12 - Local hydrophobic density Score   : 8.0000
+HEADER 13 - Number of apolar alpha sphere     :     9
+HEADER 14 - Proportion of apolar alpha sphere : 0.5000
+ATOM   1377   CB THR A 177      23.508  -4.988 -11.501  0.00  0.00           C 0
+ATOM   1421  CD1 ILE A 182      24.803  -0.899 -14.888  0.00  0.00           C 0
+ATOM   1375   CA THR A 177      22.615  -4.092 -12.375  0.00  0.00           C 0
+ATOM   1379  CG2 THR A 177      23.498  -4.563 -10.033  0.00  0.00           C 0
+ATOM   1366  NH1 ARG A 175      21.191   5.388  -9.346  0.00  0.00           N 0
+ATOM   1451   CB ALA A 186      22.508   7.183 -17.037  0.00  0.00           C 0
+ATOM   1420  CG2 ILE A 182      24.294   1.994 -15.835  0.00  0.00           C 0
+ATOM   1418    O ILE A 182      21.682   3.764 -16.508  0.62  1.07           O 0
+ATOM   1373    O ALA A 176      20.699  -2.052 -11.945  0.00  0.00           O 0
+ATOM   1445  CE2 TYR A 185      19.138   1.053 -12.543  0.00  0.00           C 0
+ATOM   1364   CD ARG A 175      19.737   2.903  -9.088  0.00  0.00           C 0
+ATOM   1361   CB ARG A 175      19.286   0.428  -8.852  0.00  0.00           C 0
+ATOM   1439   CB TYR A 185      19.395   4.716 -13.513  0.00  0.00           C 0
+ATOM   1448    N ALA A 186      20.430   6.630 -15.923  0.00  0.00           N 0
+ATOM   1440    O TYR A 185      19.376   7.755 -14.293  0.81  3.21           O 0
+ATOM   1449   CA ALA A 186      21.255   7.753 -16.361  0.00  0.00           C 0
+ATOM   1438    C TYR A 185      19.519   6.725 -14.950  0.00  0.00           C 0
+ATOM   1443  CD2 TYR A 185      19.658   2.304 -12.890  0.00  0.00           C 0
+ATOM   1419  CG1 ILE A 182      23.444  -0.189 -14.863  0.00  0.00           C 0
+TER
+END

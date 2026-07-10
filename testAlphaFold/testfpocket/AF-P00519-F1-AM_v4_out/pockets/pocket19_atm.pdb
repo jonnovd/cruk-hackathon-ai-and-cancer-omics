@@ -1,0 +1,43 @@
+HEADER
+HEADER This is a pdb format file writen by the programm fpocket.                 
+HEADER It represents the atoms contacted by the voronoi vertices of the pocket.  
+HEADER                                                                           
+HEADER Information about the pocket    19:
+HEADER 0  - Pocket Score                      : 0.0451
+HEADER 1  - Drug Score                        : 0.0090
+HEADER 2  - Number of alpha spheres           :    24
+HEADER 3  - Mean alpha-sphere radius          : 3.7611
+HEADER 4  - Mean alpha-sphere Solvent Acc.    : 0.4977
+HEADER 5  - Mean B-factor of pocket residues  : 0.9390
+HEADER 6  - Hydrophobicity Score              : 25.5455
+HEADER 7  - Polarity Score                    :     4
+HEADER 8  - Amino Acid based volume Score     : 3.8182
+HEADER 9  - Pocket volume (Monte Carlo)       : 260.2514
+HEADER 10 - Pocket volume (convex hull)       : 16.6040
+HEADER 11 - Charge Score                      :     1
+HEADER 12 - Local hydrophobic density Score   : 16.0000
+HEADER 13 - Number of apolar alpha sphere     :    17
+HEADER 14 - Proportion of apolar alpha sphere : 0.7083
+ATOM   1118  CG2 ILE A 145     -23.621  14.421  10.445  0.00  0.00           C 0
+ATOM   1117  CG1 ILE A 145     -24.730  12.268  11.265  0.00  0.00           C 0
+ATOM   1106    O SER A 143     -19.679  12.603   6.899  0.69  4.29           O 0
+ATOM   1109   CA GLY A 144     -20.199  11.286   9.342  0.00  0.00           C 0
+ATOM   1110    C GLY A 144     -20.708  12.406  10.262  0.00  0.00           C 0
+ATOM   1084    O LEU A 140     -16.727   7.501   7.312  0.44  1.07           O 0
+ATOM   1689   CB ALA A 217     -19.967   4.155   8.290  0.00  0.00           C 0
+ATOM   1095  CD2 LEU A 141     -18.528   6.178  11.367  0.00  0.00           C 0
+ATOM   1697   CD PRO A 218     -21.745   6.274   5.358  0.00  0.00           C 0
+ATOM   1696   CG PRO A 218     -22.507   6.661   4.094  0.00  0.00           C 0
+ATOM   1683    O PRO A 216     -24.120   4.622   7.418  0.50  6.43           O 0
+ATOM   1670   CB TYR A 215     -26.129   7.535  10.776  0.00  0.00           C 0
+ATOM   1108    N GLY A 144     -18.895  11.561   8.727  0.00  0.00           N 0
+ATOM   1716  NH2 ARG A 220     -19.208  10.098   3.625  0.50  3.28           N 0
+ATOM   1687   CA ALA A 217     -21.359   4.422   7.710  0.00  0.00           C 0
+ATOM   1119  CD1 ILE A 145     -26.165  12.714  10.953  0.00  0.00           C 0
+ATOM   1672   CG TYR A 215     -27.134   8.530  11.326  0.00  0.00           C 0
+ATOM   1673  CD1 TYR A 215     -28.437   8.592  10.792  0.00  0.00           C 0
+ATOM   1137   OG SER A 148     -22.730   9.322  11.011  0.00  0.00           O 0
+ATOM   1112    N ILE A 145     -21.764  12.099  11.014  0.62  1.09           N 0
+ATOM   1135   CB SER A 148     -21.852   8.430  11.674  0.00  0.00           C 0
+TER
+END

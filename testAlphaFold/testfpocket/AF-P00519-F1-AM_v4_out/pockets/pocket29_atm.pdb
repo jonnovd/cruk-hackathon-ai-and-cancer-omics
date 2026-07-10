@@ -1,0 +1,44 @@
+HEADER
+HEADER This is a pdb format file writen by the programm fpocket.                 
+HEADER It represents the atoms contacted by the voronoi vertices of the pocket.  
+HEADER                                                                           
+HEADER Information about the pocket    29:
+HEADER 0  - Pocket Score                      : 0.0100
+HEADER 1  - Drug Score                        : 0.0002
+HEADER 2  - Number of alpha spheres           :    18
+HEADER 3  - Mean alpha-sphere radius          : 3.9804
+HEADER 4  - Mean alpha-sphere Solvent Acc.    : 0.5135
+HEADER 5  - Mean B-factor of pocket residues  : 0.7341
+HEADER 6  - Hydrophobicity Score              : 8.4444
+HEADER 7  - Polarity Score                    :     9
+HEADER 8  - Amino Acid based volume Score     : 5.6667
+HEADER 9  - Pocket volume (Monte Carlo)       : 293.0950
+HEADER 10 - Pocket volume (convex hull)       : 14.2737
+HEADER 11 - Charge Score                      :     2
+HEADER 12 - Local hydrophobic density Score   : 2.0000
+HEADER 13 - Number of apolar alpha sphere     :     3
+HEADER 14 - Proportion of apolar alpha sphere : 0.1667
+ATOM   2297    O GLU A 292      -0.354  -9.808 -10.899  0.41  1.07           O 0
+ATOM   2288    O LYS A 291      -2.749  -9.619 -14.576  0.70  2.14           O 0
+ATOM   2294   CA GLU A 292      -0.206 -10.017 -13.311  0.00  0.00           C 0
+ATOM   2301  OE2 GLU A 292       0.321 -13.241 -13.372  0.00  0.00           O 0
+ATOM   2287   CB LYS A 291      -1.588  -9.379 -17.540  0.00  0.00           C 0
+ATOM   2300  OE1 GLU A 292      -0.073 -13.102 -15.555  0.00  0.00           O 0
+ATOM   1839  NE1 TRP A 235      -5.256 -10.434 -19.209  0.68  1.09           N 0
+ATOM   1818  OD1 ASP A 233      -3.993 -12.781 -20.790  0.00  0.00           O 0
+ATOM   2797   OH TYR A 353      -1.250  -9.137  -7.748  0.00  0.00           O 0
+ATOM   2316   CD LYS A 294      -5.883 -10.281 -10.798  0.00  0.00           C 0
+ATOM   2313   CB LYS A 294      -4.739  -8.669  -9.289  0.00  0.00           C 0
+ATOM   2833   NZ LYS A 357       0.381 -11.784  -8.820  0.42  7.66           N 0
+ATOM   1841  CZ2 TRP A 235      -5.827  -9.269 -17.009  0.00  0.00           C 0
+ATOM    725  NE2 HIS A  95      -9.086 -16.287 -14.857  0.63  5.47           N 0
+ATOM   1809  CE2 TYR A 232      -5.687 -17.757 -17.290  0.00  0.00           C 0
+ATOM   2318   NZ LYS A 294      -7.416 -11.532 -12.259  0.36  2.19           N 0
+ATOM   1812    N ASP A 233      -7.682 -14.404 -20.040  0.53  3.28           N 0
+ATOM   1807  CD2 TYR A 232      -7.043 -17.544 -17.599  0.00  0.00           C 0
+ATOM   2315   CG LYS A 294      -4.957  -9.063 -10.754  0.00  0.00           C 0
+ATOM   1810   OH TYR A 232      -3.464 -18.278 -18.040  0.58  5.36           O 0
+ATOM   1811   CZ TYR A 232      -4.776 -18.070 -18.321  0.00  0.00           C 0
+ATOM   2317   CE LYS A 294      -6.203 -10.684 -12.236  0.00  0.00           C 0
+TER
+END

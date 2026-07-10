@@ -1,6 +1,0 @@
-gene,human_ortholog,final_actionability_score,actionability_rank,ml_actionability_score,ml_actionability_probability,learned_weight_actionability_score,top_learned_weight_contributors
-BRAF,BRAF,95.10,1,96.20,0.9620,94.00,"oncokb_level_numeric=30.00; functional_impact_score=22.00; conservation_score=18.00"
-ALK,ALK,88.55,2,90.10,0.9010,87.00,"oncokb_level_numeric=22.50; drug_target_score=19.00; functional_impact_score=18.50"
-BRCA2,BRCA2,84.30,3,82.60,0.8260,86.00,"synthetic_lethal_score=21.00; functional_impact_score=18.00; conservation_score=17.00"
-GENE_Z,GENE_Z,40.35,4,32.70,0.3270,48.00,"functional_impact_score=14.00; domain_overlap_score=8.00; conservation_score=7.00"
-GENE_Y,GENE_Y,18.40,5,12.80,0.1280,24.00,"functional_impact_score=10.00; conservation_score=6.00; literature_support_score=2.00"

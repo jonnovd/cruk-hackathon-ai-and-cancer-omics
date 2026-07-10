@@ -1,0 +1,49 @@
+HEADER
+HEADER This is a pdb format file writen by the programm fpocket.                 
+HEADER It represents the atoms contacted by the voronoi vertices of the pocket.  
+HEADER                                                                           
+HEADER Information about the pocket    59:
+HEADER 0  - Pocket Score                      : -0.1309
+HEADER 1  - Drug Score                        : 0.0060
+HEADER 2  - Number of alpha spheres           :    45
+HEADER 3  - Mean alpha-sphere radius          : 4.1508
+HEADER 4  - Mean alpha-sphere Solvent Acc.    : 0.5598
+HEADER 5  - Mean B-factor of pocket residues  : 0.2552
+HEADER 6  - Hydrophobicity Score              : 31.3000
+HEADER 7  - Polarity Score                    :     4
+HEADER 8  - Amino Acid based volume Score     : 3.3000
+HEADER 9  - Pocket volume (Monte Carlo)       : 396.2365
+HEADER 10 - Pocket volume (convex hull)       : 54.5571
+HEADER 11 - Charge Score                      :     1
+HEADER 12 - Local hydrophobic density Score   : 23.0000
+HEADER 13 - Number of apolar alpha sphere     :    24
+HEADER 14 - Proportion of apolar alpha sphere : 0.5333
+ATOM   8488  CG2 THR A1111     -21.249  36.420 -33.495  0.00  0.00           C 0
+ATOM   8461   OG SER A1106     -20.416  41.331 -37.379  0.66  2.14           O 0
+ATOM   8460    O SER A1106     -23.420  39.505 -36.932  0.00  0.00           O 0
+ATOM   8451    O ALA A1104     -21.735  43.355 -34.455  0.64  5.36           O 0
+ATOM   8444    O THR A1103     -20.225  44.361 -31.939  0.66  3.21           O 0
+ATOM   8450   CB ALA A1104     -20.153  45.834 -34.853  0.00  0.00           C 0
+ATOM   8432    O PRO A1101     -20.085  41.260 -27.680  0.00  0.00           O 0
+ATOM   8513  CD1 PHE A1114     -15.594  37.196 -30.265  0.00  0.00           C 0
+ATOM   8430    C PRO A1101     -19.027  41.887 -27.632  0.00  0.00           C 0
+ATOM   8431   CB PRO A1101     -17.877  39.773 -26.760  0.00  0.00           C 0
+ATOM   8044  CE1 HIS A1053     -14.314  40.545 -36.490  0.00  0.00           C 0
+ATOM   8482    O ALA A1110     -16.938  36.618 -35.744  0.70  2.14           O 0
+ATOM   8481   CB ALA A1110     -18.645  38.672 -37.774  0.00  0.00           C 0
+ATOM   8484   CA THR A1111     -19.137  35.459 -34.497  0.00  0.00           C 0
+ATOM   8483    N THR A1111     -19.135  36.173 -35.785  0.75  1.09           N 0
+ATOM   8512   CG PHE A1114     -14.704  37.356 -31.344  0.00  0.00           C 0
+ATOM   8426    O CYS A1100     -16.242  43.415 -28.195  0.39  7.50           O 0
+ATOM   8514  CD2 PHE A1114     -13.442  37.942 -31.121  0.00  0.00           C 0
+ATOM   8515  CE1 PHE A1114     -15.228  37.625 -28.976  0.00  0.00           C 0
+ATOM   8429   CA PRO A1101     -17.686  41.136 -27.453  0.00  0.00           C 0
+ATOM   8487    O THR A1111     -17.702  33.800 -33.546  0.38  4.29           O 0
+ATOM   8045  NE2 HIS A1053     -15.084  41.299 -37.288  0.00  0.00           N 0
+ATOM   8420  CG2 ILE A1099     -11.872  41.575 -29.849  0.00  0.00           C 0
+ATOM   8480    C ALA A1110     -18.021  36.680 -36.327  0.00  0.00           C 0
+ATOM   8510   CB PHE A1114     -15.080  36.859 -32.730  0.00  0.00           C 0
+ATOM   8517   CZ PHE A1114     -13.966  38.205 -28.757  0.00  0.00           C 0
+ATOM   8516  CE2 PHE A1114     -13.069  38.345 -29.827  0.00  0.00           C 0
+TER
+END

@@ -1,0 +1,128 @@
+[16:48:56] === log started: /home/jovyan/bare-gpu/ST01_TIGER/cruk-hackathon-ai-and-cancer-omics/gene_level_actionability_scoring_final/outputs/output_12/logs/train_20260710_164856.log ===
+[16:48:56] === TRAINING RUN version 12  ->  models/model_12  +  outputs/output_12 ===
+[16:48:58] Loaded merged_features_enriched.csv: 34,600 genes (18,495 labelled, 16,105 unlabelled)
+[16:48:58] Label distribution: Tdark(0)=4068, Tbio(1)=11796, Tchem(2)=1943, Tclin(3)=688
+[16:48:58] Feature completeness (labelled): pLI=91.7%, oe_lof_upper=91.7%, mis_z=93.1%, lof_z=91.7%, oe_mis=93.1%, num_coding_exons=93.1%, pNull=91.7%, exp_lof=91.7%, possible_lof=91.7%, cds_length=93.1%, gene_length=93.1%, Conservation=93.1%, dnds_ratios=87.1%, ActivityLinking_EnhancerNumber=93.1%, obs_mis=93.1%, exp_mis=93.1%, oe_mis_lower=93.1%, oe_mis_upper=93.1%, possible_mis=93.1%, mu_mis=93.1%, obs_mis_pphen=92.6%, exp_mis_pphen=92.6%, oe_mis_pphen=92.6%, obs_syn=93.1%, exp_syn=93.1%, oe_syn=93.1%, syn_z=93.1%, possible_syn=93.1%, mu_syn=93.1%, obs_lof=91.7%, oe_lof=91.7%, oe_lof_lower=91.7%, mu_lof=91.7%, pRec=91.7%, n_sites=91.7%, classic_caf=91.7%, max_af=91.7%, obs_het_lof=91.7%, obs_hom_lof=91.7%, exac_pLI=89.8%, exac_oe_lof=89.8%, tcrd_jensenlab_pubmed_score=64.1%, tcrd_ncbi_gene_pubmed_count=97.6%, tcrd_pubtator_score=91.4%, tcrd_ab_count=97.6%, tcrd_mab_count=97.6%, tcrd_ebi_total_patent_count=9.1%, tcrd_hpa_tissue_specificity_index=54.3%, tcrd_hpm_protein_tissue_specificity_index=84.8%, tcrd_is_transcription_factor=8.6%, tcrd_cmpd_max_activity=13.0%, partner_count=100.0%, Kinase_domain=100.0%, GPCR_domain=100.0%, Ion_channel_domain=100.0%, Nuclear_hormone_receptor_domain=100.0%, Protease_domain=100.0%, Phosphodiesterase_domain=100.0%, Epigenetic_reader_writer_eraser_domain=100.0%, E3_ligase_RING_domain=100.0%, Transporter_SLC_ABC_domain=100.0%, Zinc_finger_TF_domain=100.0%, PPI_interface_domain=100.0%, TM_domain_count=100.0%, is_cancer_census=100.0%, is_oncogene=100.0%, is_tsg=100.0%, cna_total=100.0%, cna_gain=100.0%, cna_loss=100.0%, cna_gain_frac=100.0%, cna_sample_count=100.0%, noncoding_mut_count=100.0%, noncoding_sample_count=100.0%, tcrd_drug_count=100.0%, tcrd_cmpd_activity_count=100.0%, pp_interaction_weak300=100.0%, pp_interaction_med500=100.0%, pp_interaction_strong700=100.0%
+[16:48:58] Single-model run: XGBoostGPU (skipping the bake-off)
+[16:49:00] Tuning XGBoostGPU with Optuna (40 TPE trials)...
+[16:53:03]   tuned XGBoostGPU: best CV RMSE=0.2233 over 40 trials  ·  best params: {'n_estimators': 468, 'learning_rate': 0.01774, 'max_depth': 7, 'min_child_weight': 14, 'subsample': 0.74366, 'colsample_bytree': 0.80191, 'reg_lambda': 2.71599, 'gamma': 0.03179}
+[16:53:03] Honest OOF with the tuned model (5-fold stratified cross-validation)...
+[16:53:09] Cross-validated headline metrics (pooled OOF | per-fold mean±std):
+[16:53:09]     MAE       +0.1077   |   +0.1077 ± 0.0017
+[16:53:09]     RMSE      +0.2233   |   +0.2233 ± 0.0044
+[16:53:09]     R2        +0.8944   |   +0.8944 ± 0.0041
+[16:53:09]     Spearman  +0.8358   |   +0.8359 ± 0.0018
+[16:53:09]     (ordinal) quadratic_kappa=0.929  tier_accuracy=0.933  within_1_tier=1.000
+[16:53:09] Saved cross-validation metrics: cross_validation_metrics.csv, cross_validation_metrics.json
+[16:53:09] Refitting tuned model on all labelled genes...
+[16:53:10] Computing feature importance (permutation)...
+[16:55:16] Importance (permutation, rise in RMSE):
+                                  feature  perm_importance     perm_std  native_importance  shap_mean_abs  perm_weight
+                          tcrd_drug_count         0.353513 3.337465e-03           0.103526       0.122433     0.327238
+                 tcrd_cmpd_activity_count         0.301566 2.723473e-03           0.255929       0.196842     0.279152
+              tcrd_jensenlab_pubmed_score         0.093494 1.328441e-03           0.038239       0.091926     0.086545
+              tcrd_ncbi_gene_pubmed_count         0.072945 9.051261e-04           0.056450       0.109215     0.067524
+                            tcrd_ab_count         0.071790 1.051313e-03           0.013426       0.083920     0.066454
+                      tcrd_pubtator_score         0.065332 8.660970e-04           0.025784       0.073962     0.060476
+                   tcrd_cmpd_max_activity         0.016982 4.170736e-04           0.368037       0.030020     0.015720
+                 pp_interaction_strong700         0.010528 3.974881e-04           0.003354       0.014919     0.009746
+                   pp_interaction_weak300         0.010065 5.175859e-04           0.002423       0.006282     0.009317
+                    pp_interaction_med500         0.007655 2.895421e-04           0.002164       0.004437     0.007086
+                             Conservation         0.004525 1.885102e-04           0.002222       0.003191     0.004189
+                              dnds_ratios         0.003790 1.456276e-04           0.002590       0.003298     0.003508
+                            cna_gain_frac         0.003138 9.066347e-05           0.001658       0.002806     0.002905
+tcrd_hpm_protein_tissue_specificity_index         0.002984 1.044986e-04           0.002038       0.003062     0.002763
+           ActivityLinking_EnhancerNumber         0.002901 7.684968e-05           0.003100       0.004012     0.002685
+        tcrd_hpa_tissue_specificity_index         0.002719 1.130460e-04           0.002282       0.002580     0.002517
+                           tcrd_mab_count         0.002361 1.003415e-04           0.020370       0.003357     0.002185
+                                 cna_loss         0.002318 4.362479e-05           0.001162       0.001452     0.002146
+                                 cna_gain         0.002233 8.962857e-05           0.001207       0.001922     0.002067
+                              gene_length         0.002061 8.869849e-05           0.001756       0.001871     0.001908
+                      noncoding_mut_count         0.002050 5.057229e-05           0.001192       0.001159     0.001898
+                            Kinase_domain         0.001871 7.445269e-05           0.003249       0.002009     0.001732
+                                cna_total         0.001827 6.940255e-05           0.001275       0.001243     0.001691
+                         num_coding_exons         0.001626 7.997421e-05           0.002090       0.002273     0.001505
+                                     pRec         0.001611 7.583251e-05           0.001144       0.001156     0.001491
+                         cna_sample_count         0.001588 6.978566e-05           0.001190       0.001243     0.001470
+                             oe_mis_pphen         0.001551 6.613405e-05           0.001971       0.001862     0.001435
+                                    syn_z         0.001517 7.246238e-05           0.001137       0.001239     0.001405
+                              exac_oe_lof         0.001453 5.714571e-05           0.002527       0.001134     0.001345
+                                 exac_pLI         0.001358 4.075527e-05           0.007430       0.001336     0.001257
+                                   oe_syn         0.001257 4.512209e-05           0.001006       0.001194     0.001164
+                          TM_domain_count         0.001241 6.623119e-05           0.001786       0.002417     0.001149
+                            partner_count         0.001225 1.234478e-04           0.001551       0.000806     0.001134
+                            exp_mis_pphen         0.001184 4.858169e-05           0.002126       0.000973     0.001096
+                                    lof_z         0.001172 5.383119e-05           0.001320       0.001262     0.001085
+                            obs_mis_pphen         0.001171 3.226080e-05           0.002566       0.001166     0.001084
+                                    mis_z         0.001130 4.177733e-05           0.002768       0.001251     0.001046
+                   noncoding_sample_count         0.001116 3.272569e-05           0.001022       0.000857     0.001033
+                                   max_af         0.001016 4.067750e-05           0.001115       0.000891     0.000940
+              tcrd_ebi_total_patent_count         0.000997 6.339721e-05           0.003123       0.002242     0.000923
+                             oe_mis_upper         0.000996 4.681600e-05           0.001274       0.000810     0.000922
+                                  n_sites         0.000981 3.523251e-05           0.001072       0.001016     0.000908
+                                  obs_mis         0.000911 3.053805e-05           0.001192       0.001144     0.000844
+                                   mu_syn         0.000866 3.479774e-05           0.001145       0.000992     0.000802
+                             oe_lof_upper         0.000854 3.822834e-05           0.002955       0.001077     0.000790
+                             possible_lof         0.000830 2.956104e-05           0.000949       0.000724     0.000769
+                                   oe_mis         0.000793 2.644318e-05           0.002079       0.000807     0.000734
+                             oe_mis_lower         0.000790 3.374381e-05           0.000976       0.000868     0.000731
+                       Ion_channel_domain         0.000786 4.171908e-05           0.002477       0.001702     0.000728
+                                  exp_mis         0.000758 3.369622e-05           0.001070       0.000933     0.000702
+                                      pLI         0.000747 2.404104e-05           0.003060       0.000722     0.000692
+                                   mu_lof         0.000737 5.272404e-05           0.001120       0.000650     0.000682
+                                  obs_syn         0.000700 2.692835e-05           0.001022       0.000693     0.000648
+                             possible_syn         0.000694 2.824783e-05           0.001138       0.000645     0.000642
+                             possible_mis         0.000685 2.932600e-05           0.000993       0.001092     0.000634
+                              classic_caf         0.000651 2.881840e-05           0.000989       0.000506     0.000603
+                                   oe_lof         0.000644 2.123980e-05           0.001171       0.000581     0.000596
+                             oe_lof_lower         0.000622 2.658898e-05           0.001247       0.000582     0.000576
+                                    pNull         0.000622 3.207187e-05           0.001144       0.000734     0.000576
+                                   mu_mis         0.000605 2.396232e-05           0.001035       0.000521     0.000560
+                               cds_length         0.000595 3.553598e-05           0.002105       0.000623     0.000551
+                                  exp_lof         0.000576 2.757748e-05           0.001197       0.000634     0.000533
+                                  exp_syn         0.000562 2.641461e-05           0.001165       0.000487     0.000521
+                     PPI_interface_domain         0.000526 6.990528e-05           0.001448       0.000415     0.000487
+                                  obs_lof         0.000445 3.052029e-05           0.000984       0.000379     0.000412
+             tcrd_is_transcription_factor         0.000315 2.630988e-05           0.000946       0.000659     0.000292
+                              obs_het_lof         0.000300 1.777943e-05           0.000983       0.000371     0.000277
+                          Protease_domain         0.000290 3.954651e-05           0.001269       0.000376     0.000269
+                 Phosphodiesterase_domain         0.000119 1.092143e-05           0.001154       0.000188     0.000110
+                              obs_hom_lof         0.000100 4.382034e-06           0.000704       0.000126     0.000093
+                    E3_ligase_RING_domain         0.000092 2.732747e-05           0.001253       0.000135     0.000085
+                    Zinc_finger_TF_domain         0.000075 1.560920e-05           0.001100       0.000160     0.000070
+               Transporter_SLC_ABC_domain         0.000071 2.024141e-05           0.000971       0.000156     0.000066
+                         is_cancer_census         0.000043 4.305256e-06           0.002980       0.000057     0.000039
+                              is_oncogene         0.000033 2.532921e-06           0.002182       0.000042     0.000030
+                              GPCR_domain         0.000005 5.837205e-07           0.000824       0.000019     0.000005
+   Epigenetic_reader_writer_eraser_domain         0.000005 1.762486e-06           0.000692       0.000011     0.000005
+          Nuclear_hormone_receptor_domain         0.000002 6.703912e-07           0.000629       0.000010     0.000002
+                                   is_tsg         0.000000 0.000000e+00           0.000000       0.000000     0.000000
+[16:55:16] --full: completing artifacts for run 12 (evaluate -> score -> visualize)...
+[16:55:16] Evaluating run version 12 (models/model_12)
+[16:55:17] Loaded merged_features_enriched.csv: 34,600 genes (18,495 labelled, 16,105 unlabelled)
+[16:55:17] Label distribution: Tdark(0)=4068, Tbio(1)=11796, Tchem(2)=1943, Tclin(3)=688
+[16:55:17] Feature completeness (labelled): pLI=91.7%, oe_lof_upper=91.7%, mis_z=93.1%, lof_z=91.7%, oe_mis=93.1%, num_coding_exons=93.1%, pNull=91.7%, exp_lof=91.7%, possible_lof=91.7%, cds_length=93.1%, gene_length=93.1%, Conservation=93.1%, dnds_ratios=87.1%, ActivityLinking_EnhancerNumber=93.1%, obs_mis=93.1%, exp_mis=93.1%, oe_mis_lower=93.1%, oe_mis_upper=93.1%, possible_mis=93.1%, mu_mis=93.1%, obs_mis_pphen=92.6%, exp_mis_pphen=92.6%, oe_mis_pphen=92.6%, obs_syn=93.1%, exp_syn=93.1%, oe_syn=93.1%, syn_z=93.1%, possible_syn=93.1%, mu_syn=93.1%, obs_lof=91.7%, oe_lof=91.7%, oe_lof_lower=91.7%, mu_lof=91.7%, pRec=91.7%, n_sites=91.7%, classic_caf=91.7%, max_af=91.7%, obs_het_lof=91.7%, obs_hom_lof=91.7%, exac_pLI=89.8%, exac_oe_lof=89.8%, tcrd_jensenlab_pubmed_score=64.1%, tcrd_ncbi_gene_pubmed_count=97.6%, tcrd_pubtator_score=91.4%, tcrd_ab_count=97.6%, tcrd_mab_count=97.6%, tcrd_ebi_total_patent_count=9.1%, tcrd_hpa_tissue_specificity_index=54.3%, tcrd_hpm_protein_tissue_specificity_index=84.8%, tcrd_is_transcription_factor=8.6%, tcrd_cmpd_max_activity=13.0%, partner_count=100.0%, Kinase_domain=100.0%, GPCR_domain=100.0%, Ion_channel_domain=100.0%, Nuclear_hormone_receptor_domain=100.0%, Protease_domain=100.0%, Phosphodiesterase_domain=100.0%, Epigenetic_reader_writer_eraser_domain=100.0%, E3_ligase_RING_domain=100.0%, Transporter_SLC_ABC_domain=100.0%, Zinc_finger_TF_domain=100.0%, PPI_interface_domain=100.0%, TM_domain_count=100.0%, is_cancer_census=100.0%, is_oncogene=100.0%, is_tsg=100.0%, cna_total=100.0%, cna_gain=100.0%, cna_loss=100.0%, cna_gain_frac=100.0%, cna_sample_count=100.0%, noncoding_mut_count=100.0%, noncoding_sample_count=100.0%, tcrd_drug_count=100.0%, tcrd_cmpd_activity_count=100.0%, pp_interaction_weak300=100.0%, pp_interaction_med500=100.0%, pp_interaction_strong700=100.0%
+[16:55:17] In-sample: MAE=0.0799 RMSE=0.1680 R2=0.940 Spearman=0.848 kappa=0.964 tierAcc=0.966
+[16:55:17] NOTE: these are in-sample; see outputs/oof_predictions.csv for honest OOF.
+[16:55:17] Scoring with run version 12 (models/model_12)
+[16:55:18] Loaded merged_features_enriched.csv: 34,600 genes (18,495 labelled, 16,105 unlabelled)
+[16:55:18] Label distribution: Tdark(0)=4068, Tbio(1)=11796, Tchem(2)=1943, Tclin(3)=688
+[16:55:18] Feature completeness (labelled): pLI=91.7%, oe_lof_upper=91.7%, mis_z=93.1%, lof_z=91.7%, oe_mis=93.1%, num_coding_exons=93.1%, pNull=91.7%, exp_lof=91.7%, possible_lof=91.7%, cds_length=93.1%, gene_length=93.1%, Conservation=93.1%, dnds_ratios=87.1%, ActivityLinking_EnhancerNumber=93.1%, obs_mis=93.1%, exp_mis=93.1%, oe_mis_lower=93.1%, oe_mis_upper=93.1%, possible_mis=93.1%, mu_mis=93.1%, obs_mis_pphen=92.6%, exp_mis_pphen=92.6%, oe_mis_pphen=92.6%, obs_syn=93.1%, exp_syn=93.1%, oe_syn=93.1%, syn_z=93.1%, possible_syn=93.1%, mu_syn=93.1%, obs_lof=91.7%, oe_lof=91.7%, oe_lof_lower=91.7%, mu_lof=91.7%, pRec=91.7%, n_sites=91.7%, classic_caf=91.7%, max_af=91.7%, obs_het_lof=91.7%, obs_hom_lof=91.7%, exac_pLI=89.8%, exac_oe_lof=89.8%, tcrd_jensenlab_pubmed_score=64.1%, tcrd_ncbi_gene_pubmed_count=97.6%, tcrd_pubtator_score=91.4%, tcrd_ab_count=97.6%, tcrd_mab_count=97.6%, tcrd_ebi_total_patent_count=9.1%, tcrd_hpa_tissue_specificity_index=54.3%, tcrd_hpm_protein_tissue_specificity_index=84.8%, tcrd_is_transcription_factor=8.6%, tcrd_cmpd_max_activity=13.0%, partner_count=100.0%, Kinase_domain=100.0%, GPCR_domain=100.0%, Ion_channel_domain=100.0%, Nuclear_hormone_receptor_domain=100.0%, Protease_domain=100.0%, Phosphodiesterase_domain=100.0%, Epigenetic_reader_writer_eraser_domain=100.0%, E3_ligase_RING_domain=100.0%, Transporter_SLC_ABC_domain=100.0%, Zinc_finger_TF_domain=100.0%, PPI_interface_domain=100.0%, TM_domain_count=100.0%, is_cancer_census=100.0%, is_oncogene=100.0%, is_tsg=100.0%, cna_total=100.0%, cna_gain=100.0%, cna_loss=100.0%, cna_gain_frac=100.0%, cna_sample_count=100.0%, noncoding_mut_count=100.0%, noncoding_sample_count=100.0%, tcrd_drug_count=100.0%, tcrd_cmpd_activity_count=100.0%, pp_interaction_weak300=100.0%, pp_interaction_med500=100.0%, pp_interaction_strong700=100.0%
+[16:55:19] Scored 34,600 genes. Top 8: IL2RA(100.0), GABRA1(100.0), DRD2(100.0), GLP1R(100.0), PDGFRB(100.0), ADRA2C(100.0), PDCD1(100.0), GRIA1(100.0)
+[16:55:19] Rendering figures for run version 12 -> outputs/output_12/figures
+[16:55:20] Loaded merged_features_enriched.csv: 34,600 genes (18,495 labelled, 16,105 unlabelled)
+[16:55:20] Label distribution: Tdark(0)=4068, Tbio(1)=11796, Tchem(2)=1943, Tclin(3)=688
+[16:55:20] Feature completeness (labelled): pLI=91.7%, oe_lof_upper=91.7%, mis_z=93.1%, lof_z=91.7%, oe_mis=93.1%, num_coding_exons=93.1%, pNull=91.7%, exp_lof=91.7%, possible_lof=91.7%, cds_length=93.1%, gene_length=93.1%, Conservation=93.1%, dnds_ratios=87.1%, ActivityLinking_EnhancerNumber=93.1%, obs_mis=93.1%, exp_mis=93.1%, oe_mis_lower=93.1%, oe_mis_upper=93.1%, possible_mis=93.1%, mu_mis=93.1%, obs_mis_pphen=92.6%, exp_mis_pphen=92.6%, oe_mis_pphen=92.6%, obs_syn=93.1%, exp_syn=93.1%, oe_syn=93.1%, syn_z=93.1%, possible_syn=93.1%, mu_syn=93.1%, obs_lof=91.7%, oe_lof=91.7%, oe_lof_lower=91.7%, mu_lof=91.7%, pRec=91.7%, n_sites=91.7%, classic_caf=91.7%, max_af=91.7%, obs_het_lof=91.7%, obs_hom_lof=91.7%, exac_pLI=89.8%, exac_oe_lof=89.8%, tcrd_jensenlab_pubmed_score=64.1%, tcrd_ncbi_gene_pubmed_count=97.6%, tcrd_pubtator_score=91.4%, tcrd_ab_count=97.6%, tcrd_mab_count=97.6%, tcrd_ebi_total_patent_count=9.1%, tcrd_hpa_tissue_specificity_index=54.3%, tcrd_hpm_protein_tissue_specificity_index=84.8%, tcrd_is_transcription_factor=8.6%, tcrd_cmpd_max_activity=13.0%, partner_count=100.0%, Kinase_domain=100.0%, GPCR_domain=100.0%, Ion_channel_domain=100.0%, Nuclear_hormone_receptor_domain=100.0%, Protease_domain=100.0%, Phosphodiesterase_domain=100.0%, Epigenetic_reader_writer_eraser_domain=100.0%, E3_ligase_RING_domain=100.0%, Transporter_SLC_ABC_domain=100.0%, Zinc_finger_TF_domain=100.0%, PPI_interface_domain=100.0%, TM_domain_count=100.0%, is_cancer_census=100.0%, is_oncogene=100.0%, is_tsg=100.0%, cna_total=100.0%, cna_gain=100.0%, cna_loss=100.0%, cna_gain_frac=100.0%, cna_sample_count=100.0%, noncoding_mut_count=100.0%, noncoding_sample_count=100.0%, tcrd_drug_count=100.0%, tcrd_cmpd_activity_count=100.0%, pp_interaction_weak300=100.0%, pp_interaction_med500=100.0%, pp_interaction_strong700=100.0%
+[16:55:20]   wrote 00_summary_card.png
+[16:55:20]   wrote 01_model_comparison.png
+[16:55:21]   wrote 02_prediction_by_tier.png
+[16:55:21]   wrote 03_residuals.png
+[16:55:21]   wrote 04_ordinal_confusion.png
+[16:55:22]   wrote 05_feature_importance.png
+[16:55:22]   wrote 06_cv_stability.png
+[16:55:23]   wrote 07_calibration.png
+[16:55:26]   wrote 09_feature_trends.png
+[16:55:26]   wrote 08_prediction_distribution.png
+[16:55:26] All figures written to /home/jovyan/bare-gpu/ST01_TIGER/cruk-hackathon-ai-and-cancer-omics/gene_level_actionability_scoring_final/outputs/output_12/figures
+[16:55:26] Run 12 complete.
+[16:55:26] === log closed ===

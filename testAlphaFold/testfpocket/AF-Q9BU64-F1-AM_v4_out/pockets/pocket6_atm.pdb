@@ -1,0 +1,48 @@
+HEADER
+HEADER This is a pdb format file writen by the programm fpocket.                 
+HEADER It represents the atoms contacted by the voronoi vertices of the pocket.  
+HEADER                                                                           
+HEADER Information about the pocket     6:
+HEADER 0  - Pocket Score                      : 0.0334
+HEADER 1  - Drug Score                        : 0.0176
+HEADER 2  - Number of alpha spheres           :    29
+HEADER 3  - Mean alpha-sphere radius          : 3.9611
+HEADER 4  - Mean alpha-sphere Solvent Acc.    : 0.6477
+HEADER 5  - Mean B-factor of pocket residues  : 0.1137
+HEADER 6  - Hydrophobicity Score              : 8.6667
+HEADER 7  - Polarity Score                    :     4
+HEADER 8  - Amino Acid based volume Score     : 5.5000
+HEADER 9  - Pocket volume (Monte Carlo)       : 444.6539
+HEADER 10 - Pocket volume (convex hull)       : 61.0411
+HEADER 11 - Charge Score                      :     4
+HEADER 12 - Local hydrophobic density Score   : 15.1579
+HEADER 13 - Number of apolar alpha sphere     :    19
+HEADER 14 - Proportion of apolar alpha sphere : 0.6552
+ATOM    589   CE LYS A  74     -36.486 -17.121  -9.922  0.00  0.00           C 0
+ATOM    561  NH1 ARG A  70     -31.633 -11.951  -7.838  0.00  0.00           N 0
+ATOM    559   CD ARG A  70     -31.646 -13.089 -10.506  0.00  0.00           C 0
+ATOM    590   NZ LYS A  74     -37.461 -16.234  -9.242  0.00  0.00           N 0
+ATOM    567   CB ALA A  71     -36.309 -14.208 -16.443  0.00  0.00           C 0
+ATOM    564    N ALA A  71     -34.364 -14.909 -15.151  0.68  1.09           N 0
+ATOM    525    O ARG A  67     -33.863 -11.943 -15.268  0.57  3.21           O 0
+ATOM    560   NE ARG A  70     -30.531 -13.030  -9.543  0.00  0.00           N 0
+ATOM    563   CZ ARG A  70     -30.559 -12.508  -8.329  0.00  0.00           C 0
+ATOM    565   CA ALA A  71     -35.620 -15.377 -15.730  0.00  0.00           C 0
+ATOM    556   CB ARG A  70     -32.549 -14.109 -12.606  0.00  0.00           C 0
+ATOM    588   CD LYS A  74     -36.970 -17.486 -11.326  0.00  0.00           C 0
+ATOM    558   CG ARG A  70     -31.319 -13.996 -11.698  0.00  0.00           C 0
+ATOM    557    O ARG A  70     -34.091 -16.673 -13.788  0.53  3.21           O 0
+ATOM    554   CA ARG A  70     -32.329 -15.077 -13.776  0.00  0.00           C 0
+ATOM    580  CG1 VAL A  73     -31.150 -20.626 -13.611  0.00  0.00           C 0
+ATOM    587   CG LYS A  74     -36.104 -18.608 -11.905  0.00  0.00           C 0
+ATOM    526   CG ARG A  67     -33.792  -8.138 -13.005  0.00  0.00           C 0
+ATOM    522   CA ARG A  67     -32.809  -9.997 -14.419  0.00  0.00           C 0
+ATOM    555    C ARG A  70     -33.677 -15.619 -14.257  0.00  0.00           C 0
+ATOM    581  CG2 VAL A  73     -30.067 -19.246 -15.352  0.00  0.00           C 0
+ATOM    546    O ARG A  69     -31.403 -16.285 -16.107  0.00  0.00           O 0
+ATOM    553    N ARG A  70     -31.560 -14.430 -14.856  0.00  0.00           N 0
+ATOM    544    C ARG A  69     -31.168 -15.093 -15.952  0.00  0.00           C 0
+ATOM    545   CB ARG A  69     -28.985 -14.114 -16.712  0.00  0.00           C 0
+ATOM    578   CB VAL A  73     -31.405 -19.538 -14.662  0.00  0.00           C 0
+TER
+END

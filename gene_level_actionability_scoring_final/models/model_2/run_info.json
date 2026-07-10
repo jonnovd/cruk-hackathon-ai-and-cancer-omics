@@ -1,0 +1,51 @@
+{
+  "run_version": 2,
+  "created": "2026-07-10 13:22:05",
+  "model_file": "models/model_2/druggability_regressor.joblib",
+  "output_dir": "outputs/output_2",
+  "best_model": "Ridge",
+  "best_hyperparameters": {
+    "alpha": 23.2398
+  },
+  "data_source": "data/merged_features.csv",
+  "features": [
+    "pLI",
+    "oe_lof_upper",
+    "mis_z",
+    "lof_z",
+    "oe_mis",
+    "num_coding_exons",
+    "pNull",
+    "exp_lof",
+    "possible_lof",
+    "cds_length",
+    "gene_length",
+    "Conservation",
+    "dnds_ratios",
+    "ActivityLinking_EnhancerNumber",
+    "partner_count",
+    "Kinase_domain",
+    "GPCR_domain",
+    "Ion_channel_domain",
+    "Nuclear_hormone_receptor_domain",
+    "Protease_domain",
+    "Phosphodiesterase_domain",
+    "Epigenetic_reader_writer_eraser_domain",
+    "E3_ligase_RING_domain",
+    "Transporter_SLC_ABC_domain",
+    "Zinc_finger_TF_domain",
+    "PPI_interface_domain",
+    "TM_domain_count",
+    "is_cancer_census",
+    "is_oncogene",
+    "is_tsg"
+  ],
+  "target": "TDL_target",
+  "n_labelled": 18495,
+  "cv_headline_metrics": {
+    "MAE": 0.43942,
+    "RMSE": 0.60681,
+    "R2": 0.22015,
+    "Spearman": 0.45804
+  }
+}

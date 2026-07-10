@@ -1,0 +1,39 @@
+HEADER
+HEADER This is a pdb format file writen by the programm fpocket.                 
+HEADER It represents the atoms contacted by the voronoi vertices of the pocket.  
+HEADER                                                                           
+HEADER Information about the pocket    37:
+HEADER 0  - Pocket Score                      : -0.0282
+HEADER 1  - Drug Score                        : 0.0011
+HEADER 2  - Number of alpha spheres           :    15
+HEADER 3  - Mean alpha-sphere radius          : 3.9714
+HEADER 4  - Mean alpha-sphere Solvent Acc.    : 0.5607
+HEADER 5  - Mean B-factor of pocket residues  : 0.6841
+HEADER 6  - Hydrophobicity Score              : 8.7143
+HEADER 7  - Polarity Score                    :     5
+HEADER 8  - Amino Acid based volume Score     : 4.0000
+HEADER 9  - Pocket volume (Monte Carlo)       : 264.3892
+HEADER 10 - Pocket volume (convex hull)       : 3.0934
+HEADER 11 - Charge Score                      :    -2
+HEADER 12 - Local hydrophobic density Score   : 8.0000
+HEADER 13 - Number of apolar alpha sphere     :     9
+HEADER 14 - Proportion of apolar alpha sphere : 0.6000
+ATOM   2612   CA CYS A 330      -6.456  20.165  -1.198  0.00  0.00           C 0
+ATOM   2604    C GLU A 329      -5.454  21.696  -2.852  0.00  0.00           C 0
+ATOM   2580  CE2 TYR A 326      -7.682  15.370  -3.654  0.00  0.00           C 0
+ATOM   2606    O GLU A 329      -6.430  22.447  -2.814  0.00  0.00           O 0
+ATOM   2527    O TYR A 320      -5.905  14.582  -8.623  0.68  7.50           O 0
+ATOM   2610  OE2 GLU A 329      -4.858  21.650  -8.048  0.00  0.00           O 0
+ATOM   2571    N TYR A 326      -2.436  17.011  -5.759  0.00  0.00           N 0
+ATOM   2566   CB ASP A 325      -0.570  18.339  -8.239  0.00  0.00           C 0
+ATOM   2572   CA TYR A 326      -3.579  16.883  -4.847  0.00  0.00           C 0
+ATOM   2536   CA GLY A 321      -4.847  13.259 -10.826  0.00  0.00           C 0
+ATOM   2539    N ASN A 322      -2.666  13.259  -9.713  0.35  1.09           N 0
+ATOM   2545  ND2 ASN A 322       0.147  15.211 -10.459  0.46  2.19           N 0
+ATOM   2578  CD2 TYR A 326      -6.539  15.505  -4.464  0.00  0.00           C 0
+ATOM   2529  CD1 TYR A 320     -10.360  15.100  -6.721  0.00  0.00           C 0
+ATOM   2575    O TYR A 326      -3.976  18.223  -2.891  0.00  0.00           O 0
+ATOM   2605   CB GLU A 329      -4.589  21.734  -5.256  0.00  0.00           C 0
+ATOM   2611    N CYS A 330      -5.373  20.615  -2.069  0.00  0.00           N 0
+TER
+END

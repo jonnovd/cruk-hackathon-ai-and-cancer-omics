@@ -1,0 +1,41 @@
+HEADER
+HEADER This is a pdb format file writen by the programm fpocket.                 
+HEADER It represents the atoms contacted by the voronoi vertices of the pocket.  
+HEADER                                                                           
+HEADER Information about the pocket    22:
+HEADER 0  - Pocket Score                      : -0.1574
+HEADER 1  - Drug Score                        : 0.0008
+HEADER 2  - Number of alpha spheres           :    22
+HEADER 3  - Mean alpha-sphere radius          : 4.1214
+HEADER 4  - Mean alpha-sphere Solvent Acc.    : 0.5137
+HEADER 5  - Mean B-factor of pocket residues  : 0.0572
+HEADER 6  - Hydrophobicity Score              : 38.0000
+HEADER 7  - Polarity Score                    :     3
+HEADER 8  - Amino Acid based volume Score     : 4.0000
+HEADER 9  - Pocket volume (Monte Carlo)       : 397.7365
+HEADER 10 - Pocket volume (convex hull)       : 21.5108
+HEADER 11 - Charge Score                      :    -1
+HEADER 12 - Local hydrophobic density Score   : 7.3333
+HEADER 13 - Number of apolar alpha sphere     :     9
+HEADER 14 - Proportion of apolar alpha sphere : 0.4091
+ATOM    608  CG2 ILE A  77     -35.527 -25.512 -11.893  0.00  0.00           C 0
+ATOM    700  ND2 ASN A  89     -29.964 -32.041 -10.931  0.00  0.00           N 0
+ATOM    626   CB VAL A  80     -35.116 -30.298 -16.453  0.00  0.00           C 0
+ATOM    607  CG1 ILE A  77     -33.582 -24.337 -12.974  0.00  0.00           C 0
+ATOM    629  CG2 VAL A  80     -34.254 -29.297 -17.238  0.00  0.00           C 0
+ATOM    628  CG1 VAL A  80     -34.305 -31.597 -16.362  0.00  0.00           C 0
+ATOM    699   CG ASN A  89     -28.673 -31.829 -11.040  0.00  0.00           C 0
+ATOM    669  OG1 THR A  85     -29.898 -35.786 -15.972  0.67  9.64           O 0
+ATOM    728  OE2 GLU A  92     -24.847 -30.347 -14.143  0.00  0.00           O 0
+ATOM    668  CG2 THR A  85     -27.738 -36.367 -16.755  0.00  0.00           C 0
+ATOM    666   CB THR A  85     -28.597 -36.100 -15.523  0.00  0.00           C 0
+ATOM    697   CB ASN A  89     -27.794 -33.049 -11.230  0.00  0.00           C 0
+ATOM    603   CA ILE A  77     -35.393 -25.368 -14.442  0.00  0.00           C 0
+ATOM    606    O ILE A  77     -37.072 -27.051 -14.129  0.56  4.29           O 0
+ATOM    692  CG2 ILE A  88     -23.246 -34.229 -14.602  0.00  0.00           C 0
+ATOM    667    O THR A  85     -27.799 -35.874 -12.831  0.00  0.00           O 0
+ATOM    694    N ASN A  89     -25.610 -33.983 -11.571  0.83  1.09           N 0
+ATOM    727  OE1 GLU A  92     -23.129 -31.031 -15.344  0.70  5.36           O 0
+ATOM    701  OD1 ASN A  89     -28.270 -30.683 -11.018  0.07  2.14           O 0
+TER
+END

@@ -1,0 +1,39 @@
+HEADER
+HEADER This is a pdb format file writen by the programm fpocket.                 
+HEADER It represents the atoms contacted by the voronoi vertices of the pocket.  
+HEADER                                                                           
+HEADER Information about the pocket    14:
+HEADER 0  - Pocket Score                      : -0.0797
+HEADER 1  - Drug Score                        : 0.0116
+HEADER 2  - Number of alpha spheres           :    16
+HEADER 3  - Mean alpha-sphere radius          : 4.0329
+HEADER 4  - Mean alpha-sphere Solvent Acc.    : 0.7029
+HEADER 5  - Mean B-factor of pocket residues  : 0.5202
+HEADER 6  - Hydrophobicity Score              : 76.5000
+HEADER 7  - Polarity Score                    :     1
+HEADER 8  - Amino Acid based volume Score     : 4.5000
+HEADER 9  - Pocket volume (Monte Carlo)       : 349.5466
+HEADER 10 - Pocket volume (convex hull)       : 11.7322
+HEADER 11 - Charge Score                      :     0
+HEADER 12 - Local hydrophobic density Score   : 14.0000
+HEADER 13 - Number of apolar alpha sphere     :    15
+HEADER 14 - Proportion of apolar alpha sphere : 0.9375
+ATOM   1657   CA VAL A 213      -2.808 -13.212   3.784  0.00  0.00           C 0
+ATOM   1684  CG1 VAL A 216      -8.244 -14.583   2.330  0.00  0.00           C 0
+ATOM   1662  CG2 VAL A 213      -1.058 -14.568   2.568  0.00  0.00           C 0
+ATOM   1661  CG1 VAL A 213      -1.693 -15.255   4.850  0.00  0.00           C 0
+ATOM   1682   CB VAL A 216      -7.456 -13.324   2.724  0.00  0.00           C 0
+ATOM   1693  CD2 PHE A 217      -6.692 -17.513   8.747  0.00  0.00           C 0
+ATOM   1689   CB PHE A 217      -6.247 -15.322   7.555  0.00  0.00           C 0
+ATOM   1687   CA PHE A 217      -7.605 -14.929   6.960  0.00  0.00           C 0
+ATOM   1686    N PHE A 217      -7.400 -14.010   5.840  0.00  0.00           N 0
+ATOM   1653   CG LEU A 212      -3.661 -10.892  -0.280  0.00  0.00           C 0
+ATOM   1685  CG2 VAL A 216      -7.440 -12.401   1.498  0.00  0.00           C 0
+ATOM   1652    O LEU A 212      -4.695 -11.316   2.957  0.00  0.00           O 0
+ATOM   1654  CD1 LEU A 212      -4.945 -10.092  -0.486  0.00  0.00           C 0
+ATOM   2230  CG2 THR A 283      -7.206 -10.546  -3.466  0.00  0.00           C 0
+ATOM   1655  CD2 LEU A 212      -3.080 -11.229  -1.650  0.00  0.00           C 0
+ATOM   2267  CD2 LEU A 287      -4.828 -12.898  -6.145  0.00  0.00           C 0
+ATOM   1660    O VAL A 213      -4.475 -13.605   5.452  0.52  1.07           O 0
+TER
+END

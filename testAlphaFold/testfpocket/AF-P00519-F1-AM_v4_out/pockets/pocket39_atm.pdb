@@ -1,0 +1,39 @@
+HEADER
+HEADER This is a pdb format file writen by the programm fpocket.                 
+HEADER It represents the atoms contacted by the voronoi vertices of the pocket.  
+HEADER                                                                           
+HEADER Information about the pocket    39:
+HEADER 0  - Pocket Score                      : -0.0293
+HEADER 1  - Drug Score                        : 0.0015
+HEADER 2  - Number of alpha spheres           :    17
+HEADER 3  - Mean alpha-sphere radius          : 3.9937
+HEADER 4  - Mean alpha-sphere Solvent Acc.    : 0.6176
+HEADER 5  - Mean B-factor of pocket residues  : 0.6094
+HEADER 6  - Hydrophobicity Score              : 50.0000
+HEADER 7  - Polarity Score                    :     2
+HEADER 8  - Amino Acid based volume Score     : 5.0000
+HEADER 9  - Pocket volume (Monte Carlo)       : 256.5994
+HEADER 10 - Pocket volume (convex hull)       : 7.9141
+HEADER 11 - Charge Score                      :     1
+HEADER 12 - Local hydrophobic density Score   : 11.0000
+HEADER 13 - Number of apolar alpha sphere     :    12
+HEADER 14 - Proportion of apolar alpha sphere : 0.7059
+ATOM   8181  CG1 VAL A1071       6.022  24.068 -27.652  0.00  0.00           C 0
+ATOM   8636    O ARG A1130       4.799  22.834 -19.939  0.00  0.00           O 0
+ATOM   8643  OXT ARG A1130       4.673  24.840 -20.876  0.64  6.43           O 0
+ATOM   8634    C ARG A1130       4.160  23.815 -20.379  0.00  0.00           C 0
+ATOM   8203  CG2 ILE A1074      11.690  24.684 -24.864  0.00  0.00           C 0
+ATOM   8200   CB ILE A1074      11.290  24.845 -26.347  0.00  0.00           C 0
+ATOM   8180    O VAL A1071       9.151  23.662 -28.609  0.54  2.14           O 0
+ATOM   8204  CD1 ILE A1074       9.368  26.472 -25.780  0.00  0.00           C 0
+ATOM   8210   CG GLN A1075      12.046  19.445 -27.577  0.00  0.00           C 0
+ATOM   8635   CB ARG A1130       2.035  22.929 -21.489  0.00  0.00           C 0
+ATOM   8614  CG2 ILE A1127       2.343  26.517 -26.447  0.00  0.00           C 0
+ATOM   8612    O ILE A1127       2.722  26.433 -23.326  0.66  2.14           O 0
+ATOM   8613  CG1 ILE A1127       0.182  25.313 -26.884  0.00  0.00           C 0
+ATOM   8642   CZ ARG A1130      -1.154  22.089 -24.345  0.00  0.00           C 0
+ATOM   8639   NE ARG A1130      -0.639  22.315 -23.158  0.82  1.09           N 0
+ATOM   8640  NH1 ARG A1130      -0.967  20.969 -24.981  0.00  0.00           N 0
+ATOM   8638   CD ARG A1130       0.123  21.420 -22.275  0.00  0.00           C 0
+TER
+END

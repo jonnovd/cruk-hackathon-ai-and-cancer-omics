@@ -1,0 +1,39 @@
+HEADER
+HEADER This is a pdb format file writen by the programm fpocket.                 
+HEADER It represents the atoms contacted by the voronoi vertices of the pocket.  
+HEADER                                                                           
+HEADER Information about the pocket    28:
+HEADER 0  - Pocket Score                      : 0.0107
+HEADER 1  - Drug Score                        : 0.0003
+HEADER 2  - Number of alpha spheres           :    17
+HEADER 3  - Mean alpha-sphere radius          : 3.9786
+HEADER 4  - Mean alpha-sphere Solvent Acc.    : 0.6985
+HEADER 5  - Mean B-factor of pocket residues  : 0.8000
+HEADER 6  - Hydrophobicity Score              : 37.4286
+HEADER 7  - Polarity Score                    :     2
+HEADER 8  - Amino Acid based volume Score     : 4.1429
+HEADER 9  - Pocket volume (Monte Carlo)       : 297.2167
+HEADER 10 - Pocket volume (convex hull)       : 9.8201
+HEADER 11 - Charge Score                      :     0
+HEADER 12 - Local hydrophobic density Score   : 8.0000
+HEADER 13 - Number of apolar alpha sphere     :     9
+HEADER 14 - Proportion of apolar alpha sphere : 0.5294
+ATOM    500  CE2 PHE A  66     -24.659 -17.670  -3.205  0.00  0.00           C 0
+ATOM    706   OH TYR A  93     -19.962 -17.990  -4.884  0.90  5.36           O 0
+ATOM    501   CZ PHE A  66     -23.339 -17.321  -2.874  0.00  0.00           C 0
+ATOM    705  CE2 TYR A  93     -19.249 -19.727  -6.373  0.00  0.00           C 0
+ATOM    478   CB ASN A  64     -28.687 -21.935  -2.667  0.00  0.00           C 0
+ATOM    482  OD1 ASN A  64     -27.297 -23.568  -1.580  0.00  0.00           O 0
+ATOM    476   CA ASN A  64     -28.324 -20.731  -1.785  0.00  0.00           C 0
+ATOM    479    O ASN A  64     -28.327 -19.225  -3.669  0.00  0.00           O 0
+ATOM    681    O VAL A  90     -25.962 -20.522  -8.173  0.00  0.00           O 0
+ATOM    472    O PRO A  63     -27.358 -20.016   0.778  0.00  0.00           O 0
+ATOM    703  CD2 TYR A  93     -18.501 -20.131  -7.496  0.00  0.00           C 0
+ATOM    688    O LEU A  91     -23.419 -22.798 -10.893  0.00  0.00           O 0
+ATOM    693   CA GLY A  92     -21.118 -21.180 -10.970  0.00  0.00           C 0
+ATOM    682  CG1 VAL A  90     -22.850 -18.485  -7.835  0.00  0.00           C 0
+ATOM    692    N GLY A  92     -22.511 -20.745 -10.901  0.00  0.00           N 0
+ATOM    686    C LEU A  91     -23.555 -21.577 -10.888  0.00  0.00           C 0
+ATOM    680   CB VAL A  90     -24.183 -18.081  -7.192  0.00  0.00           C 0
+TER
+END

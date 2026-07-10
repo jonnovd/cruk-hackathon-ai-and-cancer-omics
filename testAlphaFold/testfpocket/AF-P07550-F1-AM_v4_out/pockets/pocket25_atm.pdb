@@ -1,0 +1,49 @@
+HEADER
+HEADER This is a pdb format file writen by the programm fpocket.                 
+HEADER It represents the atoms contacted by the voronoi vertices of the pocket.  
+HEADER                                                                           
+HEADER Information about the pocket    25:
+HEADER 0  - Pocket Score                      : -0.1507
+HEADER 1  - Drug Score                        : 0.0026
+HEADER 2  - Number of alpha spheres           :    35
+HEADER 3  - Mean alpha-sphere radius          : 3.9960
+HEADER 4  - Mean alpha-sphere Solvent Acc.    : 0.5809
+HEADER 5  - Mean B-factor of pocket residues  : 0.1185
+HEADER 6  - Hydrophobicity Score              : 16.5714
+HEADER 7  - Polarity Score                    :     4
+HEADER 8  - Amino Acid based volume Score     : 3.8571
+HEADER 9  - Pocket volume (Monte Carlo)       : 417.2172
+HEADER 10 - Pocket volume (convex hull)       : 47.6711
+HEADER 11 - Charge Score                      :     1
+HEADER 12 - Local hydrophobic density Score   : 17.6000
+HEADER 13 - Number of apolar alpha sphere     :    20
+HEADER 14 - Proportion of apolar alpha sphere : 0.5714
+ATOM   2811   CA GLY A 353     -54.797  13.871   4.048  0.00  0.00           C 0
+ATOM   2797   CZ TYR A 350     -48.374  12.396   9.243  0.00  0.00           C 0
+ATOM   2790    O TYR A 350     -49.309  16.161   5.863  0.00  0.00           O 0
+ATOM   2794  CE1 TYR A 350     -48.615  13.786   9.238  0.00  0.00           C 0
+ATOM   2783    C ALA A 349     -46.558  13.891   2.779  0.00  0.00           C 0
+ATOM   2785    O ALA A 349     -47.115  12.823   2.996  0.61  4.29           O 0
+ATOM   2805   CB ASN A 352     -52.290  16.012   0.215  0.00  0.00           C 0
+ATOM   2782   CA ALA A 349     -45.715  14.048   1.492  0.00  0.00           C 0
+ATOM   2802    N ASN A 352     -51.587  16.372   2.552  0.42  2.19           N 0
+ATOM   2823  CE2 TYR A 354     -55.946  17.135   9.258  0.00  0.00           C 0
+ATOM   2821  CD2 TYR A 354     -56.066  17.258   7.858  0.00  0.00           C 0
+ATOM   2800    C GLY A 351     -51.210  17.581   2.991  0.00  0.00           C 0
+ATOM   2801    O GLY A 351     -51.931  18.559   2.872  0.67  6.43           O 0
+ATOM   2804    C ASN A 352     -53.780  15.113   2.156  0.00  0.00           C 0
+ATOM   2806    O ASN A 352     -54.463  14.506   1.339  0.39  7.50           O 0
+ATOM   2787   CA TYR A 350     -47.558  14.878   4.820  0.00  0.00           C 0
+ATOM   2793  CD2 TYR A 350     -47.025  12.627   7.219  0.00  0.00           C 0
+ATOM   2792  CD1 TYR A 350     -48.056  14.592   8.226  0.00  0.00           C 0
+ATOM   2810    N GLY A 353     -53.882  14.873   3.469  0.59  5.47           N 0
+ATOM   2788    C TYR A 350     -48.679  15.942   4.838  0.00  0.00           C 0
+ATOM   2812    C GLY A 353     -56.142  14.387   4.585  0.00  0.00           C 0
+ATOM   2813    O GLY A 353     -56.943  13.579   5.039  0.61  4.29           O 0
+ATOM   2795  CE2 TYR A 350     -47.574  11.819   8.234  0.00  0.00           C 0
+ATOM   2791   CG TYR A 350     -47.262  14.017   7.214  0.00  0.00           C 0
+ATOM   2796   OH TYR A 350     -48.907  11.604  10.209  0.00  0.00           O 0
+ATOM   2776    O LYS A 348     -46.028  16.206  -0.264  0.70  7.50           O 0
+ATOM   2798    N GLY A 351     -48.940  16.615   3.710  0.58  2.19           N 0
+TER
+END

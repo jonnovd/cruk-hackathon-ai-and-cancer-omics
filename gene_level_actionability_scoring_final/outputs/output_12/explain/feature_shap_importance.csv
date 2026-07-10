@@ -1,0 +1,82 @@
+feature,mean_abs_shap,evidence_family,pct_of_total
+tcrd_cmpd_activity_count,0.16833586,TCRD drug / compound (actionability),21.12
+tcrd_drug_count,0.117504664,TCRD drug / compound (actionability),14.74
+tcrd_ncbi_gene_pubmed_count,0.089042075,TCRD literature / antibody,11.17
+tcrd_ab_count,0.0777749,TCRD literature / antibody,9.76
+tcrd_jensenlab_pubmed_score,0.07252274,TCRD literature / antibody,9.1
+tcrd_cmpd_max_activity,0.061772186,TCRD drug / compound (actionability),7.75
+tcrd_pubtator_score,0.05714938,TCRD literature / antibody,7.17
+tcrd_go_experimental_count,0.039116375,TCRD GO annotation,4.91
+tcrd_go_count,0.019754723,TCRD GO annotation,2.48
+pp_interaction_strong700,0.007306111,PPI network hubness,0.92
+pp_interaction_weak300,0.0064918054,PPI network hubness,0.81
+pp_interaction_med500,0.0044344678,PPI network hubness,0.56
+TM_domain_count,0.0036667476,Druggable-genome domains,0.46
+tcrd_mab_count,0.003328237,TCRD literature / antibody,0.42
+dnds_ratios,0.0031419662,Constraint / evolution,0.39
+cna_gain_frac,0.002927804,COSMIC somatic burden,0.37
+tcrd_hpa_tissue_specificity_index,0.002899825,TCRD literature / antibody,0.36
+gene_length,0.0028736293,Constraint / evolution,0.36
+ActivityLinking_EnhancerNumber,0.0028014544,Regulatory / enhancer,0.35
+Conservation,0.002697761,Constraint / evolution,0.34
+num_coding_exons,0.0025025008,Constraint / evolution,0.31
+Ion_channel_domain,0.00245448,Druggable-genome domains,0.31
+tcrd_ebi_total_patent_count,0.0021883794,TCRD literature / antibody,0.27
+cna_gain,0.0021808695,COSMIC somatic burden,0.27
+tcrd_hpm_protein_tissue_specificity_index,0.002010559,TCRD literature / antibody,0.25
+Kinase_domain,0.0018756327,Druggable-genome domains,0.24
+cna_sample_count,0.0017014827,COSMIC somatic burden,0.21
+pRec,0.0014616377,Constraint / evolution,0.18
+mu_mis,0.0014283464,Constraint / evolution,0.18
+noncoding_mut_count,0.0012352312,COSMIC somatic burden,0.15
+cna_total,0.0012275444,COSMIC somatic burden,0.15
+noncoding_sample_count,0.0011758369,COSMIC somatic burden,0.15
+cna_loss,0.0011648791,COSMIC somatic burden,0.15
+exac_oe_lof,0.0011224394,Constraint / evolution,0.14
+syn_z,0.0010865527,Constraint / evolution,0.14
+partner_count,0.0010626855,Synthetic lethality,0.13
+oe_mis_pphen,0.0009926195,Constraint / evolution,0.12
+obs_mis,0.0009744277,Constraint / evolution,0.12
+n_sites,0.00096160936,Constraint / evolution,0.12
+oe_syn,0.00094922003,Constraint / evolution,0.12
+mu_lof,0.0009268846,Constraint / evolution,0.12
+exp_lof,0.0008564587,Constraint / evolution,0.11
+exac_pLI,0.0008530291,Constraint / evolution,0.11
+exp_mis_pphen,0.0008392275,Constraint / evolution,0.11
+oe_mis_upper,0.00082843885,Constraint / evolution,0.1
+pNull,0.000820272,Constraint / evolution,0.1
+cds_length,0.00080490246,Constraint / evolution,0.1
+mis_z,0.0008029391,Constraint / evolution,0.1
+mu_syn,0.0007732842,Constraint / evolution,0.1
+obs_syn,0.0007421462,Constraint / evolution,0.09
+possible_syn,0.00072738284,Constraint / evolution,0.09
+max_af,0.00072419026,Constraint / evolution,0.09
+exp_mis,0.00071679935,Constraint / evolution,0.09
+oe_mis,0.0006988828,Constraint / evolution,0.09
+pLI,0.00068526453,Constraint / evolution,0.09
+lof_z,0.0006851261,Constraint / evolution,0.09
+oe_lof_upper,0.00066951313,Constraint / evolution,0.08
+PPI_interface_domain,0.00064890145,Druggable-genome domains,0.08
+oe_mis_lower,0.00061120355,Constraint / evolution,0.08
+possible_mis,0.0006088065,Constraint / evolution,0.08
+classic_caf,0.0006027504,Constraint / evolution,0.08
+oe_lof,0.0005987413,Constraint / evolution,0.08
+possible_lof,0.00059304567,Constraint / evolution,0.07
+obs_mis_pphen,0.0005747439,Constraint / evolution,0.07
+exp_syn,0.00055009534,Constraint / evolution,0.07
+oe_lof_lower,0.0005343817,Constraint / evolution,0.07
+Zinc_finger_TF_domain,0.00053053146,Druggable-genome domains,0.07
+obs_lof,0.0003895714,Constraint / evolution,0.05
+tcrd_is_transcription_factor,0.00037885908,TCRD literature / antibody,0.05
+Phosphodiesterase_domain,0.00035721276,Druggable-genome domains,0.04
+Transporter_SLC_ABC_domain,0.00033559965,Druggable-genome domains,0.04
+obs_het_lof,0.00032298864,Constraint / evolution,0.04
+obs_hom_lof,0.00019830721,Constraint / evolution,0.02
+Protease_domain,0.00019039832,Druggable-genome domains,0.02
+is_oncogene,0.00015598578,Cancer gene census,0.02
+E3_ligase_RING_domain,0.00015471327,Druggable-genome domains,0.02
+is_cancer_census,0.00010060362,Cancer gene census,0.01
+GPCR_domain,0.000100385245,Druggable-genome domains,0.01
+Nuclear_hormone_receptor_domain,6.0558446e-05,Druggable-genome domains,0.01
+Epigenetic_reader_writer_eraser_domain,3.3176304e-05,Druggable-genome domains,0.0
+is_tsg,6.3581115e-06,Cancer gene census,0.0

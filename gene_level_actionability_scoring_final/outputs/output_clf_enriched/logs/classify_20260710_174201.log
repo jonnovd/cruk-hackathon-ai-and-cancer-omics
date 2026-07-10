@@ -1,0 +1,26 @@
+[17:42:01] === log started: /home/jovyan/bare-gpu/ST01_TIGER/cruk-hackathon-ai-and-cancer-omics/gene_level_actionability_scoring_final/outputs/output_clf_enriched/logs/classify_20260710_174201.log ===
+[17:42:01] === CLASSIFICATION FRAMING (4-class ordinal, balanced) ===
+[17:42:03] Loaded merged_features_enriched.csv: 34,600 genes (18,495 labelled, 16,105 unlabelled)
+[17:42:03] Label distribution: Tdark(0)=4068, Tbio(1)=11796, Tchem(2)=1943, Tclin(3)=688
+[17:42:03] Feature completeness (labelled): pLI=91.7%, oe_lof_upper=91.7%, mis_z=93.1%, lof_z=91.7%, oe_mis=93.1%, num_coding_exons=93.1%, pNull=91.7%, exp_lof=91.7%, possible_lof=91.7%, cds_length=93.1%, gene_length=93.1%, Conservation=93.1%, dnds_ratios=87.1%, ActivityLinking_EnhancerNumber=93.1%, obs_mis=93.1%, exp_mis=93.1%, oe_mis_lower=93.1%, oe_mis_upper=93.1%, possible_mis=93.1%, mu_mis=93.1%, obs_mis_pphen=92.6%, exp_mis_pphen=92.6%, oe_mis_pphen=92.6%, obs_syn=93.1%, exp_syn=93.1%, oe_syn=93.1%, syn_z=93.1%, possible_syn=93.1%, mu_syn=93.1%, obs_lof=91.7%, oe_lof=91.7%, oe_lof_lower=91.7%, mu_lof=91.7%, pRec=91.7%, n_sites=91.7%, classic_caf=91.7%, max_af=91.7%, obs_het_lof=91.7%, obs_hom_lof=91.7%, exac_pLI=89.8%, exac_oe_lof=89.8%, tcrd_jensenlab_pubmed_score=64.1%, tcrd_ncbi_gene_pubmed_count=97.6%, tcrd_pubtator_score=91.4%, tcrd_ab_count=97.6%, tcrd_mab_count=97.6%, tcrd_ebi_total_patent_count=9.1%, tcrd_hpa_tissue_specificity_index=54.3%, tcrd_hpm_protein_tissue_specificity_index=84.8%, tcrd_is_transcription_factor=8.6%, tcrd_cmpd_max_activity=13.0%, partner_count=100.0%, Kinase_domain=100.0%, GPCR_domain=100.0%, Ion_channel_domain=100.0%, Nuclear_hormone_receptor_domain=100.0%, Protease_domain=100.0%, Phosphodiesterase_domain=100.0%, Epigenetic_reader_writer_eraser_domain=100.0%, E3_ligase_RING_domain=100.0%, Transporter_SLC_ABC_domain=100.0%, Zinc_finger_TF_domain=100.0%, PPI_interface_domain=100.0%, TM_domain_count=100.0%, is_cancer_census=100.0%, is_oncogene=100.0%, is_tsg=100.0%, cna_total=100.0%, cna_gain=100.0%, cna_loss=100.0%, cna_gain_frac=100.0%, cna_sample_count=100.0%, noncoding_mut_count=100.0%, noncoding_sample_count=100.0%, tcrd_drug_count=100.0%, tcrd_cmpd_activity_count=100.0%, pp_interaction_weak300=100.0%, pp_interaction_med500=100.0%, pp_interaction_strong700=100.0%, tcrd_go_count=100.0%, tcrd_go_experimental_count=100.0%
+[17:42:03] Comparing 8 classifiers (5-fold stratified OOF, macro-F1)...
+[17:42:26]   LogReg           macroF1=0.8345±0.0077  wF1=0.8698  acc=0.8648  kappa=0.864
+[17:42:30]   RandomForestClf  macroF1=0.8748±0.0067  wF1=0.9213  acc=0.9207  kappa=0.913
+[17:42:32]   ExtraTreesClf    macroF1=0.7813±0.0102  wF1=0.8686  acc=0.8773  kappa=0.823
+[17:43:53]   HistGBMClf       macroF1=0.8997±0.0097  wF1=0.9361  acc=0.9351  kappa=0.932
+[17:43:59]   LightGBMClf      macroF1=0.9000±0.0083  wF1=0.9383  acc=0.9376  kappa=0.934
+[17:44:05]   XGBoostClf       macroF1=0.9026±0.0077  wF1=0.9383  acc=0.9376  kappa=0.934
+[17:44:08]   XGBoostClfGPU    macroF1=0.8999±0.0054  wF1=0.9373  acc=0.9366  kappa=0.933
+[17:44:58]   CatBoostClf      macroF1=0.8964±0.0031  wF1=0.9358  acc=0.9347  kappa=0.932
+[17:44:58] Best classifier by macro-F1: XGBoostClf (0.9026)
+[17:44:58] Tuning XGBoostClf with Optuna (40 TPE trials, macro-F1)...
+[18:10:38]   tuned XGBoostClf: best CV macroF1=0.9023 over 40 trials  ·  best params: {'n_estimators': 946, 'learning_rate': 0.0421, 'max_depth': 10, 'min_child_weight': 6, 'subsample': 0.84767, 'colsample_bytree': 0.86603, 'reg_lambda': 0.00864}
+[18:10:38] Honest OOF with the tuned classifier...
+[18:11:25] OOF  macroF1=0.9024  wF1=0.9398  acc=0.9393  kappa=0.936
+[18:11:25]   per-class F1: Tdark=0.898, Tbio=0.963, Tchem=0.926, Tclin=0.822
+[18:11:25] Refitting tuned classifier on all labelled genes...
+[18:11:35] Champion regressor v12 (XGBoostGPU): rounded macroF1=0.8988 (vs classifier 0.9024)
+[18:11:35] VERDICT: classification WINS on macro-F1 (Δ=+0.0036)
+[18:11:35]   wrote 3 figures -> /home/jovyan/bare-gpu/ST01_TIGER/cruk-hackathon-ai-and-cancer-omics/gene_level_actionability_scoring_final/outputs/output_clf_enriched/figures
+[18:11:35] Classification run complete -> /home/jovyan/bare-gpu/ST01_TIGER/cruk-hackathon-ai-and-cancer-omics/gene_level_actionability_scoring_final/outputs/output_clf_enriched
+[18:11:35] === log closed ===

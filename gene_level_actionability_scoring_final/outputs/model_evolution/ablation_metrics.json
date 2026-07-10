@@ -1,0 +1,62 @@
+[
+  {
+    "stage": "1. original 6",
+    "n_features": 6,
+    "adds": "the original 6-feature baseline",
+    "RMSE": 0.639137652484298,
+    "R2": 0.13484041965322469,
+    "Spearman": 0.38536550152544224,
+    "macro_f1": 0.36914164364402313,
+    "weighted_f1": 0.5286741633531072,
+    "accuracy": 0.5039199783725331,
+    "quadratic_kappa": 0.28861352131183815
+  },
+  {
+    "stage": "2. base 30",
+    "n_features": 30,
+    "adds": "+ gnomAD constraint suite, druggable-genome domains, COSMIC census",
+    "RMSE": 0.5593852859210074,
+    "R2": 0.33728089314475673,
+    "Spearman": 0.5356957258489646,
+    "macro_f1": 0.5087338710952046,
+    "weighted_f1": 0.635959262031757,
+    "accuracy": 0.6273587456069208,
+    "quadratic_kappa": 0.4955740828202113
+  },
+  {
+    "stage": "3. + independent enrichment",
+    "n_features": 67,
+    "adds": "+ extra gnomAD, COSMIC copy-number/non-coding burden, STRING PPI (target-independent)",
+    "RMSE": 0.505775304146468,
+    "R2": 0.4582203918392941,
+    "Spearman": 0.6508604288334991,
+    "macro_f1": 0.5820557336336203,
+    "weighted_f1": 0.7112029712137476,
+    "accuracy": 0.7097053257637199,
+    "quadratic_kappa": 0.6149800455016141
+  },
+  {
+    "stage": "4. + TCRD literature/GO",
+    "n_features": 78,
+    "adds": "+ TCRD PubMed/antibody/patent + GO evidence (label-adjacent; resolves Tdark<->Tbio)",
+    "RMSE": 0.40091237947347325,
+    "R2": 0.6595868343095649,
+    "Spearman": 0.7740333498905347,
+    "macro_f1": 0.6930076152309196,
+    "weighted_f1": 0.8304202249928676,
+    "accuracy": 0.8309272776426061,
+    "quadratic_kappa": 0.7635926896210721
+  },
+  {
+    "stage": "5. + TCRD drug/compound (full)",
+    "n_features": 81,
+    "adds": "+ approved-drug & bioactive-compound counts (label-adjacent; resolves Tchem<->Tclin)",
+    "RMSE": 0.21295102145937372,
+    "R2": 0.903956745044027,
+    "Spearman": 0.8383213951037537,
+    "macro_f1": 0.9015251291877242,
+    "weighted_f1": 0.9379197565908565,
+    "accuracy": 0.9371722087050555,
+    "quadratic_kappa": 0.933833980323288
+  }
+]

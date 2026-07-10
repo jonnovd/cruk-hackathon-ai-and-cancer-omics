@@ -1,0 +1,16 @@
+[13:06:10] === log started: /home/jovyan/bare-gpu/ST01_TIGER/cruk-hackathon-ai-and-cancer-omics/gene_level_actionability_scoring_final/outputs/output_1/logs/visualize_20260710_130610.log ===
+[13:06:10] Rendering figures for run version 1 -> outputs/output_1/figures
+[13:06:10] Loaded merged_features.csv: 34,600 genes (18,495 labelled, 16,105 unlabelled)
+[13:06:10] Label distribution: Tdark(0)=4068, Tbio(1)=11796, Tchem(2)=1943, Tclin(3)=688
+[13:06:10] Feature completeness (labelled): pLI=91.7%, Conservation=93.1%, dnds_ratios=87.1%, ActivityLinking_EnhancerNumber=93.1%, oe_lof_upper=91.7%, partner_count=100.0%
+[13:06:11]   wrote 00_summary_card.png
+[13:06:11]   wrote 01_model_comparison.png
+[13:06:11]   wrote 02_prediction_by_tier.png
+[13:06:11]   wrote 03_residuals.png
+[13:06:13]   wrote 04_ordinal_confusion.png
+[13:06:13]   wrote 05_feature_importance.png
+[13:06:13]   wrote 06_cv_stability.png
+[13:06:13]   wrote 07_calibration.png
+[13:06:15]   wrote 09_feature_trends.png
+[13:06:15] All figures written to /home/jovyan/bare-gpu/ST01_TIGER/cruk-hackathon-ai-and-cancer-omics/gene_level_actionability_scoring_final/outputs/output_1/figures
+[13:06:15] === log closed ===

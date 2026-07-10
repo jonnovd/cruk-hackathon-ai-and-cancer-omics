@@ -1,0 +1,35 @@
+HEADER
+HEADER This is a pdb format file writen by the programm fpocket.                 
+HEADER It represents the atoms contacted by the voronoi vertices of the pocket.  
+HEADER                                                                           
+HEADER Information about the pocket    41:
+HEADER 0  - Pocket Score                      : -0.0349
+HEADER 1  - Drug Score                        : 0.0001
+HEADER 2  - Number of alpha spheres           :    15
+HEADER 3  - Mean alpha-sphere radius          : 3.9498
+HEADER 4  - Mean alpha-sphere Solvent Acc.    : 0.6416
+HEADER 5  - Mean B-factor of pocket residues  : 0.3531
+HEADER 6  - Hydrophobicity Score              : -29.0000
+HEADER 7  - Polarity Score                    :     2
+HEADER 8  - Amino Acid based volume Score     : 4.2500
+HEADER 9  - Pocket volume (Monte Carlo)       : 230.6886
+HEADER 10 - Pocket volume (convex hull)       : 3.3694
+HEADER 11 - Charge Score                      :     1
+HEADER 12 - Local hydrophobic density Score   : 3.0000
+HEADER 13 - Number of apolar alpha sphere     :     4
+HEADER 14 - Proportion of apolar alpha sphere : 0.2667
+ATOM   7789   CB PRO A1018       2.973  17.642 -45.706  0.00  0.00           C 0
+ATOM   7786    N PRO A1018       1.760  17.847 -47.733  0.00  0.00           N 0
+ATOM   7792   CD PRO A1018       3.083  17.341 -48.080  0.00  0.00           C 0
+ATOM   7770    O ARG A1016      -0.093  15.520 -49.683  0.68  7.50           O 0
+ATOM   7773   NE ARG A1016      -4.461  16.063 -46.408  0.30  2.19           N 0
+ATOM   7772   CD ARG A1016      -4.057  15.256 -47.579  0.00  0.00           C 0
+ATOM   7771   CG ARG A1016      -3.275  16.086 -48.609  0.00  0.00           C 0
+ATOM   7781    O GLN A1017      -0.358  18.498 -48.171  0.56  9.64           O 0
+ATOM   7787   CA PRO A1018       1.729  18.271 -46.341  0.00  0.00           C 0
+ATOM   7774  NH1 ARG A1016      -4.787  14.342 -44.911  0.00  0.00           N 0
+ATOM   7776   CZ ARG A1016      -4.803  15.612 -45.211  0.00  0.00           C 0
+ATOM   7799   CD PRO A1019       0.695  19.829 -44.001  0.00  0.00           C 0
+ATOM   7775  NH2 ARG A1016      -5.171  16.439 -44.274  0.00  0.00           N 0
+TER
+END

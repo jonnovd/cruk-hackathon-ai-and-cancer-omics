@@ -1,0 +1,11 @@
+evidence_family,mean_abs_shap,pct_of_total
+TCRD drug / compound (actionability),12.008898,37.61
+TCRD literature / antibody,8.919159,27.93
+Constraint / evolution,4.9361334,15.46
+PPI network hubness,2.1158814,6.63
+TCRD GO annotation,1.5055925,4.72
+COSMIC somatic burden,1.4282502,4.47
+Druggable-genome domains,0.6405567,2.01
+Regulatory / enhancer,0.19369632,0.61
+Synthetic lethality,0.17744936,0.56
+Cancer gene census,0.0058962693,0.02

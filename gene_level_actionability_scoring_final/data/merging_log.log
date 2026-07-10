@@ -1,0 +1,136 @@
+[13:15:06] MERGE OF THE AGREED FEATURES  (data/features_we_agree 1.md)
+[13:15:06] run: 2026-07-10 13:15:06
+[13:15:06] policy: continuous genome-wide features outer-joined (missing -> 'N/A'); dense features (partner_count / domains / COSMIC flags) left-joined (missing -> 0); values kept RAW.
+[13:15:06] NOTE: COSMIC is included as DENSE 0/1 census-membership flags (is_cancer_census/is_oncogene/is_tsg), not as its sparse raw fields.
+
+[13:15:06] ==============================================================================
+[13:15:06] gnomAD LoF/constraint metrics  ·  pLI, oe_lof_upper + 9 extra columns
+[13:15:06] ==============================================================================
+[13:15:06] source: gnomad.v2.1.1.lof_metrics.by_gene.txt  (19,704 rows)
+[13:15:06] columns used: pLI, oe_lof_upper, mis_z, lof_z, oe_mis, num_coding_exons, pNull, exp_lof, possible_lof, cds_length, gene_length
+[13:15:06] key: gene  ·  unique genes: 19,655  (49 genes had >1 transcript -> kept max-pLI transcript)
+[13:15:06]    pLI                present for 19,153 genes
+[13:15:06]    oe_lof_upper       present for 19,153 genes
+[13:15:06]    mis_z              present for 19,654 genes
+[13:15:06]    lof_z              present for 19,153 genes
+[13:15:06]    oe_mis             present for 19,654 genes
+[13:15:06]    num_coding_exons   present for 19,655 genes
+[13:15:06]    pNull              present for 19,153 genes
+[13:15:06]    exp_lof            present for 19,153 genes
+[13:15:06]    possible_lof       present for 19,153 genes
+[13:15:06]    cds_length         present for 19,655 genes
+[13:15:06]    gene_length        present for 19,655 genes
+
+[13:15:06] ==============================================================================
+[13:15:06] Feature 6  ·  phastCons100way conservation
+[13:15:06] ==============================================================================
+[13:15:06] source: phastCons100way.UCSC.hg38_gene_phastcons.csv  (30,627 rows)
+[13:15:06] key: GeneSymbol  ·  unique genes: 30,600  (0 dup symbols -> kept max Conservation)
+
+[13:15:06] ==============================================================================
+[13:15:06] Feature 7  ·  human-mouse dN/dS ratios
+[13:15:06] ==============================================================================
+[13:15:06] source: human_mouse_dnds_ratios.csv  (27,532 rows)
+[13:15:06] key: external_gene_name  ·  unique genes: 19,894  (1757 genes had >1 ortholog -> mean; 4,420 source rows had blank dN/dS)
+[13:15:06]    dnds_ratios present for 17,548 genes
+
+[13:15:06] ==============================================================================
+[13:15:06] Feature 8  ·  ActivityLinking_EnhancerNumber (Ensembl-keyed)
+[13:15:06] ==============================================================================
+[13:15:07] source: 1-s2.0-S0002929720300124-mmc2.xlsx  (20,379 rows)
+[13:15:07] note: this file's 'GeneSymbol' column actually holds ENSEMBL gene IDs; mapping ENSG -> HGNC symbol via gnomad+dnds crosswalk
+[13:15:07]    crosswalk size: 22,892 ENSG->symbol pairs
+[13:15:08]    mapped 19,835/20,379 rows to a symbol (544 ENSG unmapped -> excluded)
+[13:15:08] key: mapped symbol  ·  unique genes: 19,600  (194 symbols had >1 ENSG -> mean)
+
+[13:15:08] ==============================================================================
+[13:15:08] Feature 10  ·  synthetic-lethal partner_count  (missing -> 0)
+[13:15:08] ==============================================================================
+[13:15:08] source: synlethality.csv  (10,038 rows)
+[13:15:08] key: gene  ·  unique genes: 10,038
+
+[13:15:08] ==============================================================================
+[13:15:08] Protein-domain / target-family flags  ·  the 'druggable genome'
+[13:15:08] ==============================================================================
+[13:15:08] source: rf_feature_matrix (2).csv  (20,431 rows)
+[13:15:08] columns: Kinase_domain, GPCR_domain, Ion_channel_domain, Nuclear_hormone_receptor_domain, Protease_domain, Phosphodiesterase_domain, Epigenetic_reader_writer_eraser_domain, E3_ligase_RING_domain, Transporter_SLC_ABC_domain, Zinc_finger_TF_domain, PPI_interface_domain, TM_domain_count
+[13:15:08] key: gene  ·  unique genes: 20,190  (58 dup symbols -> max per column)
+[13:15:08]    genes with >=1 druggable-family domain: 8,790
+
+[13:15:08] ==============================================================================
+[13:15:08] COSMIC Cancer Gene Census  ·  dense binary flags
+[13:15:08] ==============================================================================
+[13:15:08] source: Cosmic_CancerGeneCensus_v101_GRCh38.tsv  (753 census genes)
+[13:15:08] key: GENE_SYMBOL  ·  census genes: 753  (oncogene=323, TSG=322)
+[13:15:08]    encoded as DENSE 0/1 flags — every non-census gene gets 0, not N/A
+
+[13:15:08] ==============================================================================
+[13:15:08] Target  ·  TCRD Target Development Level -> regression value 0-3
+[13:15:08] ==============================================================================
+[13:15:08] source: data/target_output.md -> TCRD PharosTCRD_UniProt_Mapping
+[13:15:08]         keyed via gene-name-enriched copy: PharosTCRD_UniProt_Mapping_with_gene_names.csv
+[13:15:08] encoding (regression, not classification): Tdark=0, Tbio=1, Tchem=2, Tclin=3
+[13:15:08] rows: 20,412
+[13:15:08] key: gene_names  ·  labelled genes: 18,590  (67 genes had >1 target -> highest tier)
+[13:15:08] target distribution (value: n_genes): {0: 4107, 1: 11835, 2: 1952, 3: 696}
+
+[13:15:08] ==============================================================================
+[13:15:08] Outer join of the genome-wide features (row universe = union of their genes)
+[13:15:08] ==============================================================================
+[13:15:08]    gnomad     contributed 19,655 genes
+[13:15:08]    phastCons  contributed 30,600 genes
+[13:15:08]    dnds       contributed 19,894 genes
+[13:15:08]    enhancer   contributed 19,600 genes
+[13:15:08] -> union universe (genome-wide features): 34,600 genes
+
+[13:15:08] ==============================================================================
+[13:15:08] Left join of the dense features (partner_count, domains, COSMIC flags)
+[13:15:08] ==============================================================================
+[13:15:08]    synthetic-lethal matched 9,993/34,600 genes; remaining 24,607 -> 0
+[13:15:08]    protein-domain   matched 19,412/34,600 genes; remaining 15,188 -> 0
+[13:15:08]    COSMIC census    matched 747/34,600 genes; remaining 33,853 -> 0
+
+[13:15:08] ==============================================================================
+[13:15:08] Left join of the target (TDL_target, regression 0-3)
+[13:15:08] ==============================================================================
+[13:15:08] target matched for 18,495/34,600 genes (53.5% coverage); 16,105 unlabelled genes -> 'N/A'
+[13:15:08] target distribution over the merged table (value: n_genes): {0: 4068, 1: 11796, 2: 1943, 3: 688}
+
+[13:15:08] ==============================================================================
+[13:15:08] Final merged table
+[13:15:08] ==============================================================================
+[13:15:08] shape: 34,600 genes x 32 columns
+[13:15:08] per-column coverage (non-'N/A' / non-zero):
+[13:15:08]    pLI                              19,153 / 34,600  ( 55.4%)
+[13:15:08]    Conservation                     30,600 / 34,600  ( 88.4%)
+[13:15:08]    dnds_ratios                      17,548 / 34,600  ( 50.7%)
+[13:15:08]    ActivityLinking_EnhancerNumber   19,600 / 34,600  ( 56.6%)
+[13:15:08]    oe_lof_upper                     19,153 / 34,600  ( 55.4%)
+[13:15:08]    mis_z                            19,654 / 34,600  ( 56.8%)
+[13:15:08]    lof_z                            19,153 / 34,600  ( 55.4%)
+[13:15:08]    oe_mis                           19,654 / 34,600  ( 56.8%)
+[13:15:08]    num_coding_exons                 19,655 / 34,600  ( 56.8%)
+[13:15:08]    pNull                            19,153 / 34,600  ( 55.4%)
+[13:15:08]    exp_lof                          19,153 / 34,600  ( 55.4%)
+[13:15:08]    possible_lof                     19,153 / 34,600  ( 55.4%)
+[13:15:08]    cds_length                       19,655 / 34,600  ( 56.8%)
+[13:15:08]    gene_length                      19,655 / 34,600  ( 56.8%)
+[13:15:08]    partner_count                     9,993 / 34,600  ( 28.9%) non-zero
+[13:15:08]    Kinase_domain                       812 / 34,600  (  2.3%) non-zero
+[13:15:08]    GPCR_domain                         961 / 34,600  (  2.8%) non-zero
+[13:15:08]    Ion_channel_domain                  989 / 34,600  (  2.9%) non-zero
+[13:15:08]    Nuclear_hormone_receptor_domain     194 / 34,600  (  0.6%) non-zero
+[13:15:08]    Protease_domain                     858 / 34,600  (  2.5%) non-zero
+[13:15:08]    Phosphodiesterase_domain             90 / 34,600  (  0.3%) non-zero
+[13:15:08]    Epigenetic_reader_writer_eraser_domain    427 / 34,600  (  1.2%) non-zero
+[13:15:08]    E3_ligase_RING_domain               535 / 34,600  (  1.5%) non-zero
+[13:15:08]    Transporter_SLC_ABC_domain          615 / 34,600  (  1.8%) non-zero
+[13:15:08]    Zinc_finger_TF_domain             2,118 / 34,600  (  6.1%) non-zero
+[13:15:08]    PPI_interface_domain              2,555 / 34,600  (  7.4%) non-zero
+[13:15:08]    TM_domain_count                   5,047 / 34,600  ( 14.6%) non-zero
+[13:15:08]    is_cancer_census                    747 / 34,600  (  2.2%) non-zero
+[13:15:08]    is_oncogene                         323 / 34,600  (  0.9%) non-zero
+[13:15:08]    is_tsg                              322 / 34,600  (  0.9%) non-zero
+[13:15:08]    TDL_target (0-3 regression)      18,495 / 34,600  ( 53.5%) labelled
+
+[13:15:08] WROTE: /home/jovyan/bare-gpu/ST01_TIGER/cruk-hackathon-ai-and-cancer-omics/gene_level_actionability_scoring_final/data/merged_features.csv

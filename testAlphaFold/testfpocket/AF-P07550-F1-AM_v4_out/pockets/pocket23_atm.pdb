@@ -1,0 +1,39 @@
+HEADER
+HEADER This is a pdb format file writen by the programm fpocket.                 
+HEADER It represents the atoms contacted by the voronoi vertices of the pocket.  
+HEADER                                                                           
+HEADER Information about the pocket    23:
+HEADER 0  - Pocket Score                      : -0.1371
+HEADER 1  - Drug Score                        : 0.0051
+HEADER 2  - Number of alpha spheres           :    15
+HEADER 3  - Mean alpha-sphere radius          : 3.9462
+HEADER 4  - Mean alpha-sphere Solvent Acc.    : 0.5303
+HEADER 5  - Mean B-factor of pocket residues  : 0.6892
+HEADER 6  - Hydrophobicity Score              : 48.6667
+HEADER 7  - Polarity Score                    :     0
+HEADER 8  - Amino Acid based volume Score     : 3.5556
+HEADER 9  - Pocket volume (Monte Carlo)       : 233.2900
+HEADER 10 - Pocket volume (convex hull)       : 6.0890
+HEADER 11 - Charge Score                      :     0
+HEADER 12 - Local hydrophobic density Score   : 12.0000
+HEADER 13 - Number of apolar alpha sphere     :    13
+HEADER 14 - Proportion of apolar alpha sphere : 0.8667
+ATOM   2566   CB PRO A 323     -16.047   7.038  -4.080  0.00  0.00           C 0
+ATOM   2577  CD2 LEU A 324     -19.181   5.234  -8.226  0.00  0.00           C 0
+ATOM   2567    O PRO A 323     -18.803   5.339  -3.129  0.00  0.00           O 0
+ATOM   2603   SG CYS A 327     -22.315   6.053  -3.726  0.00  0.00           S 0
+ATOM   2565    C PRO A 323     -17.763   5.189  -3.778  0.00  0.00           C 0
+ATOM    389  CD2 LEU A  53     -19.669  12.140  -3.191  0.00  0.00           C 0
+ATOM   2678  CD2 PHE A 336     -21.669   8.928  -1.338  0.00  0.00           C 0
+ATOM   2680  CE2 PHE A 336     -20.517   8.195  -1.005  0.00  0.00           C 0
+ATOM    358  CD1 PHE A  49     -17.145  13.047  -7.670  0.00  0.00           C 0
+ATOM    336    O ALA A  46     -13.397   9.618  -8.317  0.58  5.36           O 0
+ATOM    364   CA GLY A  50     -14.968  10.358  -5.192  0.00  0.00           C 0
+ATOM    335   CB ALA A  46     -13.686   8.614 -11.505  0.00  0.00           C 0
+ATOM    333   CA ALA A  46     -13.404   9.888 -10.700  0.00  0.00           C 0
+ATOM    360  CE1 PHE A  49     -18.483  13.376  -7.395  0.00  0.00           C 0
+ATOM   2543    O GLY A 320     -14.300   4.654  -7.543  0.61  2.14           O 0
+ATOM   2576  CD1 LEU A 324     -17.719   3.473  -9.185  0.00  0.00           C 0
+ATOM   2575   CG LEU A 324     -18.088   4.213  -7.900  0.00  0.00           C 0
+TER
+END

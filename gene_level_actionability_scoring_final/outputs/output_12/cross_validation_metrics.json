@@ -1,0 +1,88 @@
+{
+  "run_version": 12,
+  "validation": "5-fold stratified cross-validation (out-of-fold)",
+  "data_source": "data/merged_features_enriched.csv",
+  "best_model": "XGBoostGPU",
+  "n_labelled_genes": 18495,
+  "headline_metrics_pooled_oof": {
+    "MAE": 0.09794465528690806,
+    "RMSE": 0.20830257557202456,
+    "R2": 0.9081039816851834,
+    "Spearman": 0.840425555219661
+  },
+  "headline_metrics_per_fold_mean_std": {
+    "MAE": {
+      "mean": 0.09794465528690804,
+      "std": 0.002381776492955728
+    },
+    "RMSE": {
+      "mean": 0.20826111828457133,
+      "std": 0.004155670920415882
+    },
+    "R2": {
+      "mean": 0.9081050698548483,
+      "std": 0.0036461660735503353
+    },
+    "Spearman": {
+      "mean": 0.8404407625288783,
+      "std": 0.0010493677046292426
+    }
+  },
+  "ordinal_metrics_pooled_oof": {
+    "quadratic_kappa": 0.9351455525206536,
+    "tier_accuracy": 0.939551230062179,
+    "within_1_tier": 0.9998918626655853
+  },
+  "per_fold": [
+    {
+      "fold": 1,
+      "MAE": 0.09508699285851907,
+      "RMSE": 0.20365033236706245,
+      "R2": 0.9120311938659056,
+      "Spearman": 0.8420211586170449,
+      "quadratic_kappa": 0.939252134457953,
+      "tier_accuracy": 0.9426872127602055,
+      "within_1_tier": 1.0
+    },
+    {
+      "fold": 2,
+      "MAE": 0.10006016302701749,
+      "RMSE": 0.21075039329258047,
+      "R2": 0.9058399825842902,
+      "Spearman": 0.8399768435198817,
+      "quadratic_kappa": 0.9333698747477309,
+      "tier_accuracy": 0.9370100027034334,
+      "within_1_tier": 1.0
+    },
+    {
+      "fold": 3,
+      "MAE": 0.09826711624272613,
+      "RMSE": 0.20833728356850473,
+      "R2": 0.9081461315935185,
+      "Spearman": 0.8400707086178897,
+      "quadratic_kappa": 0.9344485271631483,
+      "tier_accuracy": 0.939713436063801,
+      "within_1_tier": 0.9997296566639632
+    },
+    {
+      "fold": 4,
+      "MAE": 0.09536787011101942,
+      "RMSE": 0.20395487720065542,
+      "R2": 0.9119698084287324,
+      "Spearman": 0.8411578437002337,
+      "quadratic_kappa": 0.936282423085621,
+      "tier_accuracy": 0.9418761827520952,
+      "within_1_tier": 0.9997296566639632
+    },
+    {
+      "fold": 5,
+      "MAE": 0.10094113419525814,
+      "RMSE": 0.2146127049940536,
+      "R2": 0.9025382328017946,
+      "Spearman": 0.8389772581893414,
+      "quadratic_kappa": 0.9323802766491596,
+      "tier_accuracy": 0.9364693160313599,
+      "within_1_tier": 1.0
+    }
+  ]
+}

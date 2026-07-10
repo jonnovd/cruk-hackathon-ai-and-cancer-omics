@@ -1,0 +1,7 @@
+[13:06:16] === log started: /home/jovyan/bare-gpu/ST01_TIGER/cruk-hackathon-ai-and-cancer-omics/gene_level_actionability_scoring_final/outputs/output_1/logs/score_20260710_130616.log ===
+[13:06:16] Scoring with run version 1 (models/model_1)
+[13:06:16] Loaded merged_features.csv: 34,600 genes (18,495 labelled, 16,105 unlabelled)
+[13:06:16] Label distribution: Tdark(0)=4068, Tbio(1)=11796, Tchem(2)=1943, Tclin(3)=688
+[13:06:16] Feature completeness (labelled): pLI=91.7%, Conservation=93.1%, dnds_ratios=87.1%, ActivityLinking_EnhancerNumber=93.1%, oe_lof_upper=91.7%, partner_count=100.0%
+[13:06:17] Scored 34,600 genes. Top 8: KIT(89.66), EGFR(86.83), MYC(85.1), NTRK1(83.74), PDGFRB(80.73), ALB(80.04), PDGFRA(77.71), BLM(77.36)
+[13:06:17] === log closed ===

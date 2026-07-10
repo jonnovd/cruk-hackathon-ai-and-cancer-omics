@@ -1,0 +1,37 @@
+HEADER
+HEADER This is a pdb format file writen by the programm fpocket.                 
+HEADER It represents the atoms contacted by the voronoi vertices of the pocket.  
+HEADER                                                                           
+HEADER Information about the pocket    11:
+HEADER 0  - Pocket Score                      : 0.0651
+HEADER 1  - Drug Score                        : 0.0006
+HEADER 2  - Number of alpha spheres           :    15
+HEADER 3  - Mean alpha-sphere radius          : 4.0977
+HEADER 4  - Mean alpha-sphere Solvent Acc.    : 0.7494
+HEADER 5  - Mean B-factor of pocket residues  : 0.0793
+HEADER 6  - Hydrophobicity Score              : 3.0000
+HEADER 7  - Polarity Score                    :     2
+HEADER 8  - Amino Acid based volume Score     : 3.5000
+HEADER 9  - Pocket volume (Monte Carlo)       : 385.6788
+HEADER 10 - Pocket volume (convex hull)       : 14.8791
+HEADER 11 - Charge Score                      :    -1
+HEADER 12 - Local hydrophobic density Score   : 6.0000
+HEADER 13 - Number of apolar alpha sphere     :     7
+HEADER 14 - Proportion of apolar alpha sphere : 0.4667
+ATOM   6634  OG1 THR A 852      17.586 -37.558  30.364  0.72  5.36           O 0
+ATOM   6622   CA VAL A 851      15.867 -34.810  34.040  0.00  0.00           C 0
+ATOM   6626  CG1 VAL A 851      18.178 -35.933  34.494  0.00  0.00           C 0
+ATOM   6627  CG2 VAL A 851      17.848 -33.578  35.058  0.00  0.00           C 0
+ATOM   6633  CG2 THR A 852      15.536 -36.683  29.623  0.00  0.00           C 0
+ATOM   6621    N VAL A 851      14.963 -33.738  34.566  0.56  4.37           N 0
+ATOM   6613  OE2 GLU A 849      14.636 -28.971  33.134  0.54  9.64           O 0
+ATOM   6612  OE1 GLU A 849      12.772 -28.446  32.058  0.00  0.00           O 0
+ATOM   6623    C VAL A 851      15.312 -36.193  33.581  0.00  0.00           C 0
+ATOM   6625    O VAL A 851      14.351 -36.754  34.089  0.00  0.00           O 0
+ATOM   6608   CB GLU A 849      13.247 -29.470  35.489  0.00  0.00           C 0
+ATOM   6610   CG GLU A 849      12.680 -28.499  34.446  0.00  0.00           C 0
+ATOM   6616    C PRO A 850      14.201 -33.758  35.675  0.00  0.00           C 0
+ATOM   6611   CD GLU A 849      13.425 -28.643  33.105  0.00  0.00           C 0
+ATOM   6628    N THR A 852      15.983 -36.756  32.562  0.00  0.00           N 0
+TER
+END

@@ -1,0 +1,43 @@
+HEADER
+HEADER This is a pdb format file writen by the programm fpocket.                 
+HEADER It represents the atoms contacted by the voronoi vertices of the pocket.  
+HEADER                                                                           
+HEADER Information about the pocket    25:
+HEADER 0  - Pocket Score                      : 0.0232
+HEADER 1  - Drug Score                        : 0.0013
+HEADER 2  - Number of alpha spheres           :    25
+HEADER 3  - Mean alpha-sphere radius          : 3.9996
+HEADER 4  - Mean alpha-sphere Solvent Acc.    : 0.5973
+HEADER 5  - Mean B-factor of pocket residues  : 0.2152
+HEADER 6  - Hydrophobicity Score              : -29.4000
+HEADER 7  - Polarity Score                    :     3
+HEADER 8  - Amino Acid based volume Score     : 4.2000
+HEADER 9  - Pocket volume (Monte Carlo)       : 315.3116
+HEADER 10 - Pocket volume (convex hull)       : 14.0129
+HEADER 11 - Charge Score                      :     0
+HEADER 12 - Local hydrophobic density Score   : 9.4545
+HEADER 13 - Number of apolar alpha sphere     :    11
+HEADER 14 - Proportion of apolar alpha sphere : 0.4400
+ATOM   7783   CD GLN A1017       2.970  20.617 -52.291  0.00  0.00           C 0
+ATOM   7785  OE1 GLN A1017       2.475  21.672 -51.954  0.00  0.00           O 0
+ATOM   7805   CG GLU A1020       6.162  25.078 -47.399  0.00  0.00           C 0
+ATOM   7784  NE2 GLN A1017       4.055  20.645 -53.032  0.00  0.00           N 0
+ATOM   7792   CD PRO A1018       3.083  17.341 -48.080  0.00  0.00           C 0
+ATOM   7791   CG PRO A1018       3.970  17.604 -46.863  0.00  0.00           C 0
+ATOM   7790    O PRO A1018       2.252  20.436 -47.218  0.38  4.29           O 0
+ATOM   7803   CB GLU A1020       4.764  24.826 -46.819  0.00  0.00           C 0
+ATOM   7816   NE ARG A1021       5.780  18.947 -40.048  0.22  3.28           N 0
+ATOM   7789   CB PRO A1018       2.973  17.642 -45.706  0.00  0.00           C 0
+ATOM   7817  NH1 ARG A1021       7.250  17.327 -39.332  0.00  0.00           N 0
+ATOM   7807  OE1 GLU A1020       6.992  25.702 -49.545  0.00  0.00           O 0
+ATOM   7782   CG GLN A1017       2.358  19.270 -51.900  0.00  0.00           C 0
+ATOM   7801   CA GLU A1020       4.731  23.702 -45.769  0.00  0.00           C 0
+ATOM   7815   CD ARG A1021       6.769  19.845 -40.682  0.00  0.00           C 0
+ATOM   7806   CD GLU A1020       6.109  25.922 -48.686  0.00  0.00           C 0
+ATOM   7819   CZ ARG A1021       6.043  17.812 -39.418  0.00  0.00           C 0
+ATOM   7814   CG ARG A1021       6.114  21.059 -41.363  0.00  0.00           C 0
+ATOM   7812   CB ARG A1021       7.209  21.997 -41.894  0.00  0.00           C 0
+ATOM   7797    O PRO A1019       3.763  21.411 -44.416  0.78  1.07           O 0
+ATOM   7809    N ARG A1021       6.048  23.120 -43.789  0.00  0.00           N 0
+TER
+END

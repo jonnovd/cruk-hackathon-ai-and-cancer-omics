@@ -1,0 +1,670 @@
+{
+  "run_version": 12,
+  "model_dir": "models/model_12",
+  "output_dir": "outputs/output_12",
+  "task": "Predict gene druggability (TCRD TDL 0-3) as REGRESSION",
+  "data_source": "data/merged_features_enriched.csv",
+  "features": [
+    "pLI",
+    "oe_lof_upper",
+    "mis_z",
+    "lof_z",
+    "oe_mis",
+    "num_coding_exons",
+    "pNull",
+    "exp_lof",
+    "possible_lof",
+    "cds_length",
+    "gene_length",
+    "Conservation",
+    "dnds_ratios",
+    "ActivityLinking_EnhancerNumber",
+    "obs_mis",
+    "exp_mis",
+    "oe_mis_lower",
+    "oe_mis_upper",
+    "possible_mis",
+    "mu_mis",
+    "obs_mis_pphen",
+    "exp_mis_pphen",
+    "oe_mis_pphen",
+    "obs_syn",
+    "exp_syn",
+    "oe_syn",
+    "syn_z",
+    "possible_syn",
+    "mu_syn",
+    "obs_lof",
+    "oe_lof",
+    "oe_lof_lower",
+    "mu_lof",
+    "pRec",
+    "n_sites",
+    "classic_caf",
+    "max_af",
+    "obs_het_lof",
+    "obs_hom_lof",
+    "exac_pLI",
+    "exac_oe_lof",
+    "tcrd_jensenlab_pubmed_score",
+    "tcrd_ncbi_gene_pubmed_count",
+    "tcrd_pubtator_score",
+    "tcrd_ab_count",
+    "tcrd_mab_count",
+    "tcrd_ebi_total_patent_count",
+    "tcrd_hpa_tissue_specificity_index",
+    "tcrd_hpm_protein_tissue_specificity_index",
+    "tcrd_is_transcription_factor",
+    "tcrd_cmpd_max_activity",
+    "partner_count",
+    "Kinase_domain",
+    "GPCR_domain",
+    "Ion_channel_domain",
+    "Nuclear_hormone_receptor_domain",
+    "Protease_domain",
+    "Phosphodiesterase_domain",
+    "Epigenetic_reader_writer_eraser_domain",
+    "E3_ligase_RING_domain",
+    "Transporter_SLC_ABC_domain",
+    "Zinc_finger_TF_domain",
+    "PPI_interface_domain",
+    "TM_domain_count",
+    "is_cancer_census",
+    "is_oncogene",
+    "is_tsg",
+    "cna_total",
+    "cna_gain",
+    "cna_loss",
+    "cna_gain_frac",
+    "cna_sample_count",
+    "noncoding_mut_count",
+    "noncoding_sample_count",
+    "tcrd_drug_count",
+    "tcrd_cmpd_activity_count",
+    "pp_interaction_weak300",
+    "pp_interaction_med500",
+    "pp_interaction_strong700",
+    "tcrd_go_count",
+    "tcrd_go_experimental_count"
+  ],
+  "target": "TDL_target",
+  "tiers": {
+    "0": "Tdark (understudied)",
+    "1": "Tbio (biology known)",
+    "2": "Tchem (small-molecule)",
+    "3": "Tclin (approved drug)"
+  },
+  "n_labelled": 18495,
+  "n_unlabelled": 16105,
+  "label_distribution": {
+    "Tdark": 4068,
+    "Tbio": 11796,
+    "Tchem": 1943,
+    "Tclin": 688
+  },
+  "feature_completeness": {
+    "pLI": 0.9165720464990538,
+    "oe_lof_upper": 0.9165720464990538,
+    "mis_z": 0.9305217626385509,
+    "lof_z": 0.9165720464990538,
+    "oe_mis": 0.9305217626385509,
+    "num_coding_exons": 0.9305758313057583,
+    "pNull": 0.9165720464990538,
+    "exp_lof": 0.9165720464990538,
+    "possible_lof": 0.9165720464990538,
+    "cds_length": 0.9305758313057583,
+    "gene_length": 0.9305758313057583,
+    "Conservation": 0.9312246553122465,
+    "dnds_ratios": 0.8712084347120843,
+    "ActivityLinking_EnhancerNumber": 0.9309002433090025,
+    "obs_mis": 0.9305758313057583,
+    "exp_mis": 0.9305758313057583,
+    "oe_mis_lower": 0.9305758313057583,
+    "oe_mis_upper": 0.9305758313057583,
+    "possible_mis": 0.9305758313057583,
+    "mu_mis": 0.9305758313057583,
+    "obs_mis_pphen": 0.9257637199243038,
+    "exp_mis_pphen": 0.9257637199243038,
+    "oe_mis_pphen": 0.9256555825898891,
+    "obs_syn": 0.9305758313057583,
+    "exp_syn": 0.9305758313057583,
+    "oe_syn": 0.9305217626385509,
+    "syn_z": 0.9305217626385509,
+    "possible_syn": 0.9305758313057583,
+    "mu_syn": 0.9305758313057583,
+    "obs_lof": 0.9165720464990538,
+    "oe_lof": 0.9165720464990538,
+    "oe_lof_lower": 0.9165720464990538,
+    "mu_lof": 0.9165720464990538,
+    "pRec": 0.9165720464990538,
+    "n_sites": 0.9165720464990538,
+    "classic_caf": 0.9165720464990538,
+    "max_af": 0.9165720464990538,
+    "obs_het_lof": 0.9165720464990538,
+    "obs_hom_lof": 0.9165720464990538,
+    "exac_pLI": 0.8981346309813463,
+    "exac_oe_lof": 0.8981346309813463,
+    "tcrd_jensenlab_pubmed_score": 0.6406596377399297,
+    "tcrd_ncbi_gene_pubmed_count": 0.9760475804271425,
+    "tcrd_pubtator_score": 0.9141930251419302,
+    "tcrd_ab_count": 0.9760475804271425,
+    "tcrd_mab_count": 0.9760475804271425,
+    "tcrd_ebi_total_patent_count": 0.09094349824276832,
+    "tcrd_hpa_tissue_specificity_index": 0.5430656934306569,
+    "tcrd_hpm_protein_tissue_specificity_index": 0.8483373884833739,
+    "tcrd_is_transcription_factor": 0.08569883752365504,
+    "tcrd_cmpd_max_activity": 0.12987293863206273,
+    "partner_count": 1.0,
+    "Kinase_domain": 1.0,
+    "GPCR_domain": 1.0,
+    "Ion_channel_domain": 1.0,
+    "Nuclear_hormone_receptor_domain": 1.0,
+    "Protease_domain": 1.0,
+    "Phosphodiesterase_domain": 1.0,
+    "Epigenetic_reader_writer_eraser_domain": 1.0,
+    "E3_ligase_RING_domain": 1.0,
+    "Transporter_SLC_ABC_domain": 1.0,
+    "Zinc_finger_TF_domain": 1.0,
+    "PPI_interface_domain": 1.0,
+    "TM_domain_count": 1.0,
+    "is_cancer_census": 1.0,
+    "is_oncogene": 1.0,
+    "is_tsg": 1.0,
+    "cna_total": 1.0,
+    "cna_gain": 1.0,
+    "cna_loss": 1.0,
+    "cna_gain_frac": 1.0,
+    "cna_sample_count": 1.0,
+    "noncoding_mut_count": 1.0,
+    "noncoding_sample_count": 1.0,
+    "tcrd_drug_count": 1.0,
+    "tcrd_cmpd_activity_count": 1.0,
+    "pp_interaction_weak300": 1.0,
+    "pp_interaction_med500": 1.0,
+    "pp_interaction_strong700": 1.0,
+    "tcrd_go_count": 1.0,
+    "tcrd_go_experimental_count": 1.0
+  },
+  "cv_folds": 5,
+  "model_selection": [
+    {
+      "model": "XGBoostGPU",
+      "MAE": 0.11126923504053628,
+      "MAE_fold_std": 0.0027571637912934027,
+      "RMSE": 0.22193918090969086,
+      "R2": 0.8956781277438826,
+      "Spearman": 0.8365032126605354,
+      "quadratic_kappa": 0.9296414400651258,
+      "tier_accuracy": 0.9350094620167613,
+      "within_1_tier": 0.9997296566639632
+    }
+  ],
+  "best_model": "XGBoostGPU",
+  "best_hyperparameters": {
+    "n_estimators": 1098,
+    "learning_rate": 0.01383,
+    "max_depth": 8,
+    "min_child_weight": 6,
+    "subsample": 0.945,
+    "colsample_bytree": 0.73387,
+    "reg_lambda": 0.00299,
+    "gamma": 0.04731
+  },
+  "validation": "5-fold stratified cross-validation (out-of-fold)",
+  "oof_metrics": {
+    "MAE": 0.09794465528690806,
+    "RMSE": 0.20830257557202456,
+    "R2": 0.9081039816851834,
+    "Spearman": 0.840425555219661,
+    "tier_accuracy": 0.939551230062179,
+    "within_1_tier": 0.9998918626655853,
+    "quadratic_kappa": 0.9351455525206536
+  },
+  "oof_headline_per_fold_mean_std": {
+    "MAE": {
+      "mean": 0.09794465528690804,
+      "std": 0.002381776492955728
+    },
+    "RMSE": {
+      "mean": 0.20826111828457133,
+      "std": 0.004155670920415882
+    },
+    "R2": {
+      "mean": 0.9081050698548483,
+      "std": 0.0036461660735503353
+    },
+    "Spearman": {
+      "mean": 0.8404407625288783,
+      "std": 0.0010493677046292426
+    }
+  },
+  "oof_per_tier": {
+    "Tdark": {
+      "n": 4068,
+      "MAE": 0.1678641607422627,
+      "mean_prediction": 0.15637206534544626
+    },
+    "Tbio": {
+      "n": 11796,
+      "MAE": 0.05877209946679923,
+      "mean_prediction": 0.9507007119048446
+    },
+    "Tchem": {
+      "n": 1943,
+      "MAE": 0.1197585513833498,
+      "mean_prediction": 2.0792810050286525
+    },
+    "Tclin": {
+      "n": 688,
+      "MAE": 0.2945471554994583,
+      "mean_prediction": 2.7075271998033967
+    }
+  },
+  "permutation_importance": [
+    {
+      "feature": "tcrd_drug_count",
+      "perm_importance": 0.38078778237104416,
+      "perm_weight": 0.2763149648277209
+    },
+    {
+      "feature": "tcrd_cmpd_activity_count",
+      "perm_importance": 0.28091208785772326,
+      "perm_weight": 0.2038411347989479
+    },
+    {
+      "feature": "tcrd_jensenlab_pubmed_score",
+      "perm_importance": 0.11965143904089928,
+      "perm_weight": 0.08682390743817714
+    },
+    {
+      "feature": "tcrd_go_experimental_count",
+      "perm_importance": 0.0978771574795246,
+      "perm_weight": 0.07102361099400832
+    },
+    {
+      "feature": "tcrd_ab_count",
+      "perm_importance": 0.09711897373199463,
+      "perm_weight": 0.07047344230364956
+    },
+    {
+      "feature": "tcrd_ncbi_gene_pubmed_count",
+      "perm_importance": 0.07692591845989227,
+      "perm_weight": 0.05582054739580214
+    },
+    {
+      "feature": "tcrd_pubtator_score",
+      "perm_importance": 0.07392282113432884,
+      "perm_weight": 0.05364137891849339
+    },
+    {
+      "feature": "tcrd_cmpd_max_activity",
+      "perm_importance": 0.06592487916350365,
+      "perm_weight": 0.04783774981936092
+    },
+    {
+      "feature": "pp_interaction_weak300",
+      "perm_importance": 0.018132761120796204,
+      "perm_weight": 0.013157862419125938
+    },
+    {
+      "feature": "tcrd_go_count",
+      "perm_importance": 0.017952671647071837,
+      "perm_weight": 0.013027182237403345
+    },
+    {
+      "feature": "pp_interaction_strong700",
+      "perm_importance": 0.012128056585788726,
+      "perm_weight": 0.008800606752832755
+    },
+    {
+      "feature": "pp_interaction_med500",
+      "perm_importance": 0.011727730184793473,
+      "perm_weight": 0.008510113778709898
+    },
+    {
+      "feature": "Conservation",
+      "perm_importance": 0.007653548941016197,
+      "perm_weight": 0.005553723633872933
+    },
+    {
+      "feature": "dnds_ratios",
+      "perm_importance": 0.006476470828056335,
+      "perm_weight": 0.004699588305904185
+    },
+    {
+      "feature": "tcrd_hpa_tissue_specificity_index",
+      "perm_importance": 0.005236558988690377,
+      "perm_weight": 0.003799858293164333
+    },
+    {
+      "feature": "gene_length",
+      "perm_importance": 0.004365064203739166,
+      "perm_weight": 0.003167466546370601
+    },
+    {
+      "feature": "cna_gain_frac",
+      "perm_importance": 0.004342369362711906,
+      "perm_weight": 0.003150998254869306
+    },
+    {
+      "feature": "ActivityLinking_EnhancerNumber",
+      "perm_importance": 0.004157113656401634,
+      "perm_weight": 0.0030165692465263377
+    },
+    {
+      "feature": "tcrd_hpm_protein_tissue_specificity_index",
+      "perm_importance": 0.004020803421735763,
+      "perm_weight": 0.00291765704544984
+    },
+    {
+      "feature": "cna_gain",
+      "perm_importance": 0.003955752030014992,
+      "perm_weight": 0.0028704531333300846
+    },
+    {
+      "feature": "tcrd_mab_count",
+      "perm_importance": 0.003674793988466263,
+      "perm_weight": 0.002666578652680503
+    },
+    {
+      "feature": "noncoding_mut_count",
+      "perm_importance": 0.0034982413053512573,
+      "perm_weight": 0.002538464908795657
+    },
+    {
+      "feature": "TM_domain_count",
+      "perm_importance": 0.00345173180103302,
+      "perm_weight": 0.0025047157376173494
+    },
+    {
+      "feature": "cna_sample_count",
+      "perm_importance": 0.0033894918859004976,
+      "perm_weight": 0.002459551946243483
+    },
+    {
+      "feature": "cna_loss",
+      "perm_importance": 0.0032974448055028915,
+      "perm_weight": 0.0023927588741963976
+    },
+    {
+      "feature": "pRec",
+      "perm_importance": 0.00321488156914711,
+      "perm_weight": 0.002332847661689372
+    },
+    {
+      "feature": "cna_total",
+      "perm_importance": 0.003074786812067032,
+      "perm_weight": 0.002231189258591213
+    },
+    {
+      "feature": "noncoding_sample_count",
+      "perm_importance": 0.002879371866583824,
+      "perm_weight": 0.0020893882967751923
+    },
+    {
+      "feature": "Kinase_domain",
+      "perm_importance": 0.002521973103284836,
+      "perm_weight": 0.0018300453470210868
+    },
+    {
+      "feature": "num_coding_exons",
+      "perm_importance": 0.0023866932839155196,
+      "perm_weight": 0.0017318808568208479
+    },
+    {
+      "feature": "tcrd_ebi_total_patent_count",
+      "perm_importance": 0.0023614160716533663,
+      "perm_weight": 0.0017135386926535271
+    },
+    {
+      "feature": "exac_oe_lof",
+      "perm_importance": 0.002352994307875633,
+      "perm_weight": 0.001707427521366618
+    },
+    {
+      "feature": "partner_count",
+      "perm_importance": 0.002346804365515709,
+      "perm_weight": 0.0017029358496674417
+    },
+    {
+      "feature": "syn_z",
+      "perm_importance": 0.0020701564848423005,
+      "perm_weight": 0.001502188995495922
+    },
+    {
+      "feature": "Ion_channel_domain",
+      "perm_importance": 0.002069628611207008,
+      "perm_weight": 0.0015018059491070357
+    },
+    {
+      "feature": "oe_syn",
+      "perm_importance": 0.002050269767642021,
+      "perm_weight": 0.0014877583918417858
+    },
+    {
+      "feature": "oe_mis_pphen",
+      "perm_importance": 0.0018439043313264846,
+      "perm_weight": 0.0013380113124525056
+    },
+    {
+      "feature": "n_sites",
+      "perm_importance": 0.0017481468617916106,
+      "perm_weight": 0.0012685258324778932
+    },
+    {
+      "feature": "exac_pLI",
+      "perm_importance": 0.0017237428575754166,
+      "perm_weight": 0.0012508173032686168
+    },
+    {
+      "feature": "mu_mis",
+      "perm_importance": 0.001638806238770485,
+      "perm_weight": 0.0011891838687830493
+    },
+    {
+      "feature": "oe_mis_upper",
+      "perm_importance": 0.0014863070100545883,
+      "perm_weight": 0.0010785242810291862
+    },
+    {
+      "feature": "max_af",
+      "perm_importance": 0.0014517385512590407,
+      "perm_weight": 0.0010534400138377223
+    },
+    {
+      "feature": "obs_mis",
+      "perm_importance": 0.0014301873743534088,
+      "perm_weight": 0.001037801611125334
+    },
+    {
+      "feature": "pLI",
+      "perm_importance": 0.0013887427747249603,
+      "perm_weight": 0.00100772773896135
+    },
+    {
+      "feature": "oe_lof_upper",
+      "perm_importance": 0.0013356227427721024,
+      "perm_weight": 0.0009691817024543303
+    },
+    {
+      "feature": "mu_lof",
+      "perm_importance": 0.0012638982385396957,
+      "perm_weight": 0.0009171355108962416
+    },
+    {
+      "feature": "mis_z",
+      "perm_importance": 0.0012620575726032257,
+      "perm_weight": 0.0009157998494936398
+    },
+    {
+      "feature": "exp_mis_pphen",
+      "perm_importance": 0.001248398795723915,
+      "perm_weight": 0.0009058884903909498
+    },
+    {
+      "feature": "oe_mis",
+      "perm_importance": 0.0012332409620285033,
+      "perm_weight": 0.0008948893552340057
+    },
+    {
+      "feature": "PPI_interface_domain",
+      "perm_importance": 0.0012280650436878205,
+      "perm_weight": 0.0008911335002395213
+    },
+    {
+      "feature": "obs_syn",
+      "perm_importance": 0.0012058958411216736,
+      "perm_weight": 0.0008750466331946261
+    },
+    {
+      "feature": "exp_lof",
+      "perm_importance": 0.0011748403310775756,
+      "perm_weight": 0.0008525115032277189
+    },
+    {
+      "feature": "mu_syn",
+      "perm_importance": 0.0011562366038560868,
+      "perm_weight": 0.0008390118888208122
+    },
+    {
+      "feature": "obs_mis_pphen",
+      "perm_importance": 0.0011525224894285203,
+      "perm_weight": 0.000836316777672474
+    },
+    {
+      "feature": "pNull",
+      "perm_importance": 0.0010942600667476654,
+      "perm_weight": 0.0007940392151582666
+    },
+    {
+      "feature": "oe_mis_lower",
+      "perm_importance": 0.00107254795730114,
+      "perm_weight": 0.0007782840333068529
+    },
+    {
+      "feature": "lof_z",
+      "perm_importance": 0.001044159382581711,
+      "perm_weight": 0.0007576841391183763
+    },
+    {
+      "feature": "possible_syn",
+      "perm_importance": 0.0010249335318803787,
+      "perm_weight": 0.0007437330868360708
+    },
+    {
+      "feature": "possible_lof",
+      "perm_importance": 0.0009480699896812439,
+      "perm_weight": 0.0006879578021695243
+    },
+    {
+      "feature": "classic_caf",
+      "perm_importance": 0.0009283058345317841,
+      "perm_weight": 0.0006736161344800624
+    },
+    {
+      "feature": "cds_length",
+      "perm_importance": 0.0009024776518344879,
+      "perm_weight": 0.0006548741639548284
+    },
+    {
+      "feature": "oe_lof_lower",
+      "perm_importance": 0.0008878186345100403,
+      "perm_weight": 0.0006442369900644465
+    },
+    {
+      "feature": "oe_lof",
+      "perm_importance": 0.0008540056645870209,
+      "perm_weight": 0.0006197009360534069
+    },
+    {
+      "feature": "exp_mis",
+      "perm_importance": 0.0007861156016588211,
+      "perm_weight": 0.0005704371696758444
+    },
+    {
+      "feature": "exp_syn",
+      "perm_importance": 0.0007288455963134766,
+      "perm_weight": 0.0005288797451856263
+    },
+    {
+      "feature": "obs_lof",
+      "perm_importance": 0.0006913319230079651,
+      "perm_weight": 0.0005016583116211673
+    },
+    {
+      "feature": "possible_mis",
+      "perm_importance": 0.000629289448261261,
+      "perm_weight": 0.00045663779095027123
+    },
+    {
+      "feature": "Transporter_SLC_ABC_domain",
+      "perm_importance": 0.000594845786690712,
+      "perm_weight": 0.0004316440816559683
+    },
+    {
+      "feature": "obs_het_lof",
+      "perm_importance": 0.0005504053086042404,
+      "perm_weight": 0.00039939627931596266
+    },
+    {
+      "feature": "Phosphodiesterase_domain",
+      "perm_importance": 0.0005058042705059051,
+      "perm_weight": 0.0003670319681590129
+    },
+    {
+      "feature": "E3_ligase_RING_domain",
+      "perm_importance": 0.0004098366945981979,
+      "perm_weight": 0.00029739402653067304
+    },
+    {
+      "feature": "Zinc_finger_TF_domain",
+      "perm_importance": 0.0003501243889331818,
+      "perm_weight": 0.0002540643704769138
+    },
+    {
+      "feature": "obs_hom_lof",
+      "perm_importance": 0.0003278292715549469,
+      "perm_weight": 0.00023788613456861456
+    },
+    {
+      "feature": "Protease_domain",
+      "perm_importance": 0.0002802751958370209,
+      "perm_weight": 0.000203378980274967
+    },
+    {
+      "feature": "tcrd_is_transcription_factor",
+      "perm_importance": 0.0002612743526697159,
+      "perm_weight": 0.00018959120252963208
+    },
+    {
+      "feature": "is_cancer_census",
+      "perm_importance": 0.00013036392629146577,
+      "perm_weight": 9.459732001834603e-05
+    },
+    {
+      "feature": "is_oncogene",
+      "perm_importance": 0.00010378845036029816,
+      "perm_weight": 7.531308339847144e-05
+    },
+    {
+      "feature": "Nuclear_hormone_receptor_domain",
+      "perm_importance": 4.4566765427589414e-05,
+      "perm_weight": 3.233944152549069e-05
+    },
+    {
+      "feature": "GPCR_domain",
+      "perm_importance": 4.204399883747101e-05,
+      "perm_weight": 3.0508820392436913e-05
+    },
+    {
+      "feature": "Epigenetic_reader_writer_eraser_domain",
+      "perm_importance": 1.5137717127799988e-05,
+      "perm_weight": 1.0984537764565917e-05
+    },
+    {
+      "feature": "is_tsg",
+      "perm_importance": 1.7777085304260253e-06,
+      "perm_weight": 1.2899769708996814e-06
+    }
+  ]
+}

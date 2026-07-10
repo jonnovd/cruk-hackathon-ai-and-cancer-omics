@@ -1,0 +1,39 @@
+HEADER
+HEADER This is a pdb format file writen by the programm fpocket.                 
+HEADER It represents the atoms contacted by the voronoi vertices of the pocket.  
+HEADER                                                                           
+HEADER Information about the pocket    10:
+HEADER 0  - Pocket Score                      : -0.0474
+HEADER 1  - Drug Score                        : 0.0006
+HEADER 2  - Number of alpha spheres           :    18
+HEADER 3  - Mean alpha-sphere radius          : 3.9412
+HEADER 4  - Mean alpha-sphere Solvent Acc.    : 0.7303
+HEADER 5  - Mean B-factor of pocket residues  : 0.0901
+HEADER 6  - Hydrophobicity Score              : 26.7500
+HEADER 7  - Polarity Score                    :     2
+HEADER 8  - Amino Acid based volume Score     : 4.7500
+HEADER 9  - Pocket volume (Monte Carlo)       : 195.3840
+HEADER 10 - Pocket volume (convex hull)       : 5.6184
+HEADER 11 - Charge Score                      :     0
+HEADER 12 - Local hydrophobic density Score   : 8.0000
+HEADER 13 - Number of apolar alpha sphere     :     9
+HEADER 14 - Proportion of apolar alpha sphere : 0.5000
+ATOM    227  CG2 VAL A  31      -8.202   8.986 -34.537  0.00  0.00           C 0
+ATOM    191  OE1 GLU A  27      -8.471   9.952 -39.720  0.76  6.43           O 0
+ATOM    189   CG GLU A  27      -6.339   9.550 -38.727  0.00  0.00           C 0
+ATOM    190   CD GLU A  27      -7.320   9.492 -39.913  0.00  0.00           C 0
+ATOM    192  OE2 GLU A  27      -6.973   8.919 -40.970  0.43  4.29           O 0
+ATOM    193    N ARG A  28      -4.329   6.656 -36.857  0.72  2.19           N 0
+ATOM    186    C GLU A  27      -4.586   7.965 -36.707  0.00  0.00           C 0
+ATOM    188    O GLU A  27      -5.177   8.384 -35.709  0.00  0.00           O 0
+ATOM    194   CA ARG A  28      -4.721   5.651 -35.855  0.00  0.00           C 0
+ATOM    196   CB ARG A  28      -4.434   4.246 -36.399  0.00  0.00           C 0
+ATOM    224   CB VAL A  31      -7.831   8.033 -33.394  0.00  0.00           C 0
+ATOM    226  CG1 VAL A  31      -9.154   7.487 -32.832  0.00  0.00           C 0
+ATOM    198   CG ARG A  28      -4.937   3.152 -35.443  0.00  0.00           C 0
+ATOM    165    O VAL A  24      -3.489   5.075 -39.439  0.00  0.00           O 0
+ATOM    166  CG1 VAL A  24      -4.771   3.466 -41.826  0.00  0.00           C 0
+ATOM    200   NE ARG A  28      -5.315   1.425 -37.196  0.61  4.37           N 0
+ATOM    197    O ARG A  28      -4.680   5.731 -33.472  0.48  1.07           O 0
+TER
+END
