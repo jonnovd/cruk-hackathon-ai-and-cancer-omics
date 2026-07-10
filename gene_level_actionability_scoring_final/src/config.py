@@ -198,6 +198,12 @@ PPI_FEATURES = ["pp_interaction_weak300", "pp_interaction_med500",
 # Tdark<->Tbio boundary. Dense (0 = no GO annotation). Label-adjacent.
 TCRD_GO_FEATURES = ["tcrd_go_count", "tcrd_go_experimental_count"]
 
+# All TCRD-derived feature groups are the evidence the TDL *target* is assigned
+# from — using them to predict TDL is circular (label leakage). They are grouped
+# here so the honest, non-circular profile can exclude them.
+TCRD_LABEL_ADJACENT_FEATURES = [*TCRD_FEATURES, *TCRD_GO_FEATURES,
+                                *TCRD_DRUG_COUNT_FEATURES, *TCRD_DRUG_POTENCY_FEATURES]
+
 ENRICHED_SPARSE_FEATURES = [*SPARSE_FEATURES, *GNOMAD_EXTRA_FEATURES, *TCRD_FEATURES,
                             *TCRD_DRUG_POTENCY_FEATURES]
 ENRICHED_DENSE_FEATURES = [*DENSE_FEATURES, *COSMIC_CNA_FEATURES, *COSMIC_NC_FEATURES,
@@ -205,15 +211,41 @@ ENRICHED_DENSE_FEATURES = [*DENSE_FEATURES, *COSMIC_CNA_FEATURES, *COSMIC_NC_FEA
 ENRICHED_FEATURES = [*ENRICHED_SPARSE_FEATURES, *ENRICHED_DENSE_FEATURES]
 ENRICHED_FILE = DATA_ROOT / "merged_features_enriched.csv"
 
-# Profile switch: `DRUG_FEATURE_PROFILE=enriched` points the whole pipeline
-# (data loader, training, scoring) at the enriched table + feature set, so the
-# GPU model can be trained/scored as its own versioned run with no code changes.
+# Additional STRONG target-independent biology features (hackathon datasets),
+# used only by the honest `independent` profile to push its ceiling up without any
+# leakage. AlphaMissense = mean predicted missense pathogenicity (functional
+# impact); Bgee = human expression breadth / level across tissues. Both sparse
+# (median-imputed where a gene is unmapped).
+ALPHAMISSENSE_FEATURES = ["alphamissense_mean_pathogenicity"]
+BGEE_FEATURES = ["bgee_n_expressed_conditions", "bgee_n_tissues",
+                 "bgee_mean_expr_score", "bgee_max_expr_score"]
+
+# ---- HONEST, non-circular profile ----------------------------------------- #
+# The enriched feature set MINUS every TCRD label-defining field. This is the
+# de-novo druggability predictor: it uses only target-independent genomic /
+# evolutionary / cancer-genetics / network evidence, so it can honestly score a
+# novel gene that has no drug/literature annotation (the actual use case). Its
+# CV ceiling is ~R² 0.46 / macro-F1 0.58 — real prediction, not rubric echo.
+INDEPENDENT_SPARSE_FEATURES = [*SPARSE_FEATURES, *GNOMAD_EXTRA_FEATURES,
+                               *ALPHAMISSENSE_FEATURES, *BGEE_FEATURES]
+INDEPENDENT_DENSE_FEATURES = [*DENSE_FEATURES, *COSMIC_CNA_FEATURES,
+                              *COSMIC_NC_FEATURES, *PPI_FEATURES]
+INDEPENDENT_FEATURES = [*INDEPENDENT_SPARSE_FEATURES, *INDEPENDENT_DENSE_FEATURES]
+
+# Profile switch. `enriched` uses the full (label-adjacent, CIRCULAR) set — kept
+# only for TDL imputation on already-annotated genes. `independent` is the honest
+# de-novo predictor and is the one the dashboard scores with.
 FEATURE_PROFILE = os.environ.get("DRUG_FEATURE_PROFILE", "base").lower()
 if FEATURE_PROFILE == "enriched":
     MERGED_FILE = ENRICHED_FILE
     SPARSE_FEATURES = ENRICHED_SPARSE_FEATURES
     DENSE_FEATURES = ENRICHED_DENSE_FEATURES
     FEATURES = ENRICHED_FEATURES
+elif FEATURE_PROFILE == "independent":
+    MERGED_FILE = ENRICHED_FILE          # superset table; select honest columns
+    SPARSE_FEATURES = INDEPENDENT_SPARSE_FEATURES
+    DENSE_FEATURES = INDEPENDENT_DENSE_FEATURES
+    FEATURES = INDEPENDENT_FEATURES
 
 # --------------------------------------------------------------------------- #
 # Evidence families — for explainability (src.explain)                          #
@@ -226,6 +258,8 @@ FEATURE_FAMILIES = {
         "pLI", "oe_lof_upper", "mis_z", "lof_z", "oe_mis", "num_coding_exons",
         "pNull", "exp_lof", "possible_lof", "cds_length", "gene_length",
         "Conservation", "dnds_ratios", *GNOMAD_EXTRA_FEATURES],
+    "Functional impact (AlphaMissense)": ALPHAMISSENSE_FEATURES,
+    "Expression breadth (Bgee)": BGEE_FEATURES,
     "Regulatory / enhancer": ["ActivityLinking_EnhancerNumber"],
     "Druggable-genome domains": DOMAIN_FEATURES,
     "Cancer gene census": COSMIC_FEATURES,

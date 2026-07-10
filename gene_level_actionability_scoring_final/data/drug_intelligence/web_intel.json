@@ -1,0 +1,314 @@
+{
+  "_note": "Curated web-sourced drug/market/patent intelligence for showcase oncology targets (July 2026). Deep-intelligence overlay on the complete TCRD drug catalogue.",
+  "genes": {
+    "EGFR": {
+      "market_size_usd": "\u2248$15.3B (2025), ~8.6% CAGR to ~$35B by 2035",
+      "flagship_drug": {
+        "name": "osimertinib (Tagrisso)",
+        "developer": "AstraZeneca",
+        "annual_sales_usd": "$7B+",
+        "note": "3rd-gen EGFR TKI, standard of care in EGFR-mutant NSCLC"
+      },
+      "approved_drugs": [
+        "osimertinib",
+        "erlotinib",
+        "gefitinib",
+        "afatinib",
+        "dacomitinib",
+        "brigatinib",
+        "lapatinib",
+        "neratinib",
+        "cetuximab",
+        "panitumumab"
+      ],
+      "lead_developers": [
+        "AstraZeneca",
+        "Roche/Genentech",
+        "Boehringer Ingelheim",
+        "Amgen",
+        "Eli Lilly",
+        "Pfizer"
+      ],
+      "emerging_players": [
+        "Blueprint Medicines",
+        "Junshi Biosciences",
+        "Betta Pharmaceuticals"
+      ],
+      "competition": "\u224819 approved products + 140+ in development; crowded, dominated by Tagrisso; biosimilar/generic pressure on 1st-gen TKIs",
+      "clinical_notes": "Multiple generations (1st: erlotinib/gefitinib; 2nd: afatinib; 3rd: osimertinib) targeting resistance mutations",
+      "patent_note": "1st-gen TKIs largely off-patent; osimertinib composition patents extend into the 2030s",
+      "sources": [
+        "https://www.delveinsight.com/report-store/egfr-market-forecast",
+        "https://www.drugs.com/drug-class/egfr-inhibitors.html",
+        "https://clival.com/blog/10-best-selling-cancer-drugs-by-estimated-global-sales-2025-2026"
+      ]
+    },
+    "KRAS": {
+      "market_size_usd": "Rapidly growing targeted-therapy segment (KRAS G12C)",
+      "flagship_drug": {
+        "name": "sotorasib (Lumakras)",
+        "developer": "Amgen",
+        "annual_sales_usd": "n/a",
+        "note": "First-in-class KRAS G12C covalent inhibitor"
+      },
+      "approved_drugs": [
+        "sotorasib",
+        "adagrasib"
+      ],
+      "lead_developers": [
+        "Amgen (sotorasib)",
+        "Mirati Therapeutics/Bristol Myers Squibb (adagrasib)"
+      ],
+      "emerging_players": [
+        "Revolution Medicines (RMC-6236, RMC-6291)",
+        "Genentech/Roche (divarasib)",
+        "Innovent (IBI351)",
+        "Mirati (MRTX1133, KRAS G12D)"
+      ],
+      "competition": "Two approved G12C agents with similar efficacy (ORR ~28-32%); intense race in G12D and pan-RAS; VC/biotech-heavy pipeline",
+      "clinical_notes": "sotorasib vs adagrasib: ORR 28.1% vs 32%, PFS ~5.6 vs 5.5 mo; newer divarasib/IBI351 show higher response",
+      "patent_note": "Composition-of-matter patents held by Amgen and Mirati/BMS; active filing in G12D/pan-RAS",
+      "sources": [
+        "https://www.mdpi.com/2072-6694/16/21/3676",
+        "https://www.sec.gov/Archives/edgar/data/1628171/000095017024092783/rvmd-20240630.htm",
+        "https://www.jto.org/article/S1556-0864(24)02266-4/fulltext"
+      ]
+    },
+    "ERBB2": {
+      "market_size_usd": "Herceptin franchise \u2248$8B (2025) \u2192 ~$14B by 2033 (~7% CAGR)",
+      "flagship_drug": {
+        "name": "trastuzumab (Herceptin)",
+        "developer": "Roche/Genentech",
+        "annual_sales_usd": "$7.5B peak (2018)",
+        "note": "First targeted anti-HER2 mAb; >90% of HER2+ market historically"
+      },
+      "approved_drugs": [
+        "trastuzumab",
+        "pertuzumab",
+        "ado-trastuzumab emtansine (Kadcyla)",
+        "trastuzumab deruxtecan (Enhertu)",
+        "lapatinib",
+        "neratinib",
+        "tucatinib"
+      ],
+      "lead_developers": [
+        "Roche/Genentech",
+        "Daiichi Sankyo/AstraZeneca (Enhertu)",
+        "Seagen/Pfizer (tucatinib)"
+      ],
+      "emerging_players": [
+        "Amgen, Mylan, Biocon, Celltrion (biosimilars)"
+      ],
+      "competition": "Herceptin patents expired (EU 2014, US 2019); 35+ biosimilar developers; Roche defended with Perjeta/Kadcyla/Phesgo; Enhertu (ADC) now practice-changing",
+      "clinical_notes": "Franchise extended via ADCs and fixed-dose combos",
+      "patent_note": "Herceptin off-patent; next-gen ADCs (Enhertu) under active patent protection",
+      "sources": [
+        "https://www.gabionline.net/biosimilars/general/Biosimilars-of-trastuzumab",
+        "https://www.delveinsight.com/blog/roches-her2-positive-breast-cancer-therapies"
+      ]
+    },
+    "BRAF": {
+      "market_size_usd": "Melanoma BRAF-inhibitor market >$1B across 8 major markets by 2028",
+      "flagship_drug": {
+        "name": "encorafenib (Braftovi)",
+        "developer": "Pfizer",
+        "annual_sales_usd": "$424M (2028 est.)",
+        "note": "Projected ~42% market share by 2028"
+      },
+      "approved_drugs": [
+        "vemurafenib (Zelboraf)",
+        "dabrafenib (Tafinlar)",
+        "encorafenib (Braftovi)"
+      ],
+      "lead_developers": [
+        "Pfizer (Braftovi/Mektovi)",
+        "Novartis (Tafinlar/Mekinist)",
+        "Roche/Genentech (Zelboraf)",
+        "Pierre Fabre",
+        "Ono Pharmaceutical"
+      ],
+      "emerging_players": [],
+      "competition": "Three approved BRAF inhibitors, all used with MEK inhibitors; Braftovi+Mektovi gaining share on tolerability; expanding into colorectal/lung/thyroid",
+      "clinical_notes": "BRAF V600E/K; combination with MEK inhibitors is standard to delay resistance",
+      "patent_note": "Active composition and combination patents held by Pfizer/Novartis/Roche",
+      "sources": [
+        "https://www.globaldata.com/media/pharma/pfizers-braftovi-to-command-42-share-of-braf-inhibitors-melanoma-market-by-2028-forecasts-globaldata/",
+        "https://www.delveinsight.com/report-store/braf-market-forecast"
+      ]
+    },
+    "BTK": {
+      "market_size_usd": "Imbruvica alone \u2248$7.2B (2022); large BTK-inhibitor class",
+      "flagship_drug": {
+        "name": "ibrutinib (Imbruvica)",
+        "developer": "AbbVie / Johnson & Johnson (Janssen)",
+        "annual_sales_usd": "$7.2B (2022)",
+        "note": "First-in-class; Pharmacyclics (acquired by AbbVie $21B) + Janssen"
+      },
+      "approved_drugs": [
+        "ibrutinib",
+        "acalabrutinib (Calquence)",
+        "zanubrutinib (Brukinsa)"
+      ],
+      "lead_developers": [
+        "AbbVie/Janssen (ibrutinib)",
+        "AstraZeneca (acalabrutinib)",
+        "BeiGene (zanubrutinib)"
+      ],
+      "emerging_players": [
+        "Amgen, Mylan, Biocon (biosimilars/generics from 2026)"
+      ],
+      "competition": "AbbVie leads; AstraZeneca & BeiGene gaining on selectivity/safety; generic/biosimilar entry expected after 2026-2027 patent expiry",
+      "clinical_notes": "CLL, MCL, WM; 2nd-gen (acala/zanu) more selective, fewer off-target cardiac effects",
+      "patent_note": "Ibrutinib patent protection through ~2027 with challenges; AstraZeneca/BeiGene/AbbVie are leading filers",
+      "sources": [
+        "https://www.grandviewresearch.com/market-trends/ibrutinib-market-navigating-patent-cliff-coping-generic-competition",
+        "https://www.drugpatentwatch.com/p/atc-class/L01EL",
+        "https://eureka.patsnap.com/blog/life-science/ibrutinib-competitive-landscape-analysis/"
+      ]
+    },
+    "PARP1": {
+      "market_size_usd": "Lynparza \u2248$3.67B (2024); Zejula >$1.6B; 4,500+ indexed patents",
+      "flagship_drug": {
+        "name": "olaparib (Lynparza)",
+        "developer": "AstraZeneca / Merck",
+        "annual_sales_usd": "$3.67B (2024)",
+        "note": "Market leader; 100+ ongoing trials"
+      },
+      "approved_drugs": [
+        "olaparib (Lynparza)",
+        "niraparib (Zejula)",
+        "rucaparib (Rubraca)",
+        "talazoparib (Talzenna)"
+      ],
+      "lead_developers": [
+        "AstraZeneca/Merck (olaparib)",
+        "GSK (niraparib)",
+        "Pfizer (talazoparib)",
+        "Clovis Oncology (rucaparib)"
+      ],
+      "emerging_players": [
+        "AstraZeneca (saruparib/AZD5305, next-gen PARP1-selective)"
+      ],
+      "competition": "Lynparza dominates; Zejula #2 (~28% share); saruparib may supersede olaparib; targets HRR/BRCA-mutant tumors",
+      "clinical_notes": "Ovarian/breast/prostate/pancreatic; synthetic lethality in BRCA/HRR-deficient tumors",
+      "patent_note": "Major US patents expire 2027 & 2031; EU SPC to 2029; 46 AstraZeneca filings, combos with ATR/PD-L1",
+      "sources": [
+        "https://www.fiercepharma.com/marketing/astrazeneca-and-mercks-lynparza-set-dominate-parp-market-it-looks-grow-cancer-offerings",
+        "https://eureka.patsnap.com/blog/life-science/parp-inhibitor-competitive-landscape-analysis/"
+      ]
+    },
+    "ALK": {
+      "market_size_usd": "Multi-generation ALK-inhibitor NSCLC market",
+      "flagship_drug": {
+        "name": "alectinib (Alecensa)",
+        "developer": "Chugai/Roche",
+        "annual_sales_usd": "n/a",
+        "note": "Beat crizotinib head-to-head; first-line standard"
+      },
+      "approved_drugs": [
+        "crizotinib (Xalkori)",
+        "alectinib (Alecensa)",
+        "ceritinib (Zykadia)",
+        "brigatinib (Alunbrig)",
+        "lorlatinib (Lorbrena)"
+      ],
+      "lead_developers": [
+        "Pfizer (crizotinib, lorlatinib)",
+        "Roche/Chugai (alectinib)",
+        "Novartis (ceritinib)",
+        "Takeda (brigatinib)"
+      ],
+      "emerging_players": [
+        "Nuvalent (next-gen ALK)"
+      ],
+      "competition": "5 approved ALK inhibitors across 3 generations; lorlatinib (3rd-gen) 60% 5-yr PFS, 92% intracranial control; Nuvalent developing selective next-gen",
+      "clinical_notes": "ALK-rearranged NSCLC; brain penetration a key differentiator",
+      "patent_note": "Composition patents held by Pfizer/Roche/Takeda/Novartis; next-gen filings by Nuvalent",
+      "sources": [
+        "https://en.wikipedia.org/wiki/ALK_inhibitor",
+        "https://www.nejm.org/doi/full/10.1056/NEJMoa2027187",
+        "https://www.sec.gov/Archives/edgar/data/1861560/000119312522087401/d319667d10k.htm"
+      ]
+    },
+    "CDK6": {
+      "market_size_usd": "CDK4/6 class >$13B (2025) \u2192 ~$47B by 2034 (~15% CAGR)",
+      "flagship_drug": {
+        "name": "palbociclib (Ibrance)",
+        "developer": "Pfizer",
+        "annual_sales_usd": "n/a",
+        "note": "First approved; ~70% of US CDK4/6 prescriptions"
+      },
+      "approved_drugs": [
+        "palbociclib (Ibrance)",
+        "ribociclib (Kisqali)",
+        "abemaciclib (Verzenio)"
+      ],
+      "lead_developers": [
+        "Pfizer (palbociclib)",
+        "Novartis (ribociclib)",
+        "Eli Lilly (abemaciclib)"
+      ],
+      "emerging_players": [],
+      "competition": "Three approved agents in HR+/HER2- breast cancer; Ibrance leads share, Kisqali gaining on OS data, Verzenio differentiated (continuous dosing, adjuvant)",
+      "clinical_notes": "HR+/HER2- breast cancer with endocrine therapy",
+      "patent_note": "Active composition patents held by Pfizer/Novartis/Lilly",
+      "sources": [
+        "https://www.globalgrowthinsights.com/market-reports/cdk-4-and-6-inhibitor-drug-market-103224",
+        "https://www.towardshealthcare.com/insights/cdk4-6-inhibitors-market-sizing"
+      ]
+    },
+    "BCL2": {
+      "market_size_usd": "BCL-2 class \u2248$2.5B (2022) \u2192 >$5B by 2028; Venclexta $2.2B (2023)",
+      "flagship_drug": {
+        "name": "venetoclax (Venclexta)",
+        "developer": "AbbVie / Genentech (Roche)",
+        "annual_sales_usd": "$2.2B (2023, +14% YoY)",
+        "note": "First-in-class BCL-2 inhibitor"
+      },
+      "approved_drugs": [
+        "venetoclax (Venclexta)"
+      ],
+      "lead_developers": [
+        "AbbVie",
+        "Genentech/Roche"
+      ],
+      "emerging_players": [
+        "Multiple BCL-2 inhibitors and PROTAC degraders in development"
+      ],
+      "competition": "Venetoclax is the only approved BCL-2 inhibitor; large pipeline of next-gen inhibitors/degraders; CLL is largest segment, AML growing",
+      "clinical_notes": "CLL (incl. 17p deletion), AML, MCL, SLL",
+      "patent_note": "US Patent 8,975,261 (AbbVie) covers venetoclax; expiry ~2031 with possible extensions",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/venclexta-venetoclax-abbvieroche-drug-overview--product-profile-2017-2026-a-novel-b-cell-lymphoma-2-bcl-2-inhibitor-that-received-an-accelerated-us-fda-approval-300881832.html",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9942934/"
+      ]
+    },
+    "CDK4": {
+      "market_size_usd": "CDK4/6 class >$13B (2025) \u2192 ~$47B by 2034 (~15% CAGR)",
+      "flagship_drug": {
+        "name": "palbociclib (Ibrance)",
+        "developer": "Pfizer",
+        "annual_sales_usd": "n/a",
+        "note": "First approved; ~70% of US CDK4/6 prescriptions"
+      },
+      "approved_drugs": [
+        "palbociclib (Ibrance)",
+        "ribociclib (Kisqali)",
+        "abemaciclib (Verzenio)"
+      ],
+      "lead_developers": [
+        "Pfizer (palbociclib)",
+        "Novartis (ribociclib)",
+        "Eli Lilly (abemaciclib)"
+      ],
+      "emerging_players": [],
+      "competition": "Three approved agents in HR+/HER2- breast cancer; Ibrance leads share, Kisqali gaining on OS data, Verzenio differentiated (continuous dosing, adjuvant)",
+      "clinical_notes": "HR+/HER2- breast cancer with endocrine therapy",
+      "patent_note": "Active composition patents held by Pfizer/Novartis/Lilly",
+      "sources": [
+        "https://www.globalgrowthinsights.com/market-reports/cdk-4-and-6-inhibitor-drug-market-103224",
+        "https://www.towardshealthcare.com/insights/cdk4-6-inhibitors-market-sizing"
+      ]
+    }
+  }
+}

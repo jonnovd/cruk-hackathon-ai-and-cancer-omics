@@ -57,12 +57,16 @@ def _shap_on_inputs(pipeline, X):
     expl = shap.TreeExplainer(model)
     sv = expl.shap_values(Xt)
     base = expl.expected_value
-    if isinstance(sv, list):                       # multiclass -> sum |contrib|
+    # Normalise SHAP output across shap versions / task types to a 2D
+    # (n_samples, n_transformed_features) magnitude matrix:
+    #   regression -> 2D already; multiclass -> list of 2D (old shap) or a 3D
+    #   (n, features, classes) array (new shap). Sum |contribution| over classes.
+    if isinstance(sv, list):
         sv = np.sum([np.abs(s) for s in sv], axis=0)
-        base = float(np.mean(base))
-    else:
-        base = float(np.ravel(base)[0])
     sv = np.asarray(sv)
+    if sv.ndim == 3:
+        sv = np.abs(sv).sum(axis=2)
+    base = float(np.mean(np.ravel(np.asarray(base, dtype=float))))
     # collapse transformed columns to input features
     cols = {}
     for f in config.FEATURES:

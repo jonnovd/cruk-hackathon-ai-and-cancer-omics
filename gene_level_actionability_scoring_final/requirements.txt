@@ -12,3 +12,10 @@ catboost>=1.2
 # Bayesian hyper-parameter search + explainability
 optuna>=3.6
 shap>=0.44
+# Tests
+pytest>=7.0
+# Notes:
+#  - GPU (H100) is used via xgboost device="cuda" and catboost task_type="GPU";
+#    no extra install needed beyond the wheels above.
+#  - Verified on numpy 2.4 / pandas 3.0 / scikit-learn 1.9 / xgboost 3.3 /
+#    lightgbm 4.6 / catboost 1.2 / optuna 4.9 / shap 0.52.

@@ -156,7 +156,8 @@ def test_tcrd_known_schemas_field_counts():
 def test_mysql_values_tuple_parser_handles_quoted_commas():
     """The dump tuple splitter respects quotes/escapes (commas inside strings)."""
     from src.tcrd_extract import _split_tuples, _coerce_scalar
-    rows = list(_split_tuples("(1,'a, b',NULL,3.5),(2,'x''y',7,NULL)"))
+    # mysqldump escapes an embedded quote as \' (backslash), as in the real dump.
+    rows = list(_split_tuples(r"(1,'a, b',NULL,3.5),(2,'x\'y',7,NULL)"))
     assert len(rows) == 2
     assert [_coerce_scalar(f) for f in rows[0]] == ["1", "a, b", None, "3.5"]
     assert _coerce_scalar(rows[1][1]) == "x'y"      # escaped quote

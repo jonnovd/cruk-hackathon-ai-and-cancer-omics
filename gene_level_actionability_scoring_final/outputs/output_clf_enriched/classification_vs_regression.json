@@ -1,0 +1,43 @@
+{
+  "headline_metric": "macro_f1",
+  "classification": {
+    "model": "XGBoostClf",
+    "best_hyperparameters": {
+      "n_estimators": 946,
+      "learning_rate": 0.0421,
+      "max_depth": 10,
+      "min_child_weight": 6,
+      "subsample": 0.84767,
+      "colsample_bytree": 0.86603,
+      "reg_lambda": 0.00864
+    },
+    "accuracy": 0.9392808867261422,
+    "macro_f1": 0.9024204256876314,
+    "weighted_f1": 0.939773877405655,
+    "quadratic_kappa": 0.936101553285911,
+    "per_class_f1": {
+      "Tdark": 0.8984637542006721,
+      "Tbio": 0.9631212341352934,
+      "Tchem": 0.9262937794040773,
+      "Tclin": 0.8218029350104822
+    }
+  },
+  "regression_rounded": {
+    "version": 12,
+    "model": "XGBoostGPU",
+    "output_dir": "outputs/output_12",
+    "RMSE": 0.2083,
+    "accuracy": 0.939551230062179,
+    "macro_f1": 0.8987744788637555,
+    "weighted_f1": 0.939360522844652,
+    "quadratic_kappa": 0.9351455525206536,
+    "per_class_f1": {
+      "Tdark": 0.896457765667575,
+      "Tbio": 0.9638890062085568,
+      "Tchem": 0.9268041237113402,
+      "Tclin": 0.8079470198675497
+    }
+  },
+  "winner": "classification",
+  "macro_f1_delta_classification_minus_regression": 0.0036459468238758674
+}

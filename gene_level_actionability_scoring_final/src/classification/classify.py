@@ -51,7 +51,7 @@ warnings.filterwarnings("ignore")
 # Dedicated (non-numbered) run directory for the classification experiment.
 # Profile-aware so the base-30 and enriched (incl. TCRD) classification runs are
 # kept side by side for the model-evolution comparison.
-_SUFFIX = "_enriched" if config.FEATURE_PROFILE == "enriched" else ""
+_SUFFIX = "" if config.FEATURE_PROFILE == "base" else f"_{config.FEATURE_PROFILE}"
 MODEL_DIR = config.MODEL_ROOT / f"model_clf{_SUFFIX}"
 OUTPUT_DIR = config.OUTPUT_ROOT / f"output_clf{_SUFFIX}"
 FIG_DIR = OUTPUT_DIR / "figures"
@@ -74,7 +74,9 @@ def oof_predict(pipeline, X, y, cv):
     for tr, te in cv.split(X, y):
         est = clone(pipeline)
         est.fit(X.iloc[tr], y[tr])
-        pred = est.predict(X.iloc[te]).astype(int)
+        # CatBoost's classifier predict() returns shape (n, 1); ravel so every
+        # estimator yields a flat (n,) integer prediction.
+        pred = np.ravel(est.predict(X.iloc[te])).astype(int)
         oof[te] = pred
         fold_metrics.append(classification_metrics(y[te], pred))
     return oof, fold_metrics

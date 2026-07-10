@@ -41,6 +41,8 @@ TCRD_PER_GENE = DERIVED / "tcrd_features.csv"
 TCRD_DRUG_PER_GENE = DERIVED / "tcrd_drug_features.csv"
 PPI_FILE = DATA / "pp_interaction_counts" / "protein_interaction_counts.csv"
 TCRD_GO_PER_GENE = DERIVED / "tcrd_go_features.csv"
+ALPHAMISSENSE_PER_GENE = DERIVED / "alphamissense_per_gene.csv"
+BGEE_PER_GENE = DERIVED / "bgee_per_gene.csv"
 
 OUT_CSV = config.ENRICHED_FILE
 OUT_LOG = DATA / "enrichment_log.log"
@@ -129,6 +131,32 @@ def read_ppi() -> pd.DataFrame:
     return p[["gene", *have]]
 
 
+def read_alphamissense() -> pd.DataFrame:
+    """AlphaMissense mean missense pathogenicity per gene (functional impact)."""
+    if not ALPHAMISSENSE_PER_GENE.exists():
+        log(f"AlphaMissense: {ALPHAMISSENSE_PER_GENE.name} not found — skipping")
+        return pd.DataFrame({"gene": []})
+    a = pd.read_csv(ALPHAMISSENSE_PER_GENE)
+    a["gene"] = a["gene"].map(norm)
+    a = a[a["gene"] != ""].drop_duplicates("gene")
+    have = [c for c in config.ALPHAMISSENSE_FEATURES if c in a.columns]
+    log(f"AlphaMissense: {len(a):,} genes x {len(have)} columns (target-independent)")
+    return a[["gene", *have]]
+
+
+def read_bgee() -> pd.DataFrame:
+    """Bgee human expression breadth / level per gene (target-independent)."""
+    if not BGEE_PER_GENE.exists():
+        log(f"Bgee expression: {BGEE_PER_GENE.name} not found — skipping")
+        return pd.DataFrame({"gene": []})
+    b = pd.read_csv(BGEE_PER_GENE)
+    b["gene"] = b["gene"].map(norm)
+    b = b[b["gene"] != ""].drop_duplicates("gene")
+    have = [c for c in config.BGEE_FEATURES if c in b.columns]
+    log(f"Bgee expression: {len(b):,} genes x {len(have)} columns (target-independent)")
+    return b[["gene", *have]]
+
+
 def read_tcrd_go() -> pd.DataFrame:
     """Per-gene GO annotation counts (Tdark<->Tbio sharpener)."""
     if not TCRD_GO_PER_GENE.exists():
@@ -176,12 +204,16 @@ def main() -> None:
     tcrd_drugs = read_tcrd_drugs()
     tcrd_go = read_tcrd_go()
     ppi = read_ppi()
+    alphamissense = read_alphamissense()
+    bgee = read_bgee()
 
-    # Sparse sources (missing -> 'N/A'): gnomAD extra + TCRD evidence + potency.
+    # Sparse sources (missing -> 'N/A'): gnomAD extra + TCRD evidence + potency +
+    # target-independent AlphaMissense / Bgee.
     sparse_new = (config.GNOMAD_EXTRA_FEATURES + list(config.TCRD_FEATURES)
-                  + config.TCRD_DRUG_POTENCY_FEATURES)
+                  + config.TCRD_DRUG_POTENCY_FEATURES
+                  + config.ALPHAMISSENSE_FEATURES + config.BGEE_FEATURES)
     merged = base.copy()
-    for frame in (gnomad_extra, tcrd, tcrd_drugs):
+    for frame in (gnomad_extra, tcrd, tcrd_drugs, alphamissense, bgee):
         if not frame.empty:
             merged = merged.merge(frame, on="gene", how="left")
     # Dense sources (missing -> 0): COSMIC CNA + non-coding + PPI degree + GO.
@@ -208,6 +240,7 @@ def main() -> None:
     base_feature_cols = [c for c in base.columns if c not in ("gene", target)]
     ordered = (["gene", *base_feature_cols, *config.GNOMAD_EXTRA_FEATURES,
                 *list(config.TCRD_FEATURES), *config.TCRD_DRUG_POTENCY_FEATURES,
+                *config.ALPHAMISSENSE_FEATURES, *config.BGEE_FEATURES,
                 *dense_new, target])
     ordered = [c for c in ordered if c in merged.columns]
     merged = merged[ordered]

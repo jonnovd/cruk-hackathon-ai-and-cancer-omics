@@ -1,0 +1,9 @@
+[18:11:49] === log started: /home/jovyan/bare-gpu/ST01_TIGER/cruk-hackathon-ai-and-cancer-omics/gene_level_actionability_scoring_final/outputs/model_evolution/logs/ablation_20260710_181149.log ===
+[18:11:50] Ablation on enriched table: 18,495 labelled genes
+[18:12:05]   1. original 6                  n=6   R2=0.1348  macroF1=0.3691  (RMSE=0.639)
+[18:12:21]   2. base 30                     n=30  R2=0.3373  macroF1=0.5087  (RMSE=0.559)
+[18:12:41]   3. + independent enrichment    n=67  R2=0.4582  macroF1=0.5821  (RMSE=0.506)
+[18:13:04]   4. + TCRD literature/GO        n=78  R2=0.6596  macroF1=0.6930  (RMSE=0.401)
+[18:13:24]   5. + TCRD drug/compound (full) n=81  R2=0.9040  macroF1=0.9015  (RMSE=0.213)
+[18:13:25] Wrote /home/jovyan/bare-gpu/ST01_TIGER/cruk-hackathon-ai-and-cancer-omics/gene_level_actionability_scoring_final/outputs/model_evolution/ablation_metrics.csv + model_evolution.png
+[18:13:25] === log closed ===

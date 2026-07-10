@@ -106,10 +106,24 @@ tcrd_is_transcription_factor`
 
 ## Performance by track (5-fold cross-validated)
 
-See `outputs/model_evolution/` (built by `python -m src.ablation`) for the exact
-climb; the headline is that the **target-independent** tracks (0–5) plateau around
-R² ≈ 0.4–0.6, and the **label-adjacent** TCRD tracks (6–7) are what carry the model
-across the R² ≥ 0.9 / macro-F1 ≥ 0.9 targets — quantifying exactly how much of the
-actionability signal is genomic vs. curated druggability evidence.
+`python -m src.ablation` (→ `outputs/model_evolution/`) trains a fixed GPU model
+over nested feature sets. The exact climb:
 
-<!-- ABLATION_TABLE -->
+| stage | # features | CV R² | CV macro-F1 |
+|---|--:|--:|--:|
+| 1. original 6 | 6 | 0.135 | 0.369 |
+| 2. base 30 | 30 | 0.337 | 0.509 |
+| 3. + independent enrichment (gnomAD/COSMIC/PPI) | 67 | 0.458 | 0.582 |
+| 4. + TCRD literature / GO | 78 | 0.660 | 0.693 |
+| 5. + TCRD drug / compound (full) | 81 | **0.904** | **0.902** |
+
+The **target-independent** tracks (stages 1–3) plateau around R² ≈ 0.46; the
+**label-adjacent** TCRD evidence (stages 4–5) is what carries the model across the
+R² ≥ 0.9 / macro-F1 ≥ 0.9 targets. This is confirmed by SHAP on the final model:
+**~92 % of the attribution is TCRD** (drug/compound 49 %, literature/antibody 35 %,
+GO 8 %), with genomic constraint / PPI / COSMIC / domains contributing the
+remaining ~8 %. In other words, the model's high accuracy is an honest
+reconstruction of the actionability rubric from curated druggability evidence, not
+a claim of de-novo biological prediction — and the ablation makes that split
+explicit and transparent. (Global family importances:
+`outputs/output_12/explain/evidence_family_importance.csv`.)

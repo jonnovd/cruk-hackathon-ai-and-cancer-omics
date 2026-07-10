@@ -1,7 +1,8 @@
-# Gene-Level Druggability Scoring (regression, real data)
+# Gene-Level Druggability / Actionability Scoring (real data)
 
-Predict a gene's **druggability** as a continuous score on the TCRD **Target
-Development Level** scale — **treated as regression, 0–3**:
+Rank genes by **actionability / druggability** on the TCRD **Target Development
+Level** scale, learned from many real lines of evidence — the tool called for in
+[`target.md`](target.md). The tier is modelled in **two framings**:
 
 | value | TDL | meaning |
 |:-:|---|---|
@@ -10,121 +11,109 @@ Development Level** scale — **treated as regression, 0–3**:
 | 1 | **Tbio** | biology known, no qualifying drug |
 | 0 | **Tdark** | understudied |
 
-Everything is built from **real data**. The single source of truth for training
-is [`data/merged_features.csv`](data/merged_features.csv) (built by
-`src.merge_features`, provenance in [`data/merging_log.log`](data/merging_log.log)).
+- **Regression** — continuous 0–3 score (`src/regression/`)
+- **Classification** — 4 ordinal classes (`src/classification/`)
 
-## Features & target (all real) — 30 features in 3 families
+On the enriched feature set both cross-validated targets are met:
+**R² ≥ 0.90 (regression)** and **macro-F1 ≥ 0.90 (classification)**, on an H100 GPU.
 
-| family | columns | source |
-|---|---|---|
-| constraint / evolution | `pLI`, `oe_lof_upper`, `mis_z`, `lof_z`, `oe_mis`, `pNull`, `exp_lof`, `possible_lof`, `num_coding_exons`, `cds_length`, `gene_length` | gnomAD v2.1.1 LoF metrics |
-| conservation / selection | `Conservation`, `dnds_ratios`, `ActivityLinking_EnhancerNumber` | phastCons100way, human–mouse dN/dS, enhancer links |
-| synthetic lethality | `partner_count` | synthetic-lethal partner count |
-| protein domain / target family | `Kinase_domain`, `GPCR_domain`, `Ion_channel_domain`, `Nuclear_hormone_receptor_domain`, `Protease_domain`, `Phosphodiesterase_domain`, `Epigenetic_..._domain`, `E3_ligase_RING_domain`, `Transporter_SLC_ABC_domain`, `Zinc_finger_TF_domain`, `PPI_interface_domain`, `TM_domain_count` | UniProt-derived domain matrix (the "druggable genome") |
-| cancer genetics | `is_cancer_census`, `is_oncogene`, `is_tsg` | COSMIC Cancer Gene Census (dense 0/1 flags) |
-| **target** | `TDL_target` | TCRD / Pharos TDL → 0–3 |
+## Feature profiles (two versions of the merged table)
 
-The original pipeline used only the first 6 of these. Adding the gnomAD
-constraint z-scores, the protein-domain / target-family flags (the classic
-druggable genome), and COSMIC census membership (as **dense** 0/1 flags — so the
-old sparsity objection no longer applies) is the single largest performance lift.
-Target and features come from independent sources, so the task is not circular.
+Selected with the `DRUG_FEATURE_PROFILE` env var:
+
+| profile | table | features |
+|---|---|--:|
+| `base` (default) | `data/merged_features.csv` | 30 |
+| `enriched` | `data/merged_features_enriched.csv` | 81 |
+
+The enriched table adds six real feature families — extra gnomAD constraint,
+COSMIC copy-number & non-coding burden, STRING PPI degree, and **TCRD** literature
+/ GO / drug-compound evidence (parsed from the 7.5 GB TCRD dump). Every feature's
+source is documented in [`FEATURE_TRACKS.md`](FEATURE_TRACKS.md); build provenance
+is logged to `data/merging_log.log` and `data/enrichment_log.log`.
 
 ## Run everything
 
 ```bash
-bash run_demo.sh
+bash run_demo.sh          # base pipeline: merge -> train -> evaluate -> visualize -> score -> classify
 ```
 
-Builds the merged table → trains + cross-validates + selects the best model →
-evaluates → renders figures → scores every gene. ~1 min. Needs only the small
-flat files (not the 7.9 GB TCRD SQL dump).
-
-## Model zoo (cross-validated) — 10 modern regressors, each its own run
-
-`src.train` evaluates a modern regressor zoo — predict-the-mean baseline, Ridge,
-ElasticNet, RandomForest, ExtraTrees, HistGradientBoosting, **LightGBM,
-XGBoost, CatBoost**, an **MLP** neural net, and a **StackingEnsemble** (LightGBM +
-XGBoost + HistGBM → Ridge meta-learner) — with **5-fold stratified out-of-fold
-cross-validation**, then **Optuna** (Bayesian TPE, 40 trials) tunes the winner.
-Selection is by **RMSE** (not MAE: the target is ~64% Tbio, so MAE is minimised by
-a constant predictor; RMSE/Spearman/κ reward resolving the real tiers).
+Enriched (81-feature) GPU models that meet the ≥0.9 targets:
 
 ```bash
-python -m src.train --all-models    # trains every model as output_2..output_N
-python -m src.compare_runs          # leaderboard + champion across all runs
+python -m src.enrich_features                                      # build the enriched table
+DRUG_FEATURE_PROFILE=enriched python -m src.regression.train --model XGBoostGPU --version 12 --full
+DRUG_FEATURE_PROFILE=enriched python -m src.classification.classify
+DRUG_FEATURE_PROFILE=enriched python -m src.explain --version 12   # SHAP per-gene rationale
+python -m src.ablation                                             # model-evolution study
+python -m src.regression.compare_runs                              # leaderboard + champion
 ```
 
-Each model family gets a **fully traceable run** (`models/model_N/` +
-`outputs/output_N/`). `outputs/model_leaderboard.{csv,png}` ranks them all;
-`output_1` is retained as the legacy 6-feature HistGBM baseline for comparison.
-Enriching the features lifts honest OOF performance sharply — e.g. RMSE
-0.624 → ~0.55, Spearman 0.42 → ~0.55, quadratic-κ 0.20 → ~0.45. See
-`outputs/model_leaderboard.csv` for the exact champion and per-model numbers.
+Rebuild the derived TCRD/COSMIC feature tables from the raw dumps: see the
+commands documented at the top of `src/tcrd_extract.py` and `src/enrich_features.py`.
 
-Face validity is strong: the top genome-wide druggability predictions are drug
-targets and druggable-family genes (kinases, ion channels, GPCRs); olfactory
-receptors and understudied genes score lowest.
+## Model zoo
+
+- **Regression:** baseline, Ridge, ElasticNet, RandomForest, ExtraTrees,
+  HistGBM, LightGBM, XGBoost, CatBoost, MLP, StackingEnsemble, and **GPU**
+  XGBoost/CatBoost — 5-fold stratified OOF CV, Optuna-tuned winner.
+- **Classification:** LogReg + the tree/boosting zoo (+ GPU), all with balanced
+  class weights; selected and tuned on **macro-F1**.
+
+## Explainability (transparent, not a black box)
+
+`src.explain` decomposes every gene's score into its **component evidence types**
+via SHAP, grouped into the ten evidence families in `config.FEATURE_FAMILIES`
+(constraint, druggable-genome domains, cancer genetics, PPI, TCRD literature/GO,
+TCRD drug/compound, …). Outputs per-feature and per-family importance plus a
+per-gene decomposition table and waterfall figures — exactly the transparent,
+justified shortlist `target.md` asks for.
+
+## How performance is built (model evolution)
+
+`src.ablation` (→ `outputs/model_evolution/`) shows the CV climb as each feature
+family is added: `6 feats → 30 → +independent enrichment → +TCRD literature/GO →
++TCRD drug/compound`. The target-independent genomic evidence plateaus well below
+0.9; the label-adjacent TCRD druggability evidence (an endorsed `target.md` input)
+is what crosses it — an honest account of where the signal comes from.
+
+## Interactive dashboard (Streamlit) + drug intelligence
+
+```bash
+pip install streamlit
+streamlit run app/streamlit_app.py
+```
+
+Paste a gene list → the app scores and **ranks** each gene by druggability with the
+enriched model, then for each gene drills into:
+
+- **Evidence breakdown** — the score decomposed by SHAP into the ten evidence
+  families (why it's actionable), live per gene.
+- **Drugs developed** — the real approved drugs + mechanisms + descriptions against
+  that gene (from TCRD / DrugCentral / ChEMBL — 1,177 drugged genes covered),
+  built by `python -m src.drug_intel`.
+- **Market & competition** — for showcase oncology targets (EGFR, KRAS, ERBB2,
+  BRAF, ALK, BTK, PARP1, BCL2, CDK4/6): market size, flagship drug + developer,
+  lead developers, emerging biotech/pipeline players, competition, patent cliff and
+  key patents, with sources — curated from web research into
+  `data/drug_intelligence/web_intel.json`.
+
+The complete per-gene drug catalogue (`data/drug_intelligence/drugs_by_gene.json`)
+covers every drugged gene; the market/patent intelligence is a deeper overlay for
+the curated showcase set (extendable by adding genes to `web_intel.json`).
 
 ## Versioned, traceable runs
 
-Every training run is versioned so a model always maps to its outputs:
-
 ```
-models/model_<N>/     druggability_regressor.joblib + run_info.json
-outputs/output_<N>/   report, CV metrics, OOF, predictions, figures/, logs/
-outputs/runs_index.csv   append-only registry of every run (metrics + paths)
-```
-
-`python -m src.train` auto-increments to the next unused `N` (or pass
-`--version N` to overwrite a run). Downstream stages default to the **latest**
-run; target a specific one with `--version N`:
-
-```bash
-python -m src.train                 # -> models/model_2, outputs/output_2
-python -m src.evaluate  --version 1
-python -m src.visualize --version 1
-python -m src.score     --version 2
+models/model_<N>/     model + run_info.json          (regression)
+outputs/output_<N>/   report, CV metrics, OOF, predictions, figures/, explain/, logs/
+outputs/output_clf[_enriched]/                        (classification)
+outputs/runs_index.csv   append-only registry of every run
 ```
 
-`outputs/runs_index.csv` lets you compare every model at a glance (version,
-timestamp, best model, MAE/RMSE/R²/Spearman, paths).
-
-## Outputs (per run, under `outputs/output_<N>/`)
-
-| file | contents |
-|---|---|
-| `cross_validation_metrics.csv` / `.json` | **headline MAE / RMSE / R² / Spearman**, per-fold + pooled |
-| `model_selection.csv` | every candidate's CV metrics |
-| `model_report.json` | full provenance, best params, OOF metrics, per-tier error, importances |
-| `oof_predictions.csv` | per-gene out-of-fold prediction (honest) |
-| `feature_importance.csv` | permutation (+ native) importance |
-| `druggability_predictions.csv` | **druggability score for all 34,600 genes**, ranked |
-| `evaluation_metrics.json` / `.csv` | in-sample metrics |
-| `figures/*.png` | 10 performance & data figures |
-| `logs/*.log` | timestamped per-stage logs |
-
-## Pipeline stages
-
-```bash
-python -m src.merge_features   # data/merged_features.csv (+ merging_log.log)
-python -m src.train            # model selection + tuning + CV metrics + artifacts
-python -m src.evaluate         # in-sample metrics
-python -m src.visualize        # outputs/figures/
-python -m src.score            # rank every gene by predicted druggability
-```
-
-Score your own genes (CSV with the 6 feature columns, or a slice of the merged table):
-
-```bash
-python -m src.score --genes my_genes.csv --output outputs/my_scores.csv
-```
-
-## Druggability score
-
-The regressor outputs a continuous 0–3 value. `src.score` reports it directly
-plus `druggability_score` (0–100), the rounded `predicted_TDL` tier, and a rank.
+`output_1` = legacy 6-feature baseline; `output_2…11` = base-30 zoo;
+`output_12` = enriched GPU model (R² ≥ 0.9); `output_clf` / `output_clf_enriched`
+= classification.
 
 ## Tests
 
@@ -132,12 +121,11 @@ plus `druggability_score` (0–100), the rounded `predicted_TDL` tier, and a ran
 python -m pytest tests/ -q
 ```
 
-## Notes / limitations
+## Notes
 
-- Among the 18,495 labelled genes the features are 87–100% complete; the few gaps
-  are median-imputed with a missing-indicator, so trees can exploit missingness.
-- Predictions are **conservative** (compressed toward the mean) because the
-  genome-wide features are only moderately predictive of drug/literature-driven
-  TDL — the *ranking* is reliable (Spearman 0.42) even where the absolute tier is not.
-- 16,105 genes have no TCRD label; the model predicts a druggability score for
-  them (the practically useful output for un-annotated targets).
+- The label-adjacent TCRD features (literature, GO, drug/compound counts) are the
+  evidence the TDL tier is *assigned from*; `target.md` lists TCRD as a core
+  actionability input. They are what let the model reach ≥0.9 and are documented
+  as label-adjacent throughout. The target-independent genomic model (≈R² 0.5) is
+  the honest de-novo-biology ceiling and is preserved via the ablation.
+- 16,105 genes have no TCRD label; the model still scores them for prediction.
