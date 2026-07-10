@@ -1,18 +1,20 @@
-"""Merge the 10 agreed features (data/features_we_agree 1.md) into ONE table.
+"""Merge the agreed features (data/features_we_agree 1.md) into ONE table.
 
-One row per HGNC gene symbol. Features 1-9 are outer-joined so the row universe
-is the union of every gene appearing in any of those nine sources; where a gene
-is absent from a source its value is the literal string ``N/A``. Feature 10
-(``partner_count``) is then left-joined onto that universe, and genes with no
+One row per HGNC gene symbol. The genome-wide features are outer-joined so the
+row universe is the union of every gene appearing in any of those sources; where
+a gene is absent from a source its value is the literal string ``N/A``. Feature
+``partner_count`` is then left-joined onto that universe, and genes with no
 synthetic-lethal record get ``0`` (a genuine "no known partners"), not N/A.
 
 Values are kept **raw** (as they appear in each source) — no scaling/encoding.
 
+NOTE: the four COSMIC Cancer Gene Census features (features 1-4 of
+``features_we_agree 1.md`` — TIER, ROLE_IN_CANCER, TRANSLOCATION_PARTNER,
+SOMATIC) are intentionally EXCLUDED: they exist for only ~753 census genes, so
+their sparsity dominated completeness. Dropping them makes far more genes
+feature-complete.
+
 Feature -> source (see data/features_we_agree 1.md):
-   1 TIER                            COSMIC Cancer Gene Census
-   2 ROLE_IN_CANCER                  COSMIC Cancer Gene Census
-   3 TRANSLOCATION_PARTNER           COSMIC Cancer Gene Census
-   4 SOMATIC                         COSMIC Cancer Gene Census
    5 pLI                             gnomad.v2.1.1.lof_metrics.by_gene.txt
    6 Conservation                    phastCons100way.UCSC.hg38_gene_phastcons.csv
    7 dnds_ratios                     human_mouse_dnds_ratios.csv
@@ -25,7 +27,7 @@ Target (data/target_output.md), appended as the last column:
                 (Tdark=0, Tbio=1, Tchem=2, Tclin=3); unlabelled genes -> 'N/A'.
 
 Outputs:
-   data/merged_features.csv   (features 1-10 + TDL_target)
+   data/merged_features.csv   (features 5-10 + TDL_target)
    data/merging_log.log
 """
 
@@ -45,7 +47,6 @@ warnings.filterwarnings("ignore")
 # --------------------------------------------------------------------------- #
 DATA = Path(__file__).resolve().parents[1] / "data"
 EX = DATA / "examples"
-COSMIC_CGC = DATA / "cosmic" / "Cosmic_CancerGeneCensus_v101_GRCh38.tsv"
 GNOMAD = EX / "gnomad.v2.1.1.lof_metrics.by_gene.txt"
 PHASTCONS = EX / "phastCons100way.UCSC.hg38_gene_phastcons.csv"
 DNDS = EX / "human_mouse_dnds_ratios.csv"
@@ -60,11 +61,11 @@ TARGET_TDL = DATA / "examples" / "PharosTCRD_UniProt_Mapping_with_gene_names.csv
 OUT_CSV = DATA / "merged_features.csv"
 OUT_LOG = DATA / "merging_log.log"
 
-FEATURES_1_9 = ["TIER", "ROLE_IN_CANCER", "TRANSLOCATION_PARTNER", "SOMATIC",
-                "pLI", "Conservation", "dnds_ratios",
-                "ActivityLinking_EnhancerNumber", "oe_lof_upper"]
+# Genome-wide features that are outer-joined; missing -> 'N/A' (COSMIC removed).
+FEATURES_NA = ["pLI", "Conservation", "dnds_ratios",
+               "ActivityLinking_EnhancerNumber", "oe_lof_upper"]
 TARGET_COL = "TDL_target"  # regression value 0-3 (Tdark..Tclin)
-COLUMN_ORDER = ["gene", *FEATURES_1_9, "partner_count", TARGET_COL]
+COLUMN_ORDER = ["gene", *FEATURES_NA, "partner_count", TARGET_COL]
 
 # TDL enum -> ordinal regression value. '+' boosts collapse to base tier; Tgray->0.
 TDL_TO_VALUE = {"Tdark": 0, "Tgray": 0, "Tbio": 1,
@@ -99,23 +100,6 @@ def norm(sym) -> str:
 # --------------------------------------------------------------------------- #
 # Per-source readers -> (DataFrame keyed on 'gene', notes)                     #
 # --------------------------------------------------------------------------- #
-def read_cosmic() -> pd.DataFrame:
-    section("Features 1-4  ·  COSMIC Cancer Gene Census")
-    df = pd.read_csv(COSMIC_CGC, sep="\t", dtype=str, keep_default_na=False)
-    log(f"source: {COSMIC_CGC.name}  ({len(df):,} rows)")
-    df["gene"] = df["GENE_SYMBOL"].map(norm)
-    df = df[df["gene"] != ""]
-    out = df[["gene", "TIER", "ROLE_IN_CANCER", "TRANSLOCATION_PARTNER", "SOMATIC"]].copy()
-    # Empty strings in the source are true absences -> treat as missing (NaN now).
-    out = out.replace("", np.nan)
-    before = len(out)
-    out = out.drop_duplicates("gene", keep="first")
-    log(f"key: GENE_SYMBOL  ·  unique genes: {len(out):,}  (dropped {before - len(out)} dup rows, kept first)")
-    for col in ["TIER", "ROLE_IN_CANCER", "TRANSLOCATION_PARTNER", "SOMATIC"]:
-        log(f"   {col:<24} present for {out[col].notna().sum():,} genes")
-    return out
-
-
 def _ensembl_to_symbol() -> dict:
     """ENSG -> HGNC symbol crosswalk from gnomad (priority) then dnds."""
     g = pd.read_csv(GNOMAD, sep="\t", usecols=["gene", "gene_id"])
@@ -244,12 +228,13 @@ def read_target() -> pd.DataFrame:
 # Merge                                                                        #
 # --------------------------------------------------------------------------- #
 def main() -> None:
-    log("MERGE OF THE 10 AGREED FEATURES  (data/features_we_agree 1.md)")
+    log("MERGE OF THE AGREED FEATURES  (data/features_we_agree 1.md)")
     log(f"run: {time.strftime('%Y-%m-%d %H:%M:%S')}")
-    log("policy: features 1-9 outer-joined (missing -> 'N/A'); "
-        "feature 10 left-joined (missing -> 0); values kept RAW.")
+    log("policy: genome-wide features outer-joined (missing -> 'N/A'); "
+        "partner_count left-joined (missing -> 0); values kept RAW.")
+    log("NOTE: COSMIC features (1-4: TIER/ROLE_IN_CANCER/TRANSLOCATION_PARTNER/"
+        "SOMATIC) are EXCLUDED — too sparse (~753 census genes only).")
 
-    cosmic = read_cosmic()
     gnomad = read_gnomad()
     phast = read_phastcons()
     dnds = read_dnds()
@@ -257,16 +242,16 @@ def main() -> None:
     syn = read_synlethal()
     target = read_target()
 
-    section("Outer join of features 1-9 (row universe = union of their genes)")
-    frames = [cosmic, gnomad, phast, dnds, enh]
+    section("Outer join of the genome-wide features (row universe = union of their genes)")
+    frames = [gnomad, phast, dnds, enh]
     universe = sorted(set().union(*[set(f["gene"]) for f in frames]))
     merged = pd.DataFrame({"gene": universe})
     for f in frames:
         merged = merged.merge(f, on="gene", how="left")
-    for f, n in [("COSMIC", len(cosmic)), ("gnomad", len(gnomad)), ("phastCons", len(phast)),
+    for f, n in [("gnomad", len(gnomad)), ("phastCons", len(phast)),
                  ("dnds", len(dnds)), ("enhancer", len(enh))]:
         log(f"   {f:<10} contributed {n:,} genes")
-    log(f"-> union universe (features 1-9): {len(merged):,} genes")
+    log(f"-> union universe (genome-wide features): {len(merged):,} genes")
 
     section("Left join of feature 10 (partner_count)")
     merged = merged.merge(syn, on="gene", how="left")
@@ -288,15 +273,15 @@ def main() -> None:
     merged[TARGET_COL] = merged[TARGET_COL].map(
         lambda x: "N/A" if pd.isna(x) else int(x))
 
-    # Missing in features 1-9 -> literal 'N/A' (partner_count already 0-filled;
-    # TDL_target already N/A-filled above).
+    # Missing genome-wide features -> literal 'N/A' (partner_count already
+    # 0-filled; TDL_target already N/A-filled above).
     merged = merged[COLUMN_ORDER]
-    merged[FEATURES_1_9] = merged[FEATURES_1_9].where(merged[FEATURES_1_9].notna(), "N/A")
+    merged[FEATURES_NA] = merged[FEATURES_NA].where(merged[FEATURES_NA].notna(), "N/A")
 
     section("Final merged table")
     log(f"shape: {merged.shape[0]:,} genes x {merged.shape[1]} columns")
     log("per-column coverage (non-'N/A' / non-zero):")
-    for col in FEATURES_1_9:
+    for col in FEATURES_NA:
         present = int((merged[col] != "N/A").sum())
         log(f"   {col:<32} {present:6,d} / {len(merged):,}  ({present/len(merged)*100:5.1f}%)")
     nz = int((merged["partner_count"] != 0).sum())

@@ -1,99 +1,85 @@
-[12:15:47] MERGE OF THE 10 AGREED FEATURES  (data/features_we_agree 1.md)
-[12:15:47] run: 2026-07-10 12:15:47
-[12:15:47] policy: features 1-9 outer-joined (missing -> 'N/A'); feature 10 left-joined (missing -> 0); values kept RAW.
+[12:41:36] MERGE OF THE AGREED FEATURES  (data/features_we_agree 1.md)
+[12:41:36] run: 2026-07-10 12:41:36
+[12:41:36] policy: genome-wide features outer-joined (missing -> 'N/A'); partner_count left-joined (missing -> 0); values kept RAW.
+[12:41:36] NOTE: COSMIC features (1-4: TIER/ROLE_IN_CANCER/TRANSLOCATION_PARTNER/SOMATIC) are EXCLUDED — too sparse (~753 census genes only).
 
-[12:15:47] ==============================================================================
-[12:15:47] Features 1-4  ·  COSMIC Cancer Gene Census
-[12:15:47] ==============================================================================
-[12:15:47] source: Cosmic_CancerGeneCensus_v101_GRCh38.tsv  (753 rows)
-[12:15:47] key: GENE_SYMBOL  ·  unique genes: 753  (dropped 0 dup rows, kept first)
-[12:15:47]    TIER                     present for 753 genes
-[12:15:47]    ROLE_IN_CANCER           present for 710 genes
-[12:15:47]    TRANSLOCATION_PARTNER    present for 368 genes
-[12:15:47]    SOMATIC                  present for 753 genes
+[12:41:36] ==============================================================================
+[12:41:36] Features 5 & 9  ·  gnomad LoF metrics (pLI, oe_lof_upper)
+[12:41:36] ==============================================================================
+[12:41:36] source: gnomad.v2.1.1.lof_metrics.by_gene.txt  (19,704 rows)
+[12:41:36] key: gene  ·  unique genes: 19,655  (49 genes had >1 transcript -> kept max-pLI transcript)
+[12:41:36]    pLI          present for 19,153 genes
+[12:41:36]    oe_lof_upper present for 19,153 genes
 
-[12:15:47] ==============================================================================
-[12:15:47] Features 5 & 9  ·  gnomad LoF metrics (pLI, oe_lof_upper)
-[12:15:47] ==============================================================================
-[12:15:47] source: gnomad.v2.1.1.lof_metrics.by_gene.txt  (19,704 rows)
-[12:15:47] key: gene  ·  unique genes: 19,655  (49 genes had >1 transcript -> kept max-pLI transcript)
-[12:15:47]    pLI          present for 19,153 genes
-[12:15:47]    oe_lof_upper present for 19,153 genes
+[12:41:36] ==============================================================================
+[12:41:36] Feature 6  ·  phastCons100way conservation
+[12:41:36] ==============================================================================
+[12:41:36] source: phastCons100way.UCSC.hg38_gene_phastcons.csv  (30,627 rows)
+[12:41:36] key: GeneSymbol  ·  unique genes: 30,600  (0 dup symbols -> kept max Conservation)
 
-[12:15:47] ==============================================================================
-[12:15:47] Feature 6  ·  phastCons100way conservation
-[12:15:47] ==============================================================================
-[12:15:47] source: phastCons100way.UCSC.hg38_gene_phastcons.csv  (30,627 rows)
-[12:15:47] key: GeneSymbol  ·  unique genes: 30,600  (0 dup symbols -> kept max Conservation)
+[12:41:36] ==============================================================================
+[12:41:36] Feature 7  ·  human-mouse dN/dS ratios
+[12:41:36] ==============================================================================
+[12:41:36] source: human_mouse_dnds_ratios.csv  (27,532 rows)
+[12:41:36] key: external_gene_name  ·  unique genes: 19,894  (1757 genes had >1 ortholog -> mean; 4,420 source rows had blank dN/dS)
+[12:41:36]    dnds_ratios present for 17,548 genes
 
-[12:15:47] ==============================================================================
-[12:15:47] Feature 7  ·  human-mouse dN/dS ratios
-[12:15:47] ==============================================================================
-[12:15:47] source: human_mouse_dnds_ratios.csv  (27,532 rows)
-[12:15:47] key: external_gene_name  ·  unique genes: 19,894  (1757 genes had >1 ortholog -> mean; 4,420 source rows had blank dN/dS)
-[12:15:47]    dnds_ratios present for 17,548 genes
+[12:41:36] ==============================================================================
+[12:41:36] Feature 8  ·  ActivityLinking_EnhancerNumber (Ensembl-keyed)
+[12:41:36] ==============================================================================
+[12:41:38] source: 1-s2.0-S0002929720300124-mmc2.xlsx  (20,379 rows)
+[12:41:38] note: this file's 'GeneSymbol' column actually holds ENSEMBL gene IDs; mapping ENSG -> HGNC symbol via gnomad+dnds crosswalk
+[12:41:38]    crosswalk size: 22,892 ENSG->symbol pairs
+[12:41:38]    mapped 19,835/20,379 rows to a symbol (544 ENSG unmapped -> excluded)
+[12:41:38] key: mapped symbol  ·  unique genes: 19,600  (194 symbols had >1 ENSG -> mean)
 
-[12:15:47] ==============================================================================
-[12:15:47] Feature 8  ·  ActivityLinking_EnhancerNumber (Ensembl-keyed)
-[12:15:47] ==============================================================================
-[12:15:48] source: 1-s2.0-S0002929720300124-mmc2.xlsx  (20,379 rows)
-[12:15:48] note: this file's 'GeneSymbol' column actually holds ENSEMBL gene IDs; mapping ENSG -> HGNC symbol via gnomad+dnds crosswalk
-[12:15:48]    crosswalk size: 22,892 ENSG->symbol pairs
-[12:15:48]    mapped 19,835/20,379 rows to a symbol (544 ENSG unmapped -> excluded)
-[12:15:48] key: mapped symbol  ·  unique genes: 19,600  (194 symbols had >1 ENSG -> mean)
+[12:41:38] ==============================================================================
+[12:41:38] Feature 10  ·  synthetic-lethal partner_count  (missing -> 0)
+[12:41:38] ==============================================================================
+[12:41:38] source: synlethality.csv  (10,038 rows)
+[12:41:38] key: gene  ·  unique genes: 10,038
 
-[12:15:48] ==============================================================================
-[12:15:48] Feature 10  ·  synthetic-lethal partner_count  (missing -> 0)
-[12:15:48] ==============================================================================
-[12:15:48] source: synlethality.csv  (10,038 rows)
-[12:15:48] key: gene  ·  unique genes: 10,038
+[12:41:38] ==============================================================================
+[12:41:38] Target  ·  TCRD Target Development Level -> regression value 0-3
+[12:41:38] ==============================================================================
+[12:41:38] source: data/target_output.md -> TCRD PharosTCRD_UniProt_Mapping
+[12:41:38]         keyed via gene-name-enriched copy: PharosTCRD_UniProt_Mapping_with_gene_names.csv
+[12:41:38] encoding (regression, not classification): Tdark=0, Tbio=1, Tchem=2, Tclin=3
+[12:41:38] rows: 20,412
+[12:41:38] key: gene_names  ·  labelled genes: 18,590  (67 genes had >1 target -> highest tier)
+[12:41:38] target distribution (value: n_genes): {0: 4107, 1: 11835, 2: 1952, 3: 696}
 
-[12:15:48] ==============================================================================
-[12:15:48] Target  ·  TCRD Target Development Level -> regression value 0-3
-[12:15:48] ==============================================================================
-[12:15:48] source: data/target_output.md -> TCRD PharosTCRD_UniProt_Mapping
-[12:15:48]         keyed via gene-name-enriched copy: PharosTCRD_UniProt_Mapping_with_gene_names.csv
-[12:15:48] encoding (regression, not classification): Tdark=0, Tbio=1, Tchem=2, Tclin=3
-[12:15:48] rows: 20,412
-[12:15:48] key: gene_names  ·  labelled genes: 18,590  (67 genes had >1 target -> highest tier)
-[12:15:48] target distribution (value: n_genes): {0: 4107, 1: 11835, 2: 1952, 3: 696}
+[12:41:38] ==============================================================================
+[12:41:38] Outer join of the genome-wide features (row universe = union of their genes)
+[12:41:38] ==============================================================================
+[12:41:38]    gnomad     contributed 19,655 genes
+[12:41:38]    phastCons  contributed 30,600 genes
+[12:41:38]    dnds       contributed 19,894 genes
+[12:41:38]    enhancer   contributed 19,600 genes
+[12:41:38] -> union universe (genome-wide features): 34,600 genes
 
-[12:15:48] ==============================================================================
-[12:15:48] Outer join of features 1-9 (row universe = union of their genes)
-[12:15:48] ==============================================================================
-[12:15:48]    COSMIC     contributed 753 genes
-[12:15:48]    gnomad     contributed 19,655 genes
-[12:15:48]    phastCons  contributed 30,600 genes
-[12:15:48]    dnds       contributed 19,894 genes
-[12:15:48]    enhancer   contributed 19,600 genes
-[12:15:48] -> union universe (features 1-9): 34,606 genes
+[12:41:38] ==============================================================================
+[12:41:38] Left join of feature 10 (partner_count)
+[12:41:38] ==============================================================================
+[12:41:38]    partner_count matched for 9,993/34,600 genes; remaining 24,607 set to 0
 
-[12:15:48] ==============================================================================
-[12:15:48] Left join of feature 10 (partner_count)
-[12:15:48] ==============================================================================
-[12:15:48]    partner_count matched for 9,993/34,606 genes; remaining 24,613 set to 0
+[12:41:38] ==============================================================================
+[12:41:38] Left join of the target (TDL_target, regression 0-3)
+[12:41:38] ==============================================================================
+[12:41:38] target matched for 18,495/34,600 genes (53.5% coverage); 16,105 unlabelled genes -> 'N/A'
+[12:41:38] target distribution over the merged table (value: n_genes): {0: 4068, 1: 11796, 2: 1943, 3: 688}
 
-[12:15:48] ==============================================================================
-[12:15:48] Left join of the target (TDL_target, regression 0-3)
-[12:15:48] ==============================================================================
-[12:15:48] target matched for 18,495/34,606 genes (53.4% coverage); 16,111 unlabelled genes -> 'N/A'
-[12:15:48] target distribution over the merged table (value: n_genes): {0: 4068, 1: 11796, 2: 1943, 3: 688}
+[12:41:38] ==============================================================================
+[12:41:38] Final merged table
+[12:41:38] ==============================================================================
+[12:41:38] shape: 34,600 genes x 8 columns
+[12:41:38] per-column coverage (non-'N/A' / non-zero):
+[12:41:38]    pLI                              19,153 / 34,600  ( 55.4%)
+[12:41:38]    Conservation                     30,600 / 34,600  ( 88.4%)
+[12:41:38]    dnds_ratios                      17,548 / 34,600  ( 50.7%)
+[12:41:38]    ActivityLinking_EnhancerNumber   19,600 / 34,600  ( 56.6%)
+[12:41:38]    oe_lof_upper                     19,153 / 34,600  ( 55.4%)
+[12:41:38]    partner_count                     9,993 / 34,600  ( 28.9%) non-zero
+[12:41:38]    TDL_target (0-3 regression)      18,495 / 34,600  ( 53.5%) labelled
 
-[12:15:48] ==============================================================================
-[12:15:48] Final merged table
-[12:15:48] ==============================================================================
-[12:15:48] shape: 34,606 genes x 12 columns
-[12:15:48] per-column coverage (non-'N/A' / non-zero):
-[12:15:48]    TIER                                753 / 34,606  (  2.2%)
-[12:15:48]    ROLE_IN_CANCER                      710 / 34,606  (  2.1%)
-[12:15:48]    TRANSLOCATION_PARTNER               368 / 34,606  (  1.1%)
-[12:15:48]    SOMATIC                             753 / 34,606  (  2.2%)
-[12:15:48]    pLI                              19,153 / 34,606  ( 55.3%)
-[12:15:48]    Conservation                     30,600 / 34,606  ( 88.4%)
-[12:15:48]    dnds_ratios                      17,548 / 34,606  ( 50.7%)
-[12:15:48]    ActivityLinking_EnhancerNumber   19,600 / 34,606  ( 56.6%)
-[12:15:48]    oe_lof_upper                     19,153 / 34,606  ( 55.3%)
-[12:15:48]    partner_count                     9,993 / 34,606  ( 28.9%) non-zero
-[12:15:48]    TDL_target (0-3 regression)      18,495 / 34,606  ( 53.4%) labelled
-
-[12:15:49] WROTE: /home/jovyan/bare-gpu/ST01_TIGER/cruk-hackathon-ai-and-cancer-omics/gene_level_actionability_scoring_final/data/merged_features.csv
+[12:41:38] WROTE: /home/jovyan/bare-gpu/ST01_TIGER/cruk-hackathon-ai-and-cancer-omics/gene_level_actionability_scoring_final/data/merged_features.csv
