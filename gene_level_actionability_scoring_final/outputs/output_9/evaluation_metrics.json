@@ -1,0 +1,68 @@
+{
+  "run_version": 9,
+  "note": "in-sample fit metrics (optimistic); honest metrics are OOF in model_report.json",
+  "n_genes": 18495,
+  "metrics": {
+    "MAE": 0.3399097127686172,
+    "RMSE": 0.4766312070641852,
+    "R2": 0.5188590038684044,
+    "Spearman": 0.6752304547690756,
+    "tier_accuracy": 0.745823195458232,
+    "within_1_tier": 0.9886455798864558,
+    "quadratic_kappa": 0.5769309674158893
+  },
+  "per_tier": {
+    "Tdark": {
+      "n": 4068,
+      "MAE": 0.5593113412055748,
+      "mean_prediction": 0.5551377131247716
+    },
+    "Tbio": {
+      "n": 11796,
+      "MAE": 0.1781710006667577,
+      "mean_prediction": 0.9662119779144521
+    },
+    "Tchem": {
+      "n": 1943,
+      "MAE": 0.5996269688825843,
+      "mean_prediction": 1.4243151085096293
+    },
+    "Tclin": {
+      "n": 688,
+      "MAE": 1.0822256936444197,
+      "mean_prediction": 1.9210164734543165
+    }
+  },
+  "confusion_matrix_rounded": [
+    [
+      1656,
+      2407,
+      5,
+      0
+    ],
+    [
+      336,
+      11233,
+      227,
+      0
+    ],
+    [
+      10,
+      1136,
+      792,
+      5
+    ],
+    [
+      1,
+      194,
+      380,
+      113
+    ]
+  ],
+  "confusion_labels": [
+    "Tdark",
+    "Tbio",
+    "Tchem",
+    "Tclin"
+  ]
+}

@@ -1,0 +1,38 @@
+HEADER
+HEADER This is a pdb format file writen by the programm fpocket.                 
+HEADER It represents the atoms contacted by the voronoi vertices of the pocket.  
+HEADER                                                                           
+HEADER Information about the pocket    49:
+HEADER 0  - Pocket Score                      : -0.0590
+HEADER 1  - Drug Score                        : 0.0005
+HEADER 2  - Number of alpha spheres           :    20
+HEADER 3  - Mean alpha-sphere radius          : 3.9528
+HEADER 4  - Mean alpha-sphere Solvent Acc.    : 0.6568
+HEADER 5  - Mean B-factor of pocket residues  : 0.1931
+HEADER 6  - Hydrophobicity Score              : 2.0000
+HEADER 7  - Polarity Score                    :     2
+HEADER 8  - Amino Acid based volume Score     : 3.4000
+HEADER 9  - Pocket volume (Monte Carlo)       : 212.9695
+HEADER 10 - Pocket volume (convex hull)       : 4.2751
+HEADER 11 - Charge Score                      :    -1
+HEADER 12 - Local hydrophobic density Score   : 5.0000
+HEADER 13 - Number of apolar alpha sphere     :     6
+HEADER 14 - Proportion of apolar alpha sphere : 0.3000
+ATOM    303    N GLY A  41     -42.082  20.587  15.862  0.62  3.28           N 0
+ATOM    298    O GLN A  40     -44.055  21.262  15.028  0.27  8.57           O 0
+ATOM    306    O GLY A  41     -40.290  19.412  12.945  0.66  7.50           O 0
+ATOM    305    C GLY A  41     -40.407  19.544  14.158  0.00  0.00           C 0
+ATOM    312   CG LEU A  42     -37.275  21.507  13.562  0.00  0.00           C 0
+ATOM    288   CA PRO A  39     -42.530  25.769  16.961  0.00  0.00           C 0
+ATOM    290   CB PRO A  39     -41.260  26.527  17.368  0.00  0.00           C 0
+ATOM    313  CD1 LEU A  42     -36.260  22.630  13.791  0.00  0.00           C 0
+ATOM    304   CA GLY A  41     -41.822  19.645  14.753  0.00  0.00           C 0
+ATOM    282    O GLU A  38     -45.186  25.734  16.062  0.28  9.64           O 0
+ATOM    294    N GLN A  40     -43.478  23.506  16.963  0.00  0.00           N 0
+ATOM    307    N LEU A  42     -39.329  19.545  14.956  0.62  3.28           N 0
+ATOM    291    O PRO A  39     -41.826  23.946  18.402  0.35  7.50           O 0
+ATOM    310   CB LEU A  42     -37.008  20.371  14.571  0.00  0.00           C 0
+ATOM    296    C GLN A  40     -43.239  21.270  15.942  0.00  0.00           C 0
+ATOM    289    C PRO A  39     -42.598  24.335  17.524  0.00  0.00           C 0
+TER
+END

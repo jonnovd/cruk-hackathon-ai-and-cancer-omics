@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import numpy as np
 from scipy.stats import spearmanr
-from sklearn.metrics import (accuracy_score, cohen_kappa_score,
+from sklearn.metrics import (accuracy_score, cohen_kappa_score, f1_score,
                              mean_absolute_error, mean_squared_error, r2_score)
 
 from . import config
@@ -37,6 +37,28 @@ def regression_metrics(y_true, y_pred) -> dict:
         "within_1_tier": float(np.mean(np.abs(yt - tier) <= 1)),
         "quadratic_kappa": float(cohen_kappa_score(yt, tier, weights="quadratic",
                                                    labels=[0, 1, 2, 3])),
+    }
+
+
+def classification_metrics(y_true, y_pred) -> dict:
+    """Ordinal-tier classification metrics for the 0-3 target.
+
+    ``y_pred`` is an integer tier (native classifier output, or a rounded
+    regression prediction). Macro-F1 is the headline: it weights all four tiers
+    equally, so it rewards resolving the rare Tchem/Tclin classes rather than the
+    majority-Tbio shortcut that accuracy favours. Reported alongside weighted-F1,
+    per-class F1, accuracy and quadratic-weighted kappa.
+    """
+    yt = np.asarray(y_true, float).astype(int)
+    yp = np.asarray(y_pred, float).astype(int)
+    labels = [0, 1, 2, 3]
+    per_class = f1_score(yt, yp, labels=labels, average=None, zero_division=0)
+    return {
+        "accuracy": float(accuracy_score(yt, yp)),
+        "macro_f1": float(f1_score(yt, yp, labels=labels, average="macro", zero_division=0)),
+        "weighted_f1": float(f1_score(yt, yp, labels=labels, average="weighted", zero_division=0)),
+        "quadratic_kappa": float(cohen_kappa_score(yt, yp, weights="quadratic", labels=labels)),
+        "per_class_f1": {config.TIER_NAMES[k]: float(per_class[k]) for k in labels},
     }
 
 

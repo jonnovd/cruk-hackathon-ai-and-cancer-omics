@@ -1,0 +1,36 @@
+HEADER
+HEADER This is a pdb format file writen by the programm fpocket.                 
+HEADER It represents the atoms contacted by the voronoi vertices of the pocket.  
+HEADER                                                                           
+HEADER Information about the pocket    17:
+HEADER 0  - Pocket Score                      : -0.0859
+HEADER 1  - Drug Score                        : 0.0040
+HEADER 2  - Number of alpha spheres           :    18
+HEADER 3  - Mean alpha-sphere radius          : 3.9050
+HEADER 4  - Mean alpha-sphere Solvent Acc.    : 0.5882
+HEADER 5  - Mean B-factor of pocket residues  : 0.4683
+HEADER 6  - Hydrophobicity Score              : 73.1429
+HEADER 7  - Polarity Score                    :     0
+HEADER 8  - Amino Acid based volume Score     : 4.0000
+HEADER 9  - Pocket volume (Monte Carlo)       : 134.5875
+HEADER 10 - Pocket volume (convex hull)       : 1.0694
+HEADER 11 - Charge Score                      :     0
+HEADER 12 - Local hydrophobic density Score   : 17.0000
+HEADER 13 - Number of apolar alpha sphere     :    18
+HEADER 14 - Proportion of apolar alpha sphere : 1.0000
+ATOM    310   CA ILE A  43     -10.197   7.942 -14.218  0.00  0.00           C 0
+ATOM    313    O ILE A  43     -10.126   8.750 -11.969  0.00  0.00           O 0
+ATOM    335   CB ALA A  46     -13.686   8.614 -11.505  0.00  0.00           C 0
+ATOM    315  CG2 ILE A  43      -8.457   6.239 -13.443  0.00  0.00           C 0
+ATOM   2524  CG1 VAL A 317     -10.502   1.350 -12.520  0.00  0.00           C 0
+ATOM    314  CG1 ILE A  43      -9.813   5.794 -15.521  0.00  0.00           C 0
+ATOM   2541   CA GLY A 320     -11.961   4.977  -7.985  0.00  0.00           C 0
+ATOM   2523    O VAL A 317     -10.263   2.264  -9.583  0.00  0.00           O 0
+ATOM    342  CG1 ILE A  47      -9.162   7.254  -9.228  0.00  0.00           C 0
+ATOM   2552  CE1 PHE A 321     -13.884   0.339 -10.968  0.00  0.00           C 0
+ATOM   2550  CD1 PHE A 321     -14.127   0.743  -9.645  0.00  0.00           C 0
+ATOM   2542    C GLY A 320     -13.179   4.143  -7.568  0.00  0.00           C 0
+ATOM   2543    O GLY A 320     -14.300   4.654  -7.543  0.61  2.14           O 0
+ATOM   2576  CD1 LEU A 324     -17.719   3.473  -9.185  0.00  0.00           C 0
+TER
+END

@@ -14,21 +14,22 @@ Everything is built from **real data**. The single source of truth for training
 is [`data/merged_features.csv`](data/merged_features.csv) (built by
 `src.merge_features`, provenance in [`data/merging_log.log`](data/merging_log.log)).
 
-## Features & target (all real)
+## Features & target (all real) — 30 features in 3 families
 
-| role | column | source |
+| family | columns | source |
 |---|---|---|
-| feature | `pLI` | gnomad v2.1.1 LoF metrics |
-| feature | `Conservation` | phastCons100way (gene-level) |
-| feature | `dnds_ratios` | human–mouse dN/dS |
-| feature | `ActivityLinking_EnhancerNumber` | enhancer–gene links (mmc2) |
-| feature | `oe_lof_upper` | gnomad v2.1.1 LoF metrics |
-| feature | `partner_count` | synthetic-lethal partner count |
+| constraint / evolution | `pLI`, `oe_lof_upper`, `mis_z`, `lof_z`, `oe_mis`, `pNull`, `exp_lof`, `possible_lof`, `num_coding_exons`, `cds_length`, `gene_length` | gnomAD v2.1.1 LoF metrics |
+| conservation / selection | `Conservation`, `dnds_ratios`, `ActivityLinking_EnhancerNumber` | phastCons100way, human–mouse dN/dS, enhancer links |
+| synthetic lethality | `partner_count` | synthetic-lethal partner count |
+| protein domain / target family | `Kinase_domain`, `GPCR_domain`, `Ion_channel_domain`, `Nuclear_hormone_receptor_domain`, `Protease_domain`, `Phosphodiesterase_domain`, `Epigenetic_..._domain`, `E3_ligase_RING_domain`, `Transporter_SLC_ABC_domain`, `Zinc_finger_TF_domain`, `PPI_interface_domain`, `TM_domain_count` | UniProt-derived domain matrix (the "druggable genome") |
+| cancer genetics | `is_cancer_census`, `is_oncogene`, `is_tsg` | COSMIC Cancer Gene Census (dense 0/1 flags) |
 | **target** | `TDL_target` | TCRD / Pharos TDL → 0–3 |
 
-The 4 COSMIC Cancer Gene Census fields were **dropped** — they exist for only
-~753 census genes, so their sparsity dominated completeness. Target and features
-come from independent sources, so the task is not circular.
+The original pipeline used only the first 6 of these. Adding the gnomAD
+constraint z-scores, the protein-domain / target-family flags (the classic
+druggable genome), and COSMIC census membership (as **dense** 0/1 flags — so the
+old sparsity objection no longer applies) is the single largest performance lift.
+Target and features come from independent sources, so the task is not circular.
 
 ## Run everything
 
@@ -40,29 +41,31 @@ Builds the merged table → trains + cross-validates + selects the best model �
 evaluates → renders figures → scores every gene. ~1 min. Needs only the small
 flat files (not the 7.9 GB TCRD SQL dump).
 
-## Model selection (best model, cross-validated)
+## Model zoo (cross-validated) — 10 modern regressors, each its own run
 
-`src.train` compares **7 candidates** — predict-the-mean baseline, Ridge,
-ElasticNet, RandomForest, ExtraTrees, HistGradientBoosting, LightGBM — with
-**5-fold stratified out-of-fold cross-validation**, then randomised-search-tunes
-the winner. Selection is by **RMSE** (not MAE: the target is ~64% Tbio, so MAE is
-minimised by a constant predictor; RMSE/Spearman/κ reward resolving the real tiers).
+`src.train` evaluates a modern regressor zoo — predict-the-mean baseline, Ridge,
+ElasticNet, RandomForest, ExtraTrees, HistGradientBoosting, **LightGBM,
+XGBoost, CatBoost**, an **MLP** neural net, and a **StackingEnsemble** (LightGBM +
+XGBoost + HistGBM → Ridge meta-learner) — with **5-fold stratified out-of-fold
+cross-validation**, then **Optuna** (Bayesian TPE, 40 trials) tunes the winner.
+Selection is by **RMSE** (not MAE: the target is ~64% Tbio, so MAE is minimised by
+a constant predictor; RMSE/Spearman/κ reward resolving the real tiers).
 
-**Winner: HistGradientBoosting.** Honest 5-fold OOF metrics on 18,495 labelled genes:
+```bash
+python -m src.train --all-models    # trains every model as output_2..output_N
+python -m src.compare_runs          # leaderboard + champion across all runs
+```
 
-| metric | value (±fold std) |
-|---|---|
-| **MAE** | 0.435 ± 0.005 |
-| **RMSE** | 0.624 ± 0.004 |
-| **R²** | 0.175 ± 0.011 |
-| **Spearman ρ** | 0.420 ± 0.016 |
-| quadratic-weighted κ | 0.199 |
-| within-1-tier accuracy | 0.964 |
+Each model family gets a **fully traceable run** (`models/model_N/` +
+`outputs/output_N/`). `outputs/model_leaderboard.{csv,png}` ranks them all;
+`output_1` is retained as the legacy 6-feature HistGBM baseline for comparison.
+Enriching the features lifts honest OOF performance sharply — e.g. RMSE
+0.624 → ~0.55, Spearman 0.42 → ~0.55, quadratic-κ 0.20 → ~0.45. See
+`outputs/model_leaderboard.csv` for the exact champion and per-model numbers.
 
-Reported in [`outputs/cross_validation_metrics.csv`](outputs/cross_validation_metrics.csv)
-/ `.json` (per-fold + pooled) and `outputs/model_report.json`. Face validity is
-strong: the top genome-wide druggability predictions are KIT, EGFR, MYC, NTRK1,
-PDGFRA/B, CDK6; olfactory receptors score lowest.
+Face validity is strong: the top genome-wide druggability predictions are drug
+targets and druggable-family genes (kinases, ion channels, GPCRs); olfactory
+receptors and understudied genes score lowest.
 
 ## Versioned, traceable runs
 

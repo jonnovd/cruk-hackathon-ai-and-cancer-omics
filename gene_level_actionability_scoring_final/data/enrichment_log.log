@@ -1,0 +1,64 @@
+[16:59:37] ENRICH merged_features.csv -> merged_features_enriched.csv
+[16:59:37] run: 2026-07-10 16:59:37
+[16:59:38] base table: 34,600 genes x 32 columns
+[16:59:38] gnomAD extra: 19,655 genes x 27 columns
+[16:59:38] COSMIC CNA: 19,856 genes (cna_total, cna_gain, cna_loss, cna_gain_frac, cna_sample_count)
+[16:59:38] COSMIC non-coding: 56,206 genes (noncoding_mut_count, noncoding_sample_count)
+[16:59:38] TCRD evidence: 20,080 genes x 9 columns (LABEL-ADJACENT)
+[16:59:38] TCRD drug/compound burden: 2,673 genes x 3 columns (LABEL-ADJACENT)
+[16:59:38] TCRD GO annotation: 18,727 genes x 2 columns (LABEL-ADJACENT)
+[16:59:38] STRING PPI degree: 18,898 genes x 3 columns
+
+[16:59:38] enriched table: 34,600 genes x 83 columns (81 features)
+[16:59:38] labelled genes: 18,495
+[16:59:38] new-feature coverage among ALL genes / among LABELLED genes:
+[16:59:38]    obs_mis                                  19,655 / 17,211
+[16:59:38]    exp_mis                                  19,655 / 17,211
+[16:59:38]    oe_mis_lower                             19,655 / 17,211
+[16:59:38]    oe_mis_upper                             19,655 / 17,211
+[16:59:38]    possible_mis                             19,655 / 17,211
+[16:59:38]    mu_mis                                   19,655 / 17,211
+[16:59:38]    obs_mis_pphen                            19,329 / 17,122
+[16:59:38]    exp_mis_pphen                            19,329 / 17,122
+[16:59:38]    oe_mis_pphen                             19,316 / 17,120
+[16:59:38]    obs_syn                                  19,655 / 17,211
+[16:59:38]    exp_syn                                  19,655 / 17,211
+[16:59:38]    oe_syn                                   19,654 / 17,210
+[16:59:38]    syn_z                                    19,654 / 17,210
+[16:59:38]    possible_syn                             19,655 / 17,211
+[16:59:38]    mu_syn                                   19,655 / 17,211
+[16:59:38]    obs_lof                                  19,153 / 16,952
+[16:59:38]    oe_lof                                   19,153 / 16,952
+[16:59:38]    oe_lof_lower                             19,153 / 16,952
+[16:59:38]    mu_lof                                   19,153 / 16,952
+[16:59:38]    pRec                                     19,153 / 16,952
+[16:59:38]    n_sites                                  19,153 / 16,952
+[16:59:38]    classic_caf                              19,153 / 16,952
+[16:59:38]    max_af                                   19,153 / 16,952
+[16:59:38]    obs_het_lof                              19,153 / 16,952
+[16:59:38]    obs_hom_lof                              19,153 / 16,952
+[16:59:38]    exac_pLI                                 18,205 / 16,611
+[16:59:38]    exac_oe_lof                              18,205 / 16,611
+[16:59:38]    tcrd_jensenlab_pubmed_score              12,293 / 11,849
+[16:59:38]    tcrd_ncbi_gene_pubmed_count              19,394 / 18,052
+[16:59:38]    tcrd_pubtator_score                      17,794 / 16,908
+[16:59:38]    tcrd_ab_count                            19,426 / 18,052
+[16:59:38]    tcrd_mab_count                           19,426 / 18,052
+[16:59:38]    tcrd_ebi_total_patent_count               1,709 /  1,682
+[16:59:38]    tcrd_hpa_tissue_specificity_index        10,408 / 10,044
+[16:59:38]    tcrd_hpm_protein_tissue_specificity_index 16,201 / 15,690
+[16:59:38]    tcrd_is_transcription_factor              1,627 /  1,585
+[16:59:38]    cna_total                                19,231 nonzero / 18,079 labelled
+[16:59:38]    cna_gain                                 19,228 nonzero / 18,078 labelled
+[16:59:38]    cna_loss                                 19,225 nonzero / 18,075 labelled
+[16:59:38]    cna_gain_frac                            19,228 nonzero / 18,078 labelled
+[16:59:38]    cna_sample_count                         19,231 nonzero / 18,079 labelled
+[16:59:38]    noncoding_mut_count                      25,581 nonzero / 18,008 labelled
+[16:59:38]    noncoding_sample_count                   25,581 nonzero / 18,008 labelled
+[16:59:38]    tcrd_drug_count                           1,171 nonzero /  1,151 labelled
+[16:59:38]    tcrd_cmpd_activity_count                  2,450 nonzero /  2,402 labelled
+[16:59:38]    pp_interaction_weak300                   18,666 nonzero / 18,027 labelled
+[16:59:38]    pp_interaction_med500                    18,411 nonzero / 17,830 labelled
+[16:59:38]    pp_interaction_strong700                 15,625 nonzero / 15,243 labelled
+[16:59:38]    tcrd_go_count                            18,173 nonzero / 17,249 labelled
+[16:59:38]    tcrd_go_experimental_count               12,649 nonzero / 12,274 labelled

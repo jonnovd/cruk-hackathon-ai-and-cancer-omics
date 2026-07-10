@@ -1,2 +1,11 @@
 version,created,model_dir,output_dir,best_model,MAE,RMSE,R2,Spearman,quadratic_kappa,data_source
 1,2026-07-10 13:06:08,models/model_1,outputs/output_1,HistGBM,0.43466,0.62428,0.1746,0.41938,0.19939,data/merged_features.csv
+2,2026-07-10 13:22:05,models/model_2,outputs/output_2,Ridge,0.43942,0.60681,0.22015,0.45804,0.28449,data/merged_features.csv
+3,2026-07-10 13:25:20,models/model_3,outputs/output_3,ElasticNet,0.43927,0.60686,0.22003,0.45788,0.28205,data/merged_features.csv
+4,2026-07-10 15:15:31,models/model_4,outputs/output_4,RandomForest,0.38757,0.56288,0.32897,0.53439,0.43304,data/merged_features.csv
+5,2026-07-10 15:32:43,models/model_5,outputs/output_5,ExtraTrees,0.38731,0.56081,0.3339,0.53444,0.43815,data/merged_features.csv
+6,2026-07-10 15:38:13,models/model_6,outputs/output_6,HistGBM,0.39442,0.55729,0.34223,0.54168,0.44437,data/merged_features.csv
+7,2026-07-10 15:49:25,models/model_7,outputs/output_7,LightGBM,0.39156,0.55329,0.35165,0.5495,0.45126,data/merged_features.csv
+8,2026-07-10 15:55:00,models/model_8,outputs/output_8,XGBoost,0.39224,0.55258,0.35331,0.54944,0.45814,data/merged_features.csv
+9,2026-07-10 16:11:52,models/model_9,outputs/output_9,CatBoost,0.395,0.55336,0.35148,0.54912,0.4485,data/merged_features.csv
+12,2026-07-10 17:12:34,models/model_12,outputs/output_12,XGBoostGPU,0.09794,0.2083,0.9081,0.84043,0.93515,data/merged_features_enriched.csv

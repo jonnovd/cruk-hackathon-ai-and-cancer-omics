@@ -1,0 +1,38 @@
+HEADER
+HEADER This is a pdb format file writen by the programm fpocket.                 
+HEADER It represents the atoms contacted by the voronoi vertices of the pocket.  
+HEADER                                                                           
+HEADER Information about the pocket    16:
+HEADER 0  - Pocket Score                      : -0.0792
+HEADER 1  - Drug Score                        : 0.0001
+HEADER 2  - Number of alpha spheres           :    21
+HEADER 3  - Mean alpha-sphere radius          : 3.7745
+HEADER 4  - Mean alpha-sphere Solvent Acc.    : 0.5177
+HEADER 5  - Mean B-factor of pocket residues  : 0.0872
+HEADER 6  - Hydrophobicity Score              : -37.7500
+HEADER 7  - Polarity Score                    :     4
+HEADER 8  - Amino Acid based volume Score     : 3.5000
+HEADER 9  - Pocket volume (Monte Carlo)       : 236.6973
+HEADER 10 - Pocket volume (convex hull)       : 3.6345
+HEADER 11 - Charge Score                      :    -3
+HEADER 12 - Local hydrophobic density Score   : 4.0000
+HEADER 13 - Number of apolar alpha sphere     :     5
+HEADER 14 - Proportion of apolar alpha sphere : 0.2381
+ATOM    394   CB GLU A  51      10.717 -39.381  -6.060  0.00  0.00           C 0
+ATOM    395    O GLU A  51      11.361 -39.239  -3.223  0.39  6.43           O 0
+ATOM    399  OE2 GLU A  51       9.257 -41.394  -7.451  0.86  6.43           O 0
+ATOM    407  NE2 GLN A  52      16.450 -42.059  -3.023  0.00  0.00           N 0
+ATOM    393    C GLU A  51      11.904 -38.446  -3.986  0.00  0.00           C 0
+ATOM    381  OD1 ASP A  49      18.147 -37.835  -9.180  0.00  0.00           O 0
+ATOM    406   CD GLN A  52      16.552 -40.850  -2.515  0.00  0.00           C 0
+ATOM    408  OE1 GLN A  52      17.653 -40.334  -2.445  0.00  0.00           O 0
+ATOM    371    O ASP A  48      14.265 -38.974  -9.707  0.39  3.21           O 0
+ATOM    391    N GLU A  51      11.958 -37.238  -6.269  0.00  0.00           N 0
+ATOM    405   CG GLN A  52      15.288 -40.150  -2.039  0.00  0.00           C 0
+ATOM    400    N GLN A  52      13.021 -37.815  -3.600  0.68  1.09           N 0
+ATOM    377    C ASP A  49      14.604 -35.811  -8.198  0.00  0.00           C 0
+ATOM    403   CB GLN A  52      15.112 -38.766  -2.685  0.00  0.00           C 0
+ATOM    376   CA ASP A  49      15.526 -36.576  -9.182  0.00  0.00           C 0
+ATOM    379    O ASP A  49      15.070 -35.140  -7.276  0.00  8.57           O 0
+TER
+END

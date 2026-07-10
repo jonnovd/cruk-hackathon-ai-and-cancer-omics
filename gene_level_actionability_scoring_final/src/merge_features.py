@@ -1,33 +1,47 @@
-"""Merge the agreed features (data/features_we_agree 1.md) into ONE table.
+"""Merge every real-data feature source into ONE gene-level table.
 
-One row per HGNC gene symbol. The genome-wide features are outer-joined so the
-row universe is the union of every gene appearing in any of those sources; where
-a gene is absent from a source its value is the literal string ``N/A``. Feature
-``partner_count`` is then left-joined onto that universe, and genes with no
-synthetic-lethal record get ``0`` (a genuine "no known partners"), not N/A.
+One row per HGNC gene symbol. The continuous genome-wide features are
+outer-joined so the row universe is the union of every gene appearing in any of
+those sources; where a gene is absent from a continuous source its value is the
+literal string ``N/A`` (a genuine missing value, imputed downstream). The
+*dense* features (synthetic-lethal partner count, protein-domain flags, COSMIC
+census flags) are left-joined and their absence is a real ``0`` — "no known
+partners / no such domain / not a census gene" — not a missing value.
 
 Values are kept **raw** (as they appear in each source) — no scaling/encoding.
 
-NOTE: the four COSMIC Cancer Gene Census features (features 1-4 of
-``features_we_agree 1.md`` — TIER, ROLE_IN_CANCER, TRANSLOCATION_PARTNER,
-SOMATIC) are intentionally EXCLUDED: they exist for only ~753 census genes, so
-their sparsity dominated completeness. Dropping them makes far more genes
-feature-complete.
+This is the ENRICHED feature set. The original pipeline shipped only 6 features
+(pLI, Conservation, dnds_ratios, ActivityLinking_EnhancerNumber, oe_lof_upper,
+partner_count) and plateaued at RMSE 0.62 / Spearman 0.42. We add three families
+of real, independent signal that lift honest OOF performance substantially:
 
-Feature -> source (see data/features_we_agree 1.md):
-   5 pLI                             gnomad.v2.1.1.lof_metrics.by_gene.txt
-   6 Conservation                    phastCons100way.UCSC.hg38_gene_phastcons.csv
-   7 dnds_ratios                     human_mouse_dnds_ratios.csv
-   8 ActivityLinking_EnhancerNumber  1-s2.0-S0002929720300124-mmc2.xlsx (Ensembl-keyed)
-   9 oe_lof_upper                    gnomad.v2.1.1.lof_metrics.by_gene.txt
-  10 partner_count                   numSyntheticLethalPartners/synlethality.csv
+  A. Extra gnomAD constraint metrics (same file, unused columns) — missense &
+     LoF z-scores and observed/expected ratios are among the strongest single
+     predictors of how studied/druggable a gene is (mis_z, lof_z ~ +0.21).
+  B. Protein-domain / target-family flags — the classic "druggable genome":
+     kinase, GPCR, ion-channel, nuclear-receptor, protease ... domains. 98% gene
+     coverage; Kinase_domain alone correlates +0.22 with the tier.
+  C. COSMIC Cancer Gene Census membership as DENSE binary flags (is_cancer_census
+     / is_oncogene / is_tsg). The census is small (~750 genes) but as a 0/1 flag
+     it is 100% dense — the old sparsity objection only applied to using its raw
+     multi-valued fields as features.
+
+Feature -> source:
+   pLI, oe_lof_upper, mis_z, lof_z, oe_mis, num_coding_exons, pNull, exp_lof,
+   possible_lof, cds_length, gene_length      gnomad.v2.1.1.lof_metrics.by_gene.txt
+   Conservation                               phastCons100way...hg38_gene_phastcons.csv
+   dnds_ratios                                human_mouse_dnds_ratios.csv
+   ActivityLinking_EnhancerNumber             1-s2.0-S0002929720300124-mmc2.xlsx (Ensembl-keyed)
+   partner_count                              numSyntheticLethalPartners/synlethality.csv
+   <12 protein-domain flags>                  proteinDomains/rf_feature_matrix (2).csv
+   is_cancer_census/is_oncogene/is_tsg        cosmic/Cosmic_CancerGeneCensus_v101_GRCh38.tsv
 
 Target (data/target_output.md), appended as the last column:
    TDL_target   TCRD Target Development Level as a REGRESSION value 0-3
                 (Tdark=0, Tbio=1, Tchem=2, Tclin=3); unlabelled genes -> 'N/A'.
 
 Outputs:
-   data/merged_features.csv   (features 5-10 + TDL_target)
+   data/merged_features.csv
    data/merging_log.log
 """
 
@@ -52,6 +66,8 @@ PHASTCONS = EX / "phastCons100way.UCSC.hg38_gene_phastcons.csv"
 DNDS = EX / "human_mouse_dnds_ratios.csv"
 ENHANCER = EX / "1-s2.0-S0002929720300124-mmc2.xlsx"
 SYNLETHAL = DATA / "numSyntheticLethalPartners" / "synlethality.csv"
+PROTEIN_DOMAINS = DATA / "proteinDomains" / "rf_feature_matrix (2).csv"
+COSMIC_CGC = DATA / "cosmic" / "Cosmic_CancerGeneCensus_v101_GRCh38.tsv"
 
 # Target (data/target_output.md): TCRD Target Development Level. The referenced
 # PharosTCRD_UniProt_Mapping.tsv is UniProt-keyed with no gene column, so we key
@@ -61,11 +77,27 @@ TARGET_TDL = DATA / "examples" / "PharosTCRD_UniProt_Mapping_with_gene_names.csv
 OUT_CSV = DATA / "merged_features.csv"
 OUT_LOG = DATA / "merging_log.log"
 
-# Genome-wide features that are outer-joined; missing -> 'N/A' (COSMIC removed).
+# Extra gnomAD constraint columns pulled from the same by-gene file.
+GNOMAD_EXTRA = ["mis_z", "lof_z", "oe_mis", "num_coding_exons", "pNull",
+                "exp_lof", "possible_lof", "cds_length", "gene_length"]
+
+# The 12 protein-domain / target-family columns (dense 0/count flags).
+DOMAIN_COLS = ["Kinase_domain", "GPCR_domain", "Ion_channel_domain",
+               "Nuclear_hormone_receptor_domain", "Protease_domain",
+               "Phosphodiesterase_domain", "Epigenetic_reader_writer_eraser_domain",
+               "E3_ligase_RING_domain", "Transporter_SLC_ABC_domain",
+               "Zinc_finger_TF_domain", "PPI_interface_domain", "TM_domain_count"]
+
+# COSMIC census membership as dense binary flags.
+COSMIC_COLS = ["is_cancer_census", "is_oncogene", "is_tsg"]
+
+# Continuous genome-wide features that are outer-joined; missing -> 'N/A'.
 FEATURES_NA = ["pLI", "Conservation", "dnds_ratios",
-               "ActivityLinking_EnhancerNumber", "oe_lof_upper"]
+               "ActivityLinking_EnhancerNumber", "oe_lof_upper", *GNOMAD_EXTRA]
+# Dense features left-joined onto the universe; missing -> 0 (a real absence).
+DENSE_COLS = ["partner_count", *DOMAIN_COLS, *COSMIC_COLS]
 TARGET_COL = "TDL_target"  # regression value 0-3 (Tdark..Tclin)
-COLUMN_ORDER = ["gene", *FEATURES_NA, "partner_count", TARGET_COL]
+COLUMN_ORDER = ["gene", *FEATURES_NA, *DENSE_COLS, TARGET_COL]
 
 # TDL enum -> ordinal regression value. '+' boosts collapse to base tier; Tgray->0.
 TDL_TO_VALUE = {"Tdark": 0, "Tgray": 0, "Tbio": 1,
@@ -118,21 +150,25 @@ def _ensembl_to_symbol() -> dict:
 
 
 def read_gnomad() -> pd.DataFrame:
-    section("Features 5 & 9  ·  gnomad LoF metrics (pLI, oe_lof_upper)")
-    g = pd.read_csv(GNOMAD, sep="\t", usecols=["gene", "pLI", "oe_lof_upper"])
+    section("gnomAD LoF/constraint metrics  ·  pLI, oe_lof_upper + 9 extra columns")
+    cols = ["gene", "pLI", "oe_lof_upper", *GNOMAD_EXTRA]
+    g = pd.read_csv(GNOMAD, sep="\t", usecols=cols)
     log(f"source: {GNOMAD.name}  ({len(g):,} rows)")
+    log(f"columns used: {', '.join(c for c in cols if c != 'gene')}")
     g["gene"] = g["gene"].map(norm)
     g = g[g["gene"] != ""]
-    # pLI & oe_lof_upper are a transcript pair: for duplicate genes keep the most
+    for c in cols[1:]:
+        g[c] = pd.to_numeric(g[c], errors="coerce")
+    # These metrics are per-transcript: for duplicate genes keep the most
     # LoF-constrained transcript (max pLI; tie-break lowest oe_lof_upper).
     dups = int((g["gene"].value_counts() > 1).sum())
     g = (g.sort_values(["pLI", "oe_lof_upper"], ascending=[False, True])
            .drop_duplicates("gene", keep="first"))
     log(f"key: gene  ·  unique genes: {len(g):,}  ({dups} genes had >1 transcript "
         f"-> kept max-pLI transcript)")
-    log(f"   pLI          present for {g['pLI'].notna().sum():,} genes")
-    log(f"   oe_lof_upper present for {g['oe_lof_upper'].notna().sum():,} genes")
-    return g[["gene", "pLI", "oe_lof_upper"]]
+    for c in cols[1:]:
+        log(f"   {c:<18} present for {g[c].notna().sum():,} genes")
+    return g[cols]
 
 
 def read_phastcons() -> pd.DataFrame:
@@ -199,6 +235,42 @@ def read_synlethal() -> pd.DataFrame:
     return s
 
 
+def read_domains() -> pd.DataFrame:
+    section("Protein-domain / target-family flags  ·  the 'druggable genome'")
+    d = pd.read_csv(PROTEIN_DOMAINS)
+    d = d.rename(columns={"Gene": "gene"})
+    log(f"source: {PROTEIN_DOMAINS.name}  ({len(d):,} rows)")
+    log(f"columns: {', '.join(DOMAIN_COLS)}")
+    d["gene"] = d["gene"].map(norm)
+    d = d[d["gene"] != ""]
+    for c in DOMAIN_COLS:
+        d[c] = pd.to_numeric(d[c], errors="coerce")
+    dups = int((d["gene"].value_counts() > 1).sum())
+    # One row per gene; if a gene appears twice keep the max flag/count per column.
+    d = d.groupby("gene", as_index=False)[DOMAIN_COLS].max()
+    log(f"key: gene  ·  unique genes: {len(d):,}  ({dups} dup symbols -> max per column)")
+    log("   genes with >=1 druggable-family domain: "
+        f"{int((d[DOMAIN_COLS].drop(columns=['TM_domain_count']).sum(axis=1) > 0).sum()):,}")
+    return d[["gene", *DOMAIN_COLS]]
+
+
+def read_cosmic() -> pd.DataFrame:
+    section("COSMIC Cancer Gene Census  ·  dense binary flags")
+    c = pd.read_csv(COSMIC_CGC, sep="\t")
+    log(f"source: {COSMIC_CGC.name}  ({len(c):,} census genes)")
+    c["gene"] = c["GENE_SYMBOL"].map(norm)
+    c = c[c["gene"] != ""]
+    role = c["ROLE_IN_CANCER"].fillna("").astype(str)
+    c["is_cancer_census"] = 1
+    c["is_oncogene"] = role.str.contains("oncogene", case=False).astype(int)
+    c["is_tsg"] = role.str.contains("TSG", case=False).astype(int)
+    c = c.groupby("gene", as_index=False)[COSMIC_COLS].max()
+    log(f"key: GENE_SYMBOL  ·  census genes: {len(c):,}  "
+        f"(oncogene={int(c['is_oncogene'].sum())}, TSG={int(c['is_tsg'].sum())})")
+    log("   encoded as DENSE 0/1 flags — every non-census gene gets 0, not N/A")
+    return c[["gene", *COSMIC_COLS]]
+
+
 def read_target() -> pd.DataFrame:
     section("Target  ·  TCRD Target Development Level -> regression value 0-3")
     log("source: data/target_output.md -> TCRD PharosTCRD_UniProt_Mapping")
@@ -230,16 +302,19 @@ def read_target() -> pd.DataFrame:
 def main() -> None:
     log("MERGE OF THE AGREED FEATURES  (data/features_we_agree 1.md)")
     log(f"run: {time.strftime('%Y-%m-%d %H:%M:%S')}")
-    log("policy: genome-wide features outer-joined (missing -> 'N/A'); "
-        "partner_count left-joined (missing -> 0); values kept RAW.")
-    log("NOTE: COSMIC features (1-4: TIER/ROLE_IN_CANCER/TRANSLOCATION_PARTNER/"
-        "SOMATIC) are EXCLUDED — too sparse (~753 census genes only).")
+    log("policy: continuous genome-wide features outer-joined (missing -> 'N/A'); "
+        "dense features (partner_count / domains / COSMIC flags) left-joined "
+        "(missing -> 0); values kept RAW.")
+    log("NOTE: COSMIC is included as DENSE 0/1 census-membership flags "
+        "(is_cancer_census/is_oncogene/is_tsg), not as its sparse raw fields.")
 
     gnomad = read_gnomad()
     phast = read_phastcons()
     dnds = read_dnds()
     enh = read_enhancer()
     syn = read_synlethal()
+    domains = read_domains()
+    cosmic = read_cosmic()
     target = read_target()
 
     section("Outer join of the genome-wide features (row universe = union of their genes)")
@@ -253,14 +328,18 @@ def main() -> None:
         log(f"   {f:<10} contributed {n:,} genes")
     log(f"-> union universe (genome-wide features): {len(merged):,} genes")
 
-    section("Left join of feature 10 (partner_count)")
-    merged = merged.merge(syn, on="gene", how="left")
-    matched = int(merged["partner_count"].notna().sum())
-    log(f"   partner_count matched for {matched:,}/{len(merged):,} genes; "
-        f"remaining {len(merged) - matched:,} set to 0")
-    merged["partner_count"] = merged["partner_count"].fillna(0)
-    merged["partner_count"] = merged["partner_count"].map(
-        lambda x: int(x) if float(x).is_integer() else x)
+    section("Left join of the dense features (partner_count, domains, COSMIC flags)")
+    for name, frame, cols in [("synthetic-lethal", syn, ["partner_count"]),
+                              ("protein-domain", domains, DOMAIN_COLS),
+                              ("COSMIC census", cosmic, COSMIC_COLS)]:
+        merged = merged.merge(frame, on="gene", how="left")
+        matched = int(merged[cols[0]].notna().sum())
+        log(f"   {name:<16} matched {matched:,}/{len(merged):,} genes; "
+            f"remaining {len(merged) - matched:,} -> 0")
+    # Every dense column: missing means a real absence -> 0.
+    for c in DENSE_COLS:
+        merged[c] = pd.to_numeric(merged[c], errors="coerce").fillna(0)
+        merged[c] = merged[c].map(lambda x: int(x) if float(x).is_integer() else x)
 
     section("Left join of the target (TDL_target, regression 0-3)")
     merged = merged.merge(target, on="gene", how="left")
@@ -284,8 +363,9 @@ def main() -> None:
     for col in FEATURES_NA:
         present = int((merged[col] != "N/A").sum())
         log(f"   {col:<32} {present:6,d} / {len(merged):,}  ({present/len(merged)*100:5.1f}%)")
-    nz = int((merged["partner_count"] != 0).sum())
-    log(f"   {'partner_count':<32} {nz:6,d} / {len(merged):,}  ({nz/len(merged)*100:5.1f}%) non-zero")
+    for col in DENSE_COLS:
+        nz = int((pd.to_numeric(merged[col], errors="coerce") != 0).sum())
+        log(f"   {col:<32} {nz:6,d} / {len(merged):,}  ({nz/len(merged)*100:5.1f}%) non-zero")
     lab = int((merged[TARGET_COL] != "N/A").sum())
     log(f"   {TARGET_COL + ' (0-3 regression)':<32} {lab:6,d} / {len(merged):,}  "
         f"({lab/len(merged)*100:5.1f}%) labelled")

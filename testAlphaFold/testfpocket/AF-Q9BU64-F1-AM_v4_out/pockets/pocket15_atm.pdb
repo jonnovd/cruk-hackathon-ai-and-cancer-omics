@@ -1,0 +1,37 @@
+HEADER
+HEADER This is a pdb format file writen by the programm fpocket.                 
+HEADER It represents the atoms contacted by the voronoi vertices of the pocket.  
+HEADER                                                                           
+HEADER Information about the pocket    15:
+HEADER 0  - Pocket Score                      : -0.0255
+HEADER 1  - Drug Score                        : 0.0001
+HEADER 2  - Number of alpha spheres           :    18
+HEADER 3  - Mean alpha-sphere radius          : 3.9136
+HEADER 4  - Mean alpha-sphere Solvent Acc.    : 0.5755
+HEADER 5  - Mean B-factor of pocket residues  : 0.0809
+HEADER 6  - Hydrophobicity Score              : 30.0000
+HEADER 7  - Polarity Score                    :     3
+HEADER 8  - Amino Acid based volume Score     : 3.6000
+HEADER 9  - Pocket volume (Monte Carlo)       : 164.2646
+HEADER 10 - Pocket volume (convex hull)       : 1.0408
+HEADER 11 - Charge Score                      :    -1
+HEADER 12 - Local hydrophobic density Score   : 0.0000
+HEADER 13 - Number of apolar alpha sphere     :     1
+HEADER 14 - Proportion of apolar alpha sphere : 0.0556
+ATOM   2094  OE1 GLU A 265      26.486  19.041 -11.348  0.00  0.00           O 0
+ATOM   2054    N SER A 261      29.995  16.929 -17.448  0.72  1.09           N 0
+ATOM   2043    O VAL A 259      32.463  17.085 -13.542  0.00  0.00           O 0
+ATOM   2044  CG1 VAL A 259      30.333  15.783 -11.735  0.00  0.00           C 0
+ATOM   2058    O SER A 261      27.014  16.752 -16.917  0.67  1.07           O 0
+ATOM   2056    C SER A 261      27.576  17.619 -17.588  0.00  0.00           C 0
+ATOM   2060    N THR A 262      27.046  18.834 -17.779  0.61  1.09           N 0
+ATOM   2047   CA LEU A 260      32.176  17.386 -16.269  0.00  0.00           C 0
+ATOM   2050    O LEU A 260      31.209  18.717 -18.001  0.69  5.36           O 0
+ATOM   2053  CD2 LEU A 260      34.628  19.046 -15.041  0.00  0.00           C 0
+ATOM   2065  CG2 THR A 262      26.432  21.784 -17.256  0.00  0.00           C 0
+ATOM   2048    C LEU A 260      31.087  17.700 -17.321  0.00  0.00           C 0
+ATOM   2061   CA THR A 262      25.762  19.323 -17.225  0.00  0.00           C 0
+ATOM   2093   CD GLU A 265      25.454  19.168 -12.044  0.00  0.00           C 0
+ATOM   2095  OE2 GLU A 265      24.919  20.250 -12.362  0.61  2.14           O 0
+TER
+END

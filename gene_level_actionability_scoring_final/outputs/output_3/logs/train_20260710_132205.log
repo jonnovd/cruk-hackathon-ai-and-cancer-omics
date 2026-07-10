@@ -1,0 +1,52 @@
+[13:22:05] === log started: /home/jovyan/bare-gpu/ST01_TIGER/cruk-hackathon-ai-and-cancer-omics/gene_level_actionability_scoring_final/outputs/output_3/logs/train_20260710_132205.log ===
+[13:22:05] === TRAINING RUN version 3  ->  models/model_3  +  outputs/output_3 ===
+[13:22:05] Loaded merged_features.csv: 34,600 genes (18,495 labelled, 16,105 unlabelled)
+[13:22:05] Label distribution: Tdark(0)=4068, Tbio(1)=11796, Tchem(2)=1943, Tclin(3)=688
+[13:22:05] Feature completeness (labelled): pLI=91.7%, oe_lof_upper=91.7%, mis_z=93.1%, lof_z=91.7%, oe_mis=93.1%, num_coding_exons=93.1%, pNull=91.7%, exp_lof=91.7%, possible_lof=91.7%, cds_length=93.1%, gene_length=93.1%, Conservation=93.1%, dnds_ratios=87.1%, ActivityLinking_EnhancerNumber=93.1%, partner_count=100.0%, Kinase_domain=100.0%, GPCR_domain=100.0%, Ion_channel_domain=100.0%, Nuclear_hormone_receptor_domain=100.0%, Protease_domain=100.0%, Phosphodiesterase_domain=100.0%, Epigenetic_reader_writer_eraser_domain=100.0%, E3_ligase_RING_domain=100.0%, Transporter_SLC_ABC_domain=100.0%, Zinc_finger_TF_domain=100.0%, PPI_interface_domain=100.0%, TM_domain_count=100.0%, is_cancer_census=100.0%, is_oncogene=100.0%, is_tsg=100.0%
+[13:22:05] Single-model run: ElasticNet (skipping the bake-off)
+[13:22:06] Tuning ElasticNet (40 random configs)...
+[13:22:38]   tuned ElasticNet: best CV RMSE=0.6068 over 40 trials  ·  best params: {'alpha': 0.00107, 'l1_ratio': 0.45732}
+[13:22:38] Honest OOF with the tuned model (5-fold stratified cross-validation)...
+[13:24:50] Cross-validated headline metrics (pooled OOF | per-fold mean±std):
+[13:24:50]     MAE       +0.4393   |   +0.4393 ± 0.0040
+[13:24:50]     RMSE      +0.6069   |   +0.6068 ± 0.0050
+[13:24:50]     R2        +0.2200   |   +0.2200 ± 0.0121
+[13:24:50]     Spearman  +0.4579   |   +0.4579 ± 0.0082
+[13:24:50]     (ordinal) quadratic_kappa=0.282  tier_accuracy=0.651  within_1_tier=0.973
+[13:24:50] Saved cross-validation metrics: cross_validation_metrics.csv, cross_validation_metrics.json
+[13:24:50] Refitting tuned model on all labelled genes...
+[13:25:18] Computing feature importance (permutation)...
+[13:25:20] Importance (permutation, rise in RMSE):
+                               feature  perm_importance  perm_std  perm_weight
+                          oe_lof_upper         0.059333  0.001641     0.250696
+                          possible_lof         0.032034  0.001288     0.135351
+                               exp_lof         0.026374  0.001258     0.111436
+                         Kinase_domain         0.023443  0.000631     0.099053
+                                 lof_z         0.015881  0.000956     0.067101
+                    Ion_channel_domain         0.015029  0.000632     0.063501
+                      num_coding_exons         0.013809  0.000899     0.058346
+        ActivityLinking_EnhancerNumber         0.007434  0.000350     0.031410
+                       Protease_domain         0.006683  0.000518     0.028236
+                           dnds_ratios         0.004281  0.000444     0.018089
+                         partner_count         0.003623  0.000273     0.015308
+                            cds_length         0.003122  0.000420     0.013190
+                 Zinc_finger_TF_domain         0.002936  0.000258     0.012404
+                           GPCR_domain         0.002694  0.000239     0.011384
+              Phosphodiesterase_domain         0.002669  0.000399     0.011275
+                  PPI_interface_domain         0.002219  0.000241     0.009374
+       Nuclear_hormone_receptor_domain         0.001845  0.000262     0.007795
+                           is_oncogene         0.001565  0.000281     0.006611
+Epigenetic_reader_writer_eraser_domain         0.001538  0.000178     0.006498
+                                 pNull         0.001519  0.000265     0.006420
+                                   pLI         0.001511  0.000304     0.006383
+                       TM_domain_count         0.001498  0.000128     0.006329
+                          Conservation         0.001352  0.000182     0.005711
+                      is_cancer_census         0.001293  0.000237     0.005462
+                                oe_mis         0.001147  0.000186     0.004846
+                                 mis_z         0.000836  0.000158     0.003532
+                 E3_ligase_RING_domain         0.000444  0.000112     0.001875
+            Transporter_SLC_ABC_domain         0.000273  0.000115     0.001153
+                           gene_length         0.000263  0.000090     0.001111
+                                is_tsg         0.000028  0.000023     0.000119
+[13:25:20] Run 3 complete.
+[13:25:20] === log closed ===

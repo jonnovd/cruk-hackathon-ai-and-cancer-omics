@@ -1,0 +1,14 @@
+# ---- Repo-wide ignores ----
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+# ---- AlphaFold raw structure data (too large / raw input — not versioned) ----
+# 1.4 GB tarball of AlphaFold+AlphaMissense PDBs
+testAlphaFold/AFwAM-pdb.tar
+# ~19k raw AlphaFold .pdb.gz structure dumps (2.9 GB)
+testAlphaFold/*.pdb.gz
+# Keep testAlphaFold/testfpocket/ (small fpocket pocket-detection demo outputs)

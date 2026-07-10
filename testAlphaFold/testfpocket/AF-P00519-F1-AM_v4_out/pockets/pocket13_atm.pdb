@@ -1,0 +1,40 @@
+HEADER
+HEADER This is a pdb format file writen by the programm fpocket.                 
+HEADER It represents the atoms contacted by the voronoi vertices of the pocket.  
+HEADER                                                                           
+HEADER Information about the pocket    13:
+HEADER 0  - Pocket Score                      : 0.0566
+HEADER 1  - Drug Score                        : 0.0022
+HEADER 2  - Number of alpha spheres           :    17
+HEADER 3  - Mean alpha-sphere radius          : 3.9483
+HEADER 4  - Mean alpha-sphere Solvent Acc.    : 0.4631
+HEADER 5  - Mean B-factor of pocket residues  : 0.2500
+HEADER 6  - Hydrophobicity Score              : 26.1250
+HEADER 7  - Polarity Score                    :     3
+HEADER 8  - Amino Acid based volume Score     : 3.3750
+HEADER 9  - Pocket volume (Monte Carlo)       : 332.6997
+HEADER 10 - Pocket volume (convex hull)       : 23.5855
+HEADER 11 - Charge Score                      :     1
+HEADER 12 - Local hydrophobic density Score   : 8.0000
+HEADER 13 - Number of apolar alpha sphere     :    10
+HEADER 14 - Proportion of apolar alpha sphere : 0.5882
+ATOM   7982  NH1 ARG A1045      -1.129  48.178 -41.841  0.00  0.00           N 0
+ATOM   7950   CB LEU A1041      -0.124  46.623 -36.555  0.00  0.00           C 0
+ATOM   7955    N ALA A1042      -2.841  44.879 -36.745  0.00  0.00           N 0
+ATOM   7932    O ALA A1038      -0.725  42.860 -36.843  0.00  0.00           O 0
+ATOM   7956   CA ALA A1042      -4.037  44.406 -37.438  0.00  0.00           C 0
+ATOM   8055   CB ALA A1055      -6.492  42.047 -41.842  0.00  0.00           C 0
+ATOM   7980   CD ARG A1045      -3.405  48.790 -40.176  0.00  0.00           C 0
+ATOM   7929   CA ALA A1038       1.652  42.593 -36.632  0.00  0.00           C 0
+ATOM   7931   CB ALA A1038       2.215  41.537 -37.590  0.00  0.00           C 0
+ATOM   7953  CD1 LEU A1041       2.311  47.149 -36.801  0.00  0.00           C 0
+ATOM   8028   CB ALA A1051      -9.957  46.405 -42.431  0.00  0.00           C 0
+ATOM   7959    O ALA A1042      -6.325  45.070 -37.210  0.54  3.21           O 0
+ATOM   7988   CB ASN A1046      -9.583  45.491 -37.428  0.00  0.00           C 0
+ATOM   7977   CB ARG A1045      -5.581  48.601 -38.965  0.00  0.00           C 0
+ATOM   7985    N ASN A1046      -8.284  47.540 -37.472  0.71  1.09           N 0
+ATOM   8016  OE1 GLN A1049      -8.333  51.867 -43.296  0.00  0.00           O 0
+ATOM   7978    O ARG A1045      -8.671  49.427 -38.628  0.71  1.07           O 0
+ATOM   7958   CB ALA A1042      -3.881  42.913 -37.760  0.00  0.00           C 0
+TER
+END

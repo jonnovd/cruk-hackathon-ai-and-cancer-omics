@@ -1,0 +1,46 @@
+HEADER
+HEADER This is a pdb format file writen by the programm fpocket.                 
+HEADER It represents the atoms contacted by the voronoi vertices of the pocket.  
+HEADER                                                                           
+HEADER Information about the pocket    63:
+HEADER 0  - Pocket Score                      : -0.1871
+HEADER 1  - Drug Score                        : 0.0002
+HEADER 2  - Number of alpha spheres           :    24
+HEADER 3  - Mean alpha-sphere radius          : 4.0995
+HEADER 4  - Mean alpha-sphere Solvent Acc.    : 0.5830
+HEADER 5  - Mean B-factor of pocket residues  : 0.3529
+HEADER 6  - Hydrophobicity Score              : 26.0000
+HEADER 7  - Polarity Score                    :     7
+HEADER 8  - Amino Acid based volume Score     : 3.6364
+HEADER 9  - Pocket volume (Monte Carlo)       : 533.7630
+HEADER 10 - Pocket volume (convex hull)       : 32.8927
+HEADER 11 - Charge Score                      :     0
+HEADER 12 - Local hydrophobic density Score   : 5.0000
+HEADER 13 - Number of apolar alpha sphere     :     6
+HEADER 14 - Proportion of apolar alpha sphere : 0.2500
+ATOM   8404  CD2 LEU A1097      -4.905  43.589 -29.420  0.00  0.00           C 0
+ATOM   7966  CG2 ILE A1043      -7.431  44.409 -32.131  0.00  0.00           C 0
+ATOM   8392    O GLU A1096      -5.699  46.242 -25.335  0.53  5.36           O 0
+ATOM   7973   OG SER A1044      -4.014  48.821 -32.472  0.38  8.57           O 0
+ATOM   8405    N GLN A1098      -8.107  44.732 -25.613  0.60  2.19           N 0
+ATOM   7969   CA SER A1044      -5.832  48.556 -34.045  0.00  0.00           C 0
+ATOM   7968    N SER A1044      -5.674  47.092 -34.086  0.00  0.00           N 0
+ATOM   8398   CA LEU A1097      -6.082  43.709 -26.527  0.00  0.00           C 0
+ATOM   7998   OG SER A1047      -9.247  50.246 -33.256  0.00  0.00           O 0
+ATOM   7964    O ILE A1043      -7.853  46.660 -34.425  0.67  2.14           O 0
+ATOM   7996   CB SER A1047     -10.431  49.485 -33.327  0.00  0.00           C 0
+ATOM   7989    O ASN A1046     -11.808  47.398 -36.562  0.40  8.57           O 0
+ATOM   7993    N SER A1047     -10.118  48.507 -35.589  0.00  0.00           N 0
+ATOM   7991  ND2 ASN A1046     -11.292  43.762 -37.323  0.00  0.00           N 0
+ATOM   8409    O GLN A1098     -11.304  45.331 -26.703  0.00  0.00           O 0
+ATOM   8407    C GLN A1098     -10.521  44.492 -26.253  0.00  0.00           C 0
+ATOM   8408   CB GLN A1098      -9.764  46.281 -24.621  0.00  0.00           C 0
+ATOM   8420  CG2 ILE A1099     -11.872  41.575 -29.849  0.00  0.00           C 0
+ATOM   8044  CE1 HIS A1053     -14.314  40.545 -36.490  0.00  0.00           C 0
+ATOM   8446  OG1 THR A1103     -18.318  47.053 -30.329  0.00  0.00           O 0
+ATOM   8415   CA ILE A1099     -11.522  42.768 -27.704  0.00  0.00           C 0
+ATOM   8419  CG1 ILE A1099      -9.515  41.654 -28.904  0.00  0.00           C 0
+ATOM   8422    N CYS A1100     -13.611  43.617 -26.783  0.58  1.09           N 0
+ATOM   8426    O CYS A1100     -16.242  43.415 -28.195  0.39  7.50           O 0
+TER
+END

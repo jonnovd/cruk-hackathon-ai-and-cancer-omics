@@ -1,0 +1,41 @@
+HEADER
+HEADER This is a pdb format file writen by the programm fpocket.                 
+HEADER It represents the atoms contacted by the voronoi vertices of the pocket.  
+HEADER                                                                           
+HEADER Information about the pocket    29:
+HEADER 0  - Pocket Score                      : -0.1816
+HEADER 1  - Drug Score                        : 0.0001
+HEADER 2  - Number of alpha spheres           :    19
+HEADER 3  - Mean alpha-sphere radius          : 4.1323
+HEADER 4  - Mean alpha-sphere Solvent Acc.    : 0.6335
+HEADER 5  - Mean B-factor of pocket residues  : 0.0889
+HEADER 6  - Hydrophobicity Score              : -22.2000
+HEADER 7  - Polarity Score                    :     5
+HEADER 8  - Amino Acid based volume Score     : 3.4000
+HEADER 9  - Pocket volume (Monte Carlo)       : 364.6107
+HEADER 10 - Pocket volume (convex hull)       : 15.0140
+HEADER 11 - Charge Score                      :    -2
+HEADER 12 - Local hydrophobic density Score   : 3.0000
+HEADER 13 - Number of apolar alpha sphere     :     4
+HEADER 14 - Proportion of apolar alpha sphere : 0.2105
+ATOM   1976  OE1 GLN A 250     -56.029 -15.176  26.612  0.00  0.00           O 0
+ATOM   1974   CD GLN A 250     -56.877 -14.908  25.778  0.00  0.00           C 0
+ATOM   1967  OE2 GLU A 249     -56.894 -18.923  19.678  0.83  7.50           O 0
+ATOM   1975  NE2 GLN A 250     -58.073 -15.443  25.899  0.00  0.00           N 0
+ATOM   1949   CD GLN A 247     -47.884 -17.740  25.307  0.00  0.00           C 0
+ATOM   1948   CG GLN A 247     -48.901 -18.075  24.217  0.00  0.00           C 0
+ATOM   1950  NE2 GLN A 247     -47.885 -18.467  26.403  0.00  0.00           N 0
+ATOM   1947    O GLN A 247     -51.340 -15.041  22.364  0.65  7.50           O 0
+ATOM   1962   CB GLU A 249     -55.706 -16.417  20.208  0.00  0.00           C 0
+ATOM   1971   CB GLN A 250     -55.166 -13.559  24.414  0.00  0.00           C 0
+ATOM   1973   CG GLN A 250     -56.633 -13.985  24.593  0.00  0.00           C 0
+ATOM   1941    O SER A 246     -51.035 -19.936  22.193  0.00  0.00           O 0
+ATOM   1944   CA GLN A 247     -50.298 -17.211  22.256  0.00  0.00           C 0
+ATOM   1968    N GLN A 250     -54.562 -13.477  22.024  0.00  0.00           N 0
+ATOM   1946   CB GLN A 247     -49.134 -16.923  23.226  0.00  0.00           C 0
+ATOM   1951  OE1 GLN A 247     -47.065 -16.841  25.213  0.46  8.57           O 0
+ATOM   1977    N ASP A 251     -53.311 -10.832  22.881  0.76  1.09           N 0
+ATOM   1980   CB ASP A 251     -52.272  -9.317  24.563  0.00  0.00           C 0
+ATOM   1970    C GLN A 250     -54.416 -11.302  23.477  0.00  0.00           C 0
+TER
+END

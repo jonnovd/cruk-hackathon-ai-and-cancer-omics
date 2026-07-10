@@ -1,0 +1,63 @@
+HEADER
+HEADER This is a pqr format file writen by the programm fpocket.                 
+HEADER It represent the voronoi vertices of a single pocket found by the         
+HEADER algorithm.                                                                
+HEADER                                                                           
+HEADER Information about the pocket    56:
+HEADER 0  - Pocket Score                      : -0.0869
+HEADER 1  - Drug Score                        : 0.0006
+HEADER 2  - Number of V. Vertices             :    41
+HEADER 3  - Mean alpha-sphere radius          : 4.0267
+HEADER 4  - Mean alpha-sphere SA              : 0.5099
+HEADER 5  - Mean B-factor                     : 0.2140
+HEADER 6  - Hydrophobicity Score              : 9.5000
+HEADER 7  - Polarity Score                    :     7
+HEADER 8  - Volume Score                      : 4.0000
+HEADER 9  - Real volume (approximation)       : 619.6981
+HEADER 10 - Charge Score                      :    -1
+HEADER 11 - Local hydrophobic density Score   : 19.9048
+HEADER 12 - Number of apolar alpha sphere     :    21
+HEADER 13 - Proportion of apolar alpha sphere : 0.5122
+ATOM      1    O STP    56       8.426  20.441 -37.052    0.00     4.03
+ATOM      2    O STP    56       7.597  20.295 -37.029    0.00     3.77
+ATOM      3    O STP    56       8.485  22.162 -38.541    0.00     3.59
+ATOM      4    O STP    56       7.730  22.484 -37.788    0.00     4.03
+ATOM      5    O STP    56       9.409  19.086 -35.700    0.00     4.58
+ATOM      6    O STP    56       9.265  18.763 -35.427    0.00     4.62
+ATOM      7    O STP    56       7.564  20.272 -37.013    0.00     3.76
+ATOM      8    O STP    56       6.816  18.652 -35.647    0.00     3.94
+ATOM      9    O STP    56       5.303  19.989 -36.579    0.00     3.65
+ATOM     10    O STP    56       5.700  21.936 -37.664    0.00     3.82
+ATOM     11    C STP    56       7.432  22.670 -38.021    0.00     3.94
+ATOM     12    O STP    56       7.342  22.703 -37.877    0.00     4.05
+ATOM     13    O STP    56       7.083  17.768 -34.814    0.00     4.54
+ATOM     14    O STP    56       7.506  17.811 -34.797    0.00     4.57
+ATOM     15    O STP    56       3.714  22.288 -37.603    0.00     4.63
+ATOM     16    O STP    56       3.046  20.762 -36.708    0.00     4.68
+ATOM     17    C STP    56       2.911  23.951 -40.108    0.00     4.49
+ATOM     18    C STP    56       2.678  23.692 -39.697    0.00     4.64
+ATOM     19    C STP    56       2.912  23.967 -40.127    0.00     4.49
+ATOM     20    O STP    56       4.387  25.178 -40.201    0.00     3.73
+ATOM     21    C STP    56       3.314  23.207 -41.411    0.00     3.53
+ATOM     22    O STP    56       3.314  23.287 -41.490    0.00     3.50
+ATOM     23    C STP    56       2.324  25.357 -36.659    0.00     3.56
+ATOM     24    O STP    56       7.846  22.955 -37.499    0.00     3.86
+ATOM     25    O STP    56       7.122  22.896 -37.894    0.00     4.05
+ATOM     26    C STP    56       4.261  23.383 -37.802    0.00     4.64
+ATOM     27    C STP    56       4.668  24.223 -38.672    0.00     4.40
+ATOM     28    C STP    56       6.653  23.422 -38.299    0.00     3.91
+ATOM     29    C STP    56       6.250  23.938 -38.666    0.00     3.89
+ATOM     30    C STP    56       6.092  23.889 -38.632    0.00     3.93
+ATOM     31    O STP    56       6.199  24.114 -38.741    0.00     3.85
+ATOM     32    C STP    56       3.909  24.449 -37.409    0.00     4.13
+ATOM     33    C STP    56       5.002  24.653 -38.892    0.00     4.18
+ATOM     34    C STP    56       5.702  26.058 -39.029    0.00     3.60
+ATOM     35    C STP    56       5.710  26.093 -39.018    0.00     3.59
+ATOM     36    C STP    56       2.307  25.374 -36.651    0.00     3.55
+ATOM     37    C STP    56       0.802  25.028 -37.044    0.00     4.14
+ATOM     38    C STP    56       0.437  25.857 -36.751    0.00     3.48
+ATOM     39    C STP    56       2.234  25.345 -36.667    0.00     3.58
+ATOM     40    C STP    56       0.907  24.907 -36.974    0.00     4.21
+ATOM     41    C STP    56       0.935  25.137 -36.609    0.00     3.95
+TER
+END

@@ -1,0 +1,52 @@
+HEADER
+HEADER This is a pdb format file writen by the programm fpocket.                 
+HEADER It represents the atoms contacted by the voronoi vertices of the pocket.  
+HEADER                                                                           
+HEADER Information about the pocket    32:
+HEADER 0  - Pocket Score                      : -0.2154
+HEADER 1  - Drug Score                        : 0.0004
+HEADER 2  - Number of alpha spheres           :    41
+HEADER 3  - Mean alpha-sphere radius          : 4.0267
+HEADER 4  - Mean alpha-sphere Solvent Acc.    : 0.5588
+HEADER 5  - Mean B-factor of pocket residues  : 0.0867
+HEADER 6  - Hydrophobicity Score              : -24.3333
+HEADER 7  - Polarity Score                    :     6
+HEADER 8  - Amino Acid based volume Score     : 4.5000
+HEADER 9  - Pocket volume (Monte Carlo)       : 466.6211
+HEADER 10 - Pocket volume (convex hull)       : 49.6579
+HEADER 11 - Charge Score                      :     0
+HEADER 12 - Local hydrophobic density Score   : 9.0000
+HEADER 13 - Number of apolar alpha sphere     :    10
+HEADER 14 - Proportion of apolar alpha sphere : 0.2439
+ATOM   2949   CG GLU A 371     -45.861  11.716  21.980  0.00  0.00           C 0
+ATOM   2974   CB ASN A 374     -39.560  11.350  24.127  0.00  0.00           C 0
+ATOM   2951  OE1 GLU A 371     -46.325   9.452  22.558  0.00  0.00           O 0
+ATOM   2975    O ASN A 374     -37.914   9.680  22.465  0.22  6.43           O 0
+ATOM   2977  ND2 ASN A 374     -40.273  11.555  26.437  0.00  0.00           N 0
+ATOM   2939    O GLN A 370     -45.855  15.511  23.483  0.71  5.36           O 0
+ATOM   2946    C GLU A 371     -44.389  14.189  19.990  0.00  0.00           C 0
+ATOM   2971    N ASN A 374     -39.115  13.048  22.396  0.46  2.19           N 0
+ATOM   2948    O GLU A 371     -44.590  13.679  18.886  0.42  6.43           O 0
+ATOM   2954   CA LYS A 372     -42.210  15.034  19.207  0.00  0.00           C 0
+ATOM   2976   CG ASN A 374     -39.358  11.852  25.548  0.00  0.00           C 0
+ATOM   2965   CB GLU A 373     -39.379  16.665  22.564  0.00  0.00           C 0
+ATOM   2978  OD1 ASN A 374     -38.379  12.482  25.896  0.00  0.00           O 0
+ATOM   2962    N GLU A 373     -40.567  15.125  21.051  0.54  1.09           N 0
+ATOM   2970  OE2 GLU A 373     -39.576  19.318  23.415  0.81  8.57           O 0
+ATOM   2938   CB GLN A 370     -45.879  18.351  23.477  0.00  0.00           C 0
+ATOM   2945   CA GLU A 371     -45.394  14.069  21.152  0.00  0.00           C 0
+ATOM   2941   CD GLN A 370     -45.101  20.604  24.311  0.00  0.00           C 0
+ATOM   2943  OE1 GLN A 370     -45.582  20.462  25.420  0.35  9.64           O 0
+ATOM   2942  NE2 GLN A 370     -44.139  21.485  24.150  0.00  0.00           N 0
+ATOM   2958   CG LYS A 372     -42.436  15.179  16.700  0.00  0.00           C 0
+ATOM   2985   CD LYS A 375     -38.087   7.984  18.035  0.00  0.00           C 0
+ATOM   2987   NZ LYS A 375     -39.443   6.123  17.114  0.00  0.00           N 0
+ATOM   2953    N LYS A 372     -43.310  14.965  20.190  0.57  1.09           N 0
+ATOM   2982   CB LYS A 375     -37.121   9.951  19.284  0.00  0.00           C 0
+ATOM   2957    O LYS A 372     -39.926  15.626  18.956  0.52  5.36           O 0
+ATOM   2955    C LYS A 372     -40.807  15.318  19.752  0.00  0.00           C 0
+ATOM   2973    C ASN A 374     -37.765  10.891  22.289  0.00  0.00           C 0
+ATOM   2986   CE LYS A 375     -38.556   6.540  18.225  0.00  0.00           C 0
+ATOM   2984   CG LYS A 375     -37.258   8.422  19.244  0.00  0.00           C 0
+TER
+END

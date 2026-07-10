@@ -1,0 +1,45 @@
+HEADER
+HEADER This is a pdb format file writen by the programm fpocket.                 
+HEADER It represents the atoms contacted by the voronoi vertices of the pocket.  
+HEADER                                                                           
+HEADER Information about the pocket    11:
+HEADER 0  - Pocket Score                      : -0.0361
+HEADER 1  - Drug Score                        : 0.0001
+HEADER 2  - Number of alpha spheres           :    26
+HEADER 3  - Mean alpha-sphere radius          : 3.9579
+HEADER 4  - Mean alpha-sphere Solvent Acc.    : 0.5936
+HEADER 5  - Mean B-factor of pocket residues  : 0.5948
+HEADER 6  - Hydrophobicity Score              : 18.9000
+HEADER 7  - Polarity Score                    :     6
+HEADER 8  - Amino Acid based volume Score     : 4.0000
+HEADER 9  - Pocket volume (Monte Carlo)       : 364.5091
+HEADER 10 - Pocket volume (convex hull)       : 26.2439
+HEADER 11 - Charge Score                      :     0
+HEADER 12 - Local hydrophobic density Score   : 1.5000
+HEADER 13 - Number of apolar alpha sphere     :     4
+HEADER 14 - Proportion of apolar alpha sphere : 0.1538
+ATOM   1790    N HIS A 233      -6.271   7.031   8.364  0.00  0.00           N 0
+ATOM   1788  CG2 ILE A 232      -7.318   3.944   8.145  0.00  0.00           C 0
+ATOM   1507  CG1 VAL A 197      -4.147   2.967  10.120  0.00  0.00           C 0
+ATOM   1513    O GLU A 198      -3.197   6.127  11.966  0.67  1.07           O 0
+ATOM   1521    O GLY A 199      -3.807   5.862  15.987  0.00  0.00           O 0
+ATOM   1530    N LEU A 201      -2.663   1.853  16.927  0.00  0.00           N 0
+ATOM   1535   CG LEU A 201      -0.739   2.412  19.229  0.00  0.00           C 0
+ATOM   1536  CD1 LEU A 201      -0.560   2.624  20.733  0.00  0.00           C 0
+ATOM   1543   CG ARG A 202      -6.096  -1.282  18.768  0.00  0.00           C 0
+ATOM   1529  OD1 ASN A 200      -5.536   1.003  15.552  0.65  1.07           O 0
+ATOM   1545   NE ARG A 202      -8.444  -0.437  18.503  0.00  0.00           N 0
+ATOM   1523   CA ASN A 200      -3.676   3.203  15.149  0.00  0.00           C 0
+ATOM   1712  OE1 GLU A 221      -9.943   2.684  16.808  0.00  0.00           O 0
+ATOM   1797  ND1 HIS A 233      -5.732   9.774  10.690  0.70  3.28           N 0
+ATOM   1779    O THR A 231      -9.864   7.561  10.512  0.00  0.00           O 0
+ATOM   1519   CA GLY A 199      -2.147   6.693  14.496  0.00  0.00           C 0
+ATOM   1783   CA ILE A 232      -8.520   6.140   8.482  0.00  0.00           C 0
+ATOM   1528  ND2 ASN A 200      -7.051   2.179  14.483  0.36  9.84           N 0
+ATOM   1525   CB ASN A 200      -4.718   2.744  14.113  0.00  0.00           C 0
+ATOM   1713  OE2 GLU A 221     -11.079   4.562  16.580  0.48  5.36           O 0
+ATOM   1787  CG1 ILE A 232      -9.757   3.957   8.853  0.00  0.00           C 0
+ATOM   1533   CB LEU A 201      -1.547   1.123  18.997  0.00  0.00           C 0
+ATOM   1527   CG ASN A 200      -5.800   1.893  14.758  0.00  0.00           C 0
+TER
+END

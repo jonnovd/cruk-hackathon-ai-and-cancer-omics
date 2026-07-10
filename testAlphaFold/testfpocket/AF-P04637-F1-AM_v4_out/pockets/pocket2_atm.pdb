@@ -1,0 +1,38 @@
+HEADER
+HEADER This is a pdb format file writen by the programm fpocket.                 
+HEADER It represents the atoms contacted by the voronoi vertices of the pocket.  
+HEADER                                                                           
+HEADER Information about the pocket     2:
+HEADER 0  - Pocket Score                      : 0.1072
+HEADER 1  - Drug Score                        : 0.0006
+HEADER 2  - Number of alpha spheres           :    23
+HEADER 3  - Mean alpha-sphere radius          : 3.5843
+HEADER 4  - Mean alpha-sphere Solvent Acc.    : 0.3975
+HEADER 5  - Mean B-factor of pocket residues  : 0.8422
+HEADER 6  - Hydrophobicity Score              : 49.0000
+HEADER 7  - Polarity Score                    :     3
+HEADER 8  - Amino Acid based volume Score     : 3.5556
+HEADER 9  - Pocket volume (Monte Carlo)       : 99.4381
+HEADER 10 - Pocket volume (convex hull)       : 0.8207
+HEADER 11 - Charge Score                      :     2
+HEADER 12 - Local hydrophobic density Score   : 2.0000
+HEADER 13 - Number of apolar alpha sphere     :     3
+HEADER 14 - Proportion of apolar alpha sphere : 0.1304
+ATOM   1653    O HIS A 214      -1.767  -6.523   1.029  0.56  5.36           O 0
+ATOM   1486   CB ILE A 195      -1.188   0.036   2.283  0.00  0.00           C 0
+ATOM   1660   CA SER A 215      -2.856  -6.337   3.594  0.00  0.00           C 0
+ATOM   1487    O ILE A 195       0.524  -0.794   4.687  0.66  1.07           O 0
+ATOM   1472  ND1 HIS A 193       1.508  -5.304   4.936  0.58  1.09           N 0
+ATOM   1661    C SER A 215      -2.629  -5.735   4.971  0.00  0.00           C 0
+ATOM   1665    N VAL A 216      -3.350  -4.660   5.259  0.45  1.09           N 0
+ATOM   1201    O ALA A 159      -4.864  -3.741   2.802  0.00  0.00           O 0
+ATOM   1478   CB LEU A 194       2.728  -0.974  -0.762  0.00  0.00           C 0
+ATOM   1475    N LEU A 194       3.447  -2.057   1.325  0.00  0.00           N 0
+ATOM   1652   CB HIS A 214       1.277  -6.976   1.562  0.00  0.00           C 0
+ATOM   1213   CB ALA A 161      -1.872  -2.246  -3.077  0.00  0.00           C 0
+ATOM   1210    N ALA A 161      -3.556  -3.512  -1.820  0.54  2.19           N 0
+ATOM   1488  CG1 ILE A 195      -1.394   0.073   0.749  0.00  0.00           C 0
+ATOM   1483    N ILE A 195       1.267  -0.317   1.977  0.56  3.28           N 0
+ATOM   1313    O VAL A 173       2.621  -5.391  -2.685  0.30  2.14           O 0
+TER
+END

@@ -1,0 +1,39 @@
+HEADER
+HEADER This is a pdb format file writen by the programm fpocket.                 
+HEADER It represents the atoms contacted by the voronoi vertices of the pocket.  
+HEADER                                                                           
+HEADER Information about the pocket    24:
+HEADER 0  - Pocket Score                      : 0.0296
+HEADER 1  - Drug Score                        : 0.0039
+HEADER 2  - Number of alpha spheres           :    16
+HEADER 3  - Mean alpha-sphere radius          : 3.8336
+HEADER 4  - Mean alpha-sphere Solvent Acc.    : 0.6278
+HEADER 5  - Mean B-factor of pocket residues  : 0.9376
+HEADER 6  - Hydrophobicity Score              : 79.4000
+HEADER 7  - Polarity Score                    :     1
+HEADER 8  - Amino Acid based volume Score     : 4.8000
+HEADER 9  - Pocket volume (Monte Carlo)       : 226.7222
+HEADER 10 - Pocket volume (convex hull)       : 4.5364
+HEADER 11 - Charge Score                      :     0
+HEADER 12 - Local hydrophobic density Score   : 14.0000
+HEADER 13 - Number of apolar alpha sphere     :    15
+HEADER 14 - Proportion of apolar alpha sphere : 0.9375
+ATOM   3556  CE1 TYR A 449      28.256   9.014  -1.255  0.00  0.00           C 0
+ATOM   3256   CB ALA A 412      27.171   4.923  -4.441  0.00  0.00           C 0
+ATOM   3559   CZ TYR A 449      27.614   7.762  -1.315  0.00  0.00           C 0
+ATOM   3557  CE2 TYR A 449      26.315   7.668  -1.865  0.00  0.00           C 0
+ATOM   3554  CD1 TYR A 449      27.594  10.170  -1.699  0.00  0.00           C 0
+ATOM   3551   CB TYR A 449      25.513  11.368  -2.476  0.00  0.00           C 0
+ATOM   3248   CB LEU A 411      23.050   7.773  -5.191  0.00  0.00           C 0
+ATOM   3252  CD2 LEU A 411      21.348   9.337  -6.258  0.00  0.00           C 0
+ATOM   3249    O LEU A 411      25.112   6.797  -7.583  0.26  9.64           O 0
+ATOM   3555  CD2 TYR A 449      25.641   8.832  -2.288  0.00  0.00           C 0
+ATOM   3553   CG TYR A 449      26.274  10.089  -2.181  0.00  0.00           C 0
+ATOM   3254   CA ALA A 412      26.632   5.193  -5.851  0.00  0.00           C 0
+ATOM   3522    O LEU A 445      22.628  16.076  -5.397  0.79  1.07           O 0
+ATOM   3186  CG2 ILE A 403      20.066  13.283  -5.871  0.00  0.00           C 0
+ATOM   3187  CD1 ILE A 403      20.792  14.050  -8.796  0.00  0.00           C 0
+ATOM   3251  CD1 LEU A 411      21.767   9.449  -3.824  0.00  0.00           C 0
+ATOM   3548    N TYR A 449      24.093  13.173  -1.589  0.62  2.19           N 0
+TER
+END

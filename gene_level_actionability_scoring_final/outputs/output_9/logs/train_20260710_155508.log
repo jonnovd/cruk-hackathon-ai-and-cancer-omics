@@ -1,0 +1,79 @@
+[15:55:08] === log started: /home/jovyan/bare-gpu/ST01_TIGER/cruk-hackathon-ai-and-cancer-omics/gene_level_actionability_scoring_final/outputs/output_9/logs/train_20260710_155508.log ===
+[15:55:08] === TRAINING RUN version 9  ->  models/model_9  +  outputs/output_9 ===
+[15:55:09] Loaded merged_features.csv: 34,600 genes (18,495 labelled, 16,105 unlabelled)
+[15:55:09] Label distribution: Tdark(0)=4068, Tbio(1)=11796, Tchem(2)=1943, Tclin(3)=688
+[15:55:09] Feature completeness (labelled): pLI=91.7%, oe_lof_upper=91.7%, mis_z=93.1%, lof_z=91.7%, oe_mis=93.1%, num_coding_exons=93.1%, pNull=91.7%, exp_lof=91.7%, possible_lof=91.7%, cds_length=93.1%, gene_length=93.1%, Conservation=93.1%, dnds_ratios=87.1%, ActivityLinking_EnhancerNumber=93.1%, partner_count=100.0%, Kinase_domain=100.0%, GPCR_domain=100.0%, Ion_channel_domain=100.0%, Nuclear_hormone_receptor_domain=100.0%, Protease_domain=100.0%, Phosphodiesterase_domain=100.0%, Epigenetic_reader_writer_eraser_domain=100.0%, E3_ligase_RING_domain=100.0%, Transporter_SLC_ABC_domain=100.0%, Zinc_finger_TF_domain=100.0%, PPI_interface_domain=100.0%, TM_domain_count=100.0%, is_cancer_census=100.0%, is_oncogene=100.0%, is_tsg=100.0%
+[15:55:09] Single-model run: CatBoost (skipping the bake-off)
+[15:55:20] Tuning CatBoost with Optuna (40 TPE trials)...
+[16:11:13]   tuned CatBoost: best CV RMSE=0.5533 over 40 trials  ·  best params: {'iterations': 746, 'learning_rate': 0.03443, 'depth': 8, 'l2_leaf_reg': 2.79226, 'random_strength': 0.43997}
+[16:11:13] Honest OOF with the tuned model (5-fold stratified cross-validation)...
+[16:11:34] Cross-validated headline metrics (pooled OOF | per-fold mean±std):
+[16:11:34]     MAE       +0.3950   |   +0.3950 ± 0.0035
+[16:11:34]     RMSE      +0.5534   |   +0.5533 ± 0.0046
+[16:11:34]     R2        +0.3515   |   +0.3515 ± 0.0105
+[16:11:34]     Spearman  +0.5491   |   +0.5492 ± 0.0060
+[16:11:34]     (ordinal) quadratic_kappa=0.448  tier_accuracy=0.695  within_1_tier=0.980
+[16:11:34] Saved cross-validation metrics: cross_validation_metrics.csv, cross_validation_metrics.json
+[16:11:34] Refitting tuned model on all labelled genes...
+[16:11:39] Computing feature importance (permutation)...
+[16:11:52] Importance (permutation, rise in RMSE):
+                               feature  perm_importance  perm_std  native_importance  shap_mean_abs  perm_weight
+                       TM_domain_count         0.043301  0.000574           8.436593       0.037168     0.087672
+                            cds_length         0.042899  0.001154           7.960925       0.035612     0.086859
+                      num_coding_exons         0.037179  0.000741           6.566043       0.064037     0.075278
+                         partner_count         0.036916  0.000590           6.960104       0.086508     0.074744
+                           gene_length         0.035595  0.000454           7.307759       0.036436     0.072071
+                           dnds_ratios         0.035048  0.000869           7.657453       0.053877     0.070962
+        ActivityLinking_EnhancerNumber         0.029970  0.000670           6.443079       0.072311     0.060680
+                          Conservation         0.025525  0.000451           5.757015       0.036056     0.051682
+                         Kinase_domain         0.023733  0.000448           4.663060       0.038495     0.048052
+                    Ion_channel_domain         0.021833  0.000495           5.101649       0.028096     0.044206
+                           GPCR_domain         0.021279  0.000489           4.681921       0.025336     0.043085
+                               exp_lof         0.019428  0.000473           3.076439       0.028439     0.039335
+                          possible_lof         0.016915  0.000439           2.672327       0.016626     0.034248
+                                oe_mis         0.013931  0.000397           2.731727       0.014398     0.028207
+                                 mis_z         0.013823  0.000294           2.896330       0.018487     0.027987
+                          oe_lof_upper         0.012136  0.000400           2.680401       0.023368     0.024572
+                                   pLI         0.009225  0.000172           1.844241       0.007645     0.018678
+                                 lof_z         0.009108  0.000237           2.418956       0.021478     0.018440
+                       Protease_domain         0.008737  0.000321           1.755093       0.021619     0.017691
+                                 pNull         0.008603  0.000174           2.251675       0.016868     0.017419
+              Phosphodiesterase_domain         0.005696  0.000336           0.962259       0.004970     0.011533
+                  PPI_interface_domain         0.005133  0.000262           1.063900       0.021160     0.010392
+       Nuclear_hormone_receptor_domain         0.004576  0.000257           0.895752       0.005118     0.009265
+Epigenetic_reader_writer_eraser_domain         0.002810  0.000151           0.501466       0.006053     0.005690
+                 Zinc_finger_TF_domain         0.002796  0.000139           0.709964       0.010138     0.005661
+                      is_cancer_census         0.002292  0.000245           0.544086       0.007291     0.004640
+            Transporter_SLC_ABC_domain         0.002214  0.000102           0.634114       0.002358     0.004484
+                           is_oncogene         0.001819  0.000180           0.544836       0.004984     0.003682
+                 E3_ligase_RING_domain         0.001308  0.000094           0.267162       0.002582     0.002648
+                                is_tsg         0.000067  0.000006           0.013671       0.000088     0.000135
+[16:11:52] --full: completing artifacts for run 9 (evaluate -> score -> visualize)...
+[16:11:52] Evaluating run version 9 (models/model_9)
+[16:11:53] Loaded merged_features.csv: 34,600 genes (18,495 labelled, 16,105 unlabelled)
+[16:11:53] Label distribution: Tdark(0)=4068, Tbio(1)=11796, Tchem(2)=1943, Tclin(3)=688
+[16:11:53] Feature completeness (labelled): pLI=91.7%, oe_lof_upper=91.7%, mis_z=93.1%, lof_z=91.7%, oe_mis=93.1%, num_coding_exons=93.1%, pNull=91.7%, exp_lof=91.7%, possible_lof=91.7%, cds_length=93.1%, gene_length=93.1%, Conservation=93.1%, dnds_ratios=87.1%, ActivityLinking_EnhancerNumber=93.1%, partner_count=100.0%, Kinase_domain=100.0%, GPCR_domain=100.0%, Ion_channel_domain=100.0%, Nuclear_hormone_receptor_domain=100.0%, Protease_domain=100.0%, Phosphodiesterase_domain=100.0%, Epigenetic_reader_writer_eraser_domain=100.0%, E3_ligase_RING_domain=100.0%, Transporter_SLC_ABC_domain=100.0%, Zinc_finger_TF_domain=100.0%, PPI_interface_domain=100.0%, TM_domain_count=100.0%, is_cancer_census=100.0%, is_oncogene=100.0%, is_tsg=100.0%
+[16:11:53] In-sample: MAE=0.3399 RMSE=0.4766 R2=0.519 Spearman=0.675 kappa=0.577 tierAcc=0.746
+[16:11:53] NOTE: these are in-sample; see outputs/oof_predictions.csv for honest OOF.
+[16:11:53] Scoring with run version 9 (models/model_9)
+[16:11:53] Loaded merged_features.csv: 34,600 genes (18,495 labelled, 16,105 unlabelled)
+[16:11:53] Label distribution: Tdark(0)=4068, Tbio(1)=11796, Tchem(2)=1943, Tclin(3)=688
+[16:11:53] Feature completeness (labelled): pLI=91.7%, oe_lof_upper=91.7%, mis_z=93.1%, lof_z=91.7%, oe_mis=93.1%, num_coding_exons=93.1%, pNull=91.7%, exp_lof=91.7%, possible_lof=91.7%, cds_length=93.1%, gene_length=93.1%, Conservation=93.1%, dnds_ratios=87.1%, ActivityLinking_EnhancerNumber=93.1%, partner_count=100.0%, Kinase_domain=100.0%, GPCR_domain=100.0%, Ion_channel_domain=100.0%, Nuclear_hormone_receptor_domain=100.0%, Protease_domain=100.0%, Phosphodiesterase_domain=100.0%, Epigenetic_reader_writer_eraser_domain=100.0%, E3_ligase_RING_domain=100.0%, Transporter_SLC_ABC_domain=100.0%, Zinc_finger_TF_domain=100.0%, PPI_interface_domain=100.0%, TM_domain_count=100.0%, is_cancer_census=100.0%, is_oncogene=100.0%, is_tsg=100.0%
+[16:11:53] Scored 34,600 genes. Top 8: KIT(100.0), PDGFRB(100.0), NTRK1(100.0), KCNA2(100.0), PDGFRA(100.0), ADRA2C(100.0), EGFR(100.0), KCNA1(100.0)
+[16:11:53] Rendering figures for run version 9 -> outputs/output_9/figures
+[16:11:54] Loaded merged_features.csv: 34,600 genes (18,495 labelled, 16,105 unlabelled)
+[16:11:54] Label distribution: Tdark(0)=4068, Tbio(1)=11796, Tchem(2)=1943, Tclin(3)=688
+[16:11:54] Feature completeness (labelled): pLI=91.7%, oe_lof_upper=91.7%, mis_z=93.1%, lof_z=91.7%, oe_mis=93.1%, num_coding_exons=93.1%, pNull=91.7%, exp_lof=91.7%, possible_lof=91.7%, cds_length=93.1%, gene_length=93.1%, Conservation=93.1%, dnds_ratios=87.1%, ActivityLinking_EnhancerNumber=93.1%, partner_count=100.0%, Kinase_domain=100.0%, GPCR_domain=100.0%, Ion_channel_domain=100.0%, Nuclear_hormone_receptor_domain=100.0%, Protease_domain=100.0%, Phosphodiesterase_domain=100.0%, Epigenetic_reader_writer_eraser_domain=100.0%, E3_ligase_RING_domain=100.0%, Transporter_SLC_ABC_domain=100.0%, Zinc_finger_TF_domain=100.0%, PPI_interface_domain=100.0%, TM_domain_count=100.0%, is_cancer_census=100.0%, is_oncogene=100.0%, is_tsg=100.0%
+[16:11:54]   wrote 00_summary_card.png
+[16:11:54]   wrote 01_model_comparison.png
+[16:11:54]   wrote 02_prediction_by_tier.png
+[16:11:55]   wrote 03_residuals.png
+[16:11:55]   wrote 04_ordinal_confusion.png
+[16:11:55]   wrote 05_feature_importance.png
+[16:11:56]   wrote 06_cv_stability.png
+[16:11:56]   wrote 07_calibration.png
+[16:11:59]   wrote 09_feature_trends.png
+[16:12:00]   wrote 08_prediction_distribution.png
+[16:12:00] All figures written to /home/jovyan/bare-gpu/ST01_TIGER/cruk-hackathon-ai-and-cancer-omics/gene_level_actionability_scoring_final/outputs/output_9/figures
+[16:12:00] Run 9 complete.
+[16:12:00] === log closed ===

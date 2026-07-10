@@ -1,0 +1,36 @@
+HEADER
+HEADER This is a pdb format file writen by the programm fpocket.                 
+HEADER It represents the atoms contacted by the voronoi vertices of the pocket.  
+HEADER                                                                           
+HEADER Information about the pocket    24:
+HEADER 0  - Pocket Score                      : -0.1628
+HEADER 1  - Drug Score                        : 0.0254
+HEADER 2  - Number of alpha spheres           :    15
+HEADER 3  - Mean alpha-sphere radius          : 3.8578
+HEADER 4  - Mean alpha-sphere Solvent Acc.    : 0.4768
+HEADER 5  - Mean B-factor of pocket residues  : 0.2276
+HEADER 6  - Hydrophobicity Score              : 60.2500
+HEADER 7  - Polarity Score                    :     2
+HEADER 8  - Amino Acid based volume Score     : 5.5000
+HEADER 9  - Pocket volume (Monte Carlo)       : 212.9004
+HEADER 10 - Pocket volume (convex hull)       : 2.5060
+HEADER 11 - Charge Score                      :    -1
+HEADER 12 - Local hydrophobic density Score   : 11.0000
+HEADER 13 - Number of apolar alpha sphere     :    12
+HEADER 14 - Proportion of apolar alpha sphere : 0.8000
+ATOM    417  CE2 TRP A  53      16.828 -32.487  -1.785  0.00  0.00           C 0
+ATOM    422  CZ3 TRP A  53      15.846 -29.977  -2.501  0.00  0.00           C 0
+ATOM    379    O ASP A  49      15.070 -35.140  -7.276  0.00  8.57           O 0
+ATOM    418  CE3 TRP A  53      14.955 -30.973  -2.057  0.00  0.00           C 0
+ATOM    420  CH2 TRP A  53      17.226 -30.241  -2.585  0.00  0.00           C 0
+ATOM    421  CZ2 TRP A  53      17.724 -31.504  -2.224  0.00  0.00           C 0
+ATOM    388  CG1 ILE A  50      12.178 -33.290  -9.316  0.00  0.00           C 0
+ATOM    384   CA ILE A  50      12.285 -35.124  -7.575  0.00  0.00           C 0
+ATOM    389  CG2 ILE A  50      10.180 -33.599  -7.808  0.00  0.00           C 0
+ATOM    387    O ILE A  50      10.804 -35.433  -5.695  0.66  5.36           O 0
+ATOM    432  CE2 PHE A  54       7.989 -33.004  -1.359  0.00  0.00           C 0
+ATOM    416  CD2 TRP A  53      15.424 -32.253  -1.690  0.00  0.00           C 0
+ATOM    412   CB TRP A  53      13.322 -33.668  -0.925  0.00  0.00           C 0
+ATOM    414   CG TRP A  53      14.782 -33.467  -1.206  0.00  0.00           C 0
+TER
+END

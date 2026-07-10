@@ -1,0 +1,40 @@
+HEADER
+HEADER This is a pdb format file writen by the programm fpocket.                 
+HEADER It represents the atoms contacted by the voronoi vertices of the pocket.  
+HEADER                                                                           
+HEADER Information about the pocket    36:
+HEADER 0  - Pocket Score                      : -0.0262
+HEADER 1  - Drug Score                        : 0.0010
+HEADER 2  - Number of alpha spheres           :    20
+HEADER 3  - Mean alpha-sphere radius          : 3.8285
+HEADER 4  - Mean alpha-sphere Solvent Acc.    : 0.4233
+HEADER 5  - Mean B-factor of pocket residues  : 0.4928
+HEADER 6  - Hydrophobicity Score              : 12.5714
+HEADER 7  - Polarity Score                    :     4
+HEADER 8  - Amino Acid based volume Score     : 4.0000
+HEADER 9  - Pocket volume (Monte Carlo)       : 267.4789
+HEADER 10 - Pocket volume (convex hull)       : 8.1371
+HEADER 11 - Charge Score                      :     1
+HEADER 12 - Local hydrophobic density Score   : 6.0000
+HEADER 13 - Number of apolar alpha sphere     :     7
+HEADER 14 - Proportion of apolar alpha sphere : 0.3500
+ATOM   8068    O LEU A1057      -5.560  34.705 -38.518  0.59  2.14           O 0
+ATOM   8534   CA LEU A1117      -9.392  33.918 -32.614  0.00  0.00           C 0
+ATOM   8539  CD1 LEU A1117      -7.250  36.201 -33.069  0.00  0.00           C 0
+ATOM   8071  CD2 LEU A1057     -10.223  34.835 -37.619  0.00  0.00           C 0
+ATOM   8527   CB LYS A1116     -11.473  31.050 -35.378  0.00  0.00           C 0
+ATOM   8097   CE LYS A1061      -6.579  31.562 -41.084  0.00  0.00           C 0
+ATOM   8095   CG LYS A1061      -4.872  31.489 -39.181  0.00  0.00           C 0
+ATOM   8530   CD LYS A1116     -12.580  30.453 -37.591  0.00  0.00           C 0
+ATOM   8070  CD1 LEU A1057     -11.028  35.461 -39.897  0.00  0.00           C 0
+ATOM   8505  OD1 ASP A1113     -13.959  33.215 -39.333  0.66  7.50           O 0
+ATOM   8098   NZ LYS A1061      -6.644  31.881 -42.530  0.00  0.00           N 0
+ATOM   8532   NZ LYS A1116     -14.311  30.572 -39.410  0.69  7.66           N 0
+ATOM   8090    N LYS A1061      -3.429  33.409 -37.079  0.52  2.19           N 0
+ATOM   8560   OG SER A1120      -6.451  30.450 -33.269  0.56  8.57           O 0
+ATOM   8088    C GLY A1060      -3.155  33.891 -35.856  0.00  0.00           C 0
+ATOM   8533    N LEU A1117     -10.435  33.103 -33.249  0.00  0.00           N 0
+ATOM   8087   CA GLY A1060      -3.637  35.304 -35.497  0.00  0.00           C 0
+ATOM   8526    C LYS A1116     -10.442  31.767 -33.204  0.00  0.00           C 0
+TER
+END

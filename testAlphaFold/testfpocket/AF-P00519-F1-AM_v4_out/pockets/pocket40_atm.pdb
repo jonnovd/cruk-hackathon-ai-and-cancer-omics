@@ -1,0 +1,36 @@
+HEADER
+HEADER This is a pdb format file writen by the programm fpocket.                 
+HEADER It represents the atoms contacted by the voronoi vertices of the pocket.  
+HEADER                                                                           
+HEADER Information about the pocket    40:
+HEADER 0  - Pocket Score                      : -0.0300
+HEADER 1  - Drug Score                        : 0.0002
+HEADER 2  - Number of alpha spheres           :    15
+HEADER 3  - Mean alpha-sphere radius          : 3.7635
+HEADER 4  - Mean alpha-sphere Solvent Acc.    : 0.5991
+HEADER 5  - Mean B-factor of pocket residues  : 0.0971
+HEADER 6  - Hydrophobicity Score              : -26.0000
+HEADER 7  - Polarity Score                    :     3
+HEADER 8  - Amino Acid based volume Score     : 3.6667
+HEADER 9  - Pocket volume (Monte Carlo)       : 215.5643
+HEADER 10 - Pocket volume (convex hull)       : 6.7648
+HEADER 11 - Charge Score                      :    -1
+HEADER 12 - Local hydrophobic density Score   : 4.0000
+HEADER 13 - Number of apolar alpha sphere     :     5
+HEADER 14 - Proportion of apolar alpha sphere : 0.3333
+ATOM   4483  NE2 HIS A 564     -36.067  19.418  61.348  0.00  0.00           N 0
+ATOM   4471   CG ASP A 563     -30.623  18.938  61.042  0.00  0.00           C 0
+ATOM   4469   CB ASP A 563     -31.671  19.961  60.625  0.00  0.00           C 0
+ATOM   4473  OD2 ASP A 563     -30.639  18.540  62.225  0.73  4.29           O 0
+ATOM   4482  CE1 HIS A 564     -36.659  18.874  60.277  0.00  0.00           C 0
+ATOM   4489   CG GLU A 565     -34.147  16.929  54.858  0.00  0.00           C 0
+ATOM   4472  OD1 ASP A 563     -29.788  18.608  60.174  0.00  0.00           O 0
+ATOM   4484    N GLU A 565     -34.690  19.966  56.158  0.65  1.09           N 0
+ATOM   4481  ND1 HIS A 564     -36.458  19.636  59.189  0.00  0.00           N 0
+ATOM   4487   CB GLU A 565     -35.334  17.893  55.061  0.00  0.00           C 0
+ATOM   4475   CA HIS A 564     -33.787  21.276  58.022  0.00  0.00           C 0
+ATOM   4476    C HIS A 564     -33.950  21.038  56.491  0.00  0.00           C 0
+ATOM   4478    O HIS A 564     -33.433  21.777  55.657  0.00  0.00           O 0
+ATOM   4474    N HIS A 564     -32.610  22.082  58.450  0.00  0.00           N 0
+TER
+END

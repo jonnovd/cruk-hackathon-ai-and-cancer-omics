@@ -19,5 +19,10 @@ data/examples/*.xlsx
 data/examples/gnomad.v2.1.1.lof_metrics.by_gene.txt
 data/examples/human_mouse_dnds_ratios.csv
 
+# Large trained model artifacts (>100 MB, exceed GitHub's file limit;
+# regenerable from src, run_info.json for each is kept for provenance)
+models/model_4/druggability_regressor.joblib
+models/model_5/druggability_regressor.joblib
+
 # macOS
 .DS_Store
